@@ -12,6 +12,9 @@ on:
   push:
     branches-ignore:
       - main
+      # Dependabot's branches are tested via their pull requests instead;
+      # testing the push as well would run the same commit twice
+      - 'dependabot/**'
   pull_request:
   workflow_dispatch:
 
@@ -37,6 +40,8 @@ jobs:
             runner: macos-latest
     runs-on: ${{ matrix.runner }}
     steps:
+      # pinned to exact commits; Dependabot bumps the hash and the version
+      # comment together (see .github/dependabot.yml)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: make test

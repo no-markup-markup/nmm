@@ -1,0 +1,20 @@
+# Dependabot version updates.
+#
+# Pull requests target `dev`, where ci.yml tests them; merged updates reach
+# `main` the usual way, by fast-forwarding a green `dev`.
+
+version: 2
+updates:
+  # `uses:` lines in .github/workflows/ (hash pins + version comments)
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+
+  # flake.lock inputs
+  - package-ecosystem: nix
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
