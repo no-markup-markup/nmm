@@ -52,7 +52,6 @@ test-nmm2txt: bin test-data
 	./test-nmm2txt.sh
 
 check-flake.lock:
-	false
 	auto-follow --check
 
 share: share/bash-completion/completions share/fish/completions share/zsh/site-functions
