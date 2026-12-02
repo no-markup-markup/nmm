@@ -3,6 +3,9 @@ name: ci
 # Branch model:
 #   - work lands on `dev` (or any other non-main branch); this workflow tests
 #     every push there
+#   - `main` is protected by a ruleset requiring the `test (<system>)` checks
+#     below, so `git push origin dev:main` is only accepted for a commit that
+#     has already passed them here
 #   - releases are tags (v*) on `main`
 #
 # `main` itself is not tested on push: a fast-forward to an already-tested
@@ -27,6 +30,8 @@ concurrency:
 
 jobs:
   test:
+    # NOTE: the main ruleset requires these exact check names; keep them in
+    # sync if the matrix or this name changes
     name: test (${{ matrix.system }})
     strategy:
       fail-fast: false

@@ -1,0 +1,43 @@
+{
+  "name":        "main: no deletion, only ff, allow tested commits only",
+  "target":      "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "~DEFAULT_BRANCH"
+      ],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "do_not_enforce_on_create":             false,
+        "strict_required_status_checks_policy": false,
+        "required_status_checks": [
+          {
+            "context":        "test (x86_64-linux)",
+            "integration_id": 15368
+          },
+          {
+            "context":        "test (aarch64-linux)",
+            "integration_id": 15368
+          },
+          {
+            "context":        "test (aarch64-darwin)",
+            "integration_id": 15368
+          }
+        ]
+      }
+    }
+  ],
+  "bypass_actors": []
+}

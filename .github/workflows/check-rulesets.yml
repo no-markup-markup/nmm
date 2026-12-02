@@ -1,0 +1,80 @@
+name: check-rulesets
+
+# Checks that each ruleset committed in .github/rulesets/*.json agrees with
+# the live ruleset of the same name, and that every live ruleset is committed.
+#
+# Rulesets live in the repository settings; the committed files are a record
+# of them, and this keeps the record honest. A committed file need only state
+# what matters; see .github/rulesets/compare.jq for exactly what is compared.
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  push:
+    branches-ignore:
+      - main
+      - 'dependabot/**'
+    paths:
+      - '.github/rulesets/**'
+      - '.github/workflows/rulesets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  in-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: compare committed and live rulesets
+        env:
+          # read-only built-in token: GitHub shows it the rulesets but not
+          # their bypass_actors (that takes write access to the ruleset,
+          # which this workflow deliberately doesn't have)
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          status=0
+
+          # live repository-level rulesets, as "id<TAB>name"
+          live=$(gh api --paginate "repos/$REPO/rulesets?includes_parents=false" \
+                   --jq '.[] | [.id, .name] | @tsv')
+          committed_ids=()
+
+          for file in .github/rulesets/*.json; do
+            name=$(jq -r .name "$file")
+            id=$(awk -F'\t' -v n="$name" '$2 == n { print $1; exit }' <<<"$live")
+            if [[ -z $id ]]; then
+              echo "::error file=$file::no live ruleset named \"$name\""
+              status=1
+              continue
+            fi
+            committed_ids+=("$id")
+
+            result=$(jq -n --argjson committed "$(cat "$file")" \
+                           --argjson live "$(gh api "repos/$REPO/rulesets/$id")" \
+                           -f .github/rulesets/compare.jq)
+            if [[ $(jq .bypass_compared <<<"$result") != true ]]; then
+              echo "::notice file=$file::bypass_actors not visible to this token, so not compared"
+            fi
+
+            if diff -u --label "committed: $file" --label "live: ruleset $id" \
+                 <(jq -S .committed <<<"$result") <(jq -S .live <<<"$result"); then
+              echo "in sync: $file = \"$name\""
+            else
+              echo "::error file=$file::disagrees with the live ruleset \"$name\" (diff above)"
+              status=1
+            fi
+          done
+
+          while IFS=$'\t' read -r id name; do
+            [[ -n $id ]] || continue
+            if [[ " ${committed_ids[*]} " != *" $id "* ]]; then
+              echo "::error::live ruleset \"$name\" (id $id) has no file in .github/rulesets/"
+              status=1
+            fi
+          done <<<"$live"
+
+          exit "$status"
