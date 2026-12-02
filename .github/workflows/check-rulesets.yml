@@ -33,6 +33,7 @@ jobs:
           # their bypass_actors (that takes write access to the ruleset,
           # which this workflow deliberately doesn't have)
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           shopt -s nullglob
