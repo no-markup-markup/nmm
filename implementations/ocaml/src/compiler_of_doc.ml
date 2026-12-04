@@ -1395,7 +1395,7 @@ let cref_table_of_tr_doc (doc_settings : t_doc_settings) (doc : tr_doc) :
       ([] : t_path)
       (CREF_TABLE []) doc
   with
-  | CREF_TABLE table -> check_cref_table doc_settings (List.rev table)
+  | CREF_TABLE table -> List.rev table
   | _ -> raise (Error "accumulator type")
 
 (* note table *)
@@ -1422,8 +1422,11 @@ let lines_of_tr_doc (doc_settings : t_doc_settings) (doc : tr_doc) : string list
     nte_table_of_tr_doc doc_settings cref_table doc
   in
   let _ : unit = IO.quiet.contents <- quiet in
+  let checked_cref_table : t_cref_table =
+    check_cref_table doc_settings cref_table
+  in
   match
-    acc_of_tr_doc doc_settings cref_table nte_table ([] : t_path) (LINES []) doc
+    acc_of_tr_doc doc_settings checked_cref_table nte_table ([] : t_path) (LINES []) doc
   with
   | LINES lines -> lines
   | _ -> raise (Error "accumulator type")
@@ -1459,8 +1462,11 @@ let xml_list_of_tr_doc (doc_settings : t_doc_settings) (doc : tr_doc) :
     nte_table_of_tr_doc doc_settings cref_table doc
   in
   let _ : unit = IO.quiet.contents <- quiet in
+  let checked_cref_table : t_cref_table =
+    check_cref_table doc_settings cref_table
+  in
   match
-    acc_of_tr_doc doc_settings cref_table nte_table ([] : t_path) (EXML []) doc
+    acc_of_tr_doc doc_settings checked_cref_table nte_table ([] : t_path) (EXML []) doc
   with
   | EXML xml_list -> xml_list
   | _ -> raise (Error "accumulator type")
