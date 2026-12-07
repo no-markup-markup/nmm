@@ -27,7 +27,7 @@
 </head>
 <body>
 <code class="code"><span class="keyword">let</span> check_cref_table (doc_settings : t_doc_settings) (table : t_cref_table) :
-    t_cref_table =
+    unit =
   <span class="keyword">let</span> <span class="keyword">rec</span> aux1 (lst : t_cref_table) (acc : (<span class="constructor">Doc_types</span>.tr_id * t_path) list) :
       (<span class="constructor">Doc_types</span>.tr_id * t_path) list =
     <span class="keyword">match</span> lst <span class="keyword">with</span>
@@ -64,5 +64,4 @@
         <span class="keywordsign">|</span> <span class="keyword">false</span> <span class="keywordsign">-&gt;</span> aux2 tl)
   <span class="keyword">in</span>
   <span class="keyword">let</span> lst : (<span class="constructor">Doc_types</span>.tr_id * t_path) list = aux1 table [] <span class="keyword">in</span>
-  <span class="keyword">let</span> _ : unit = aux2 lst <span class="keyword">in</span>
-  table</code></body></html>
+  aux2 lst</code></body></html>

@@ -152,8 +152,11 @@
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;<span class="constructor">Sedlexing</span>.lexing_positions&nbsp;lexbuf&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;start_pos,&nbsp;end_pos&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;string_of_int&nbsp;start_pos.pos_lnum<br>
 <br>
+<span class="keyword">let</span>&nbsp;remove_char_from_string&nbsp;(c&nbsp;:&nbsp;char)&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=<br>
+&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;(<span class="constructor">String</span>.split_on_char&nbsp;c&nbsp;s)<br>
+<br>
 <span class="keyword">let</span>&nbsp;remove_nls&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=<br>
-&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;(<span class="constructor">String</span>.split_on_char&nbsp;<span class="string">'\n'</span>&nbsp;s)<br>
+&nbsp;&nbsp;remove_char_from_string&nbsp;<span class="string">'\r'</span>&nbsp;(remove_char_from_string&nbsp;<span class="string">'\n'</span>&nbsp;s)<br>
 <br>
 <span class="keyword">let</span>&nbsp;remove_leading_tab&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;<span class="constructor">String</span>.split_on_char&nbsp;<span class="string">'\t'</span>&nbsp;s&nbsp;<span class="keyword">with</span><br>

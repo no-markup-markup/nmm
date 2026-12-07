@@ -80,6 +80,11 @@
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
       <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.nte_numbering
     );
+    auto_numbering = (
+      <span class="keyword">match</span> options.auto_numbering <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.auto_numbering
+    );
     allow_custom_numbering = (
       <span class="keyword">match</span> options.allow_custom_numbering <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value

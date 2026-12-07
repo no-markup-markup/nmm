@@ -124,8 +124,11 @@ let line_of_lexbuf (lexbuf : Sedlexing.lexbuf) : string =
   match Sedlexing.lexing_positions lexbuf with
   | start_pos, end_pos -> string_of_int start_pos.pos_lnum
 
+let remove_char_from_string (c : char) (s : string) : string =
+  String.concat "" (String.split_on_char c s)
+
 let remove_nls (s : string) : string =
-  String.concat "" (String.split_on_char '\n' s)
+  remove_char_from_string '\r' (remove_char_from_string '\n' s)
 
 let remove_leading_tab (s : string) : string =
   match String.split_on_char '\t' s with

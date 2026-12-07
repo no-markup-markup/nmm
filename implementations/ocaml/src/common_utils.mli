@@ -177,7 +177,7 @@ val string_of_ts_c_ref :
 
     Prints a warning to [stderr] if no match is found, and returns ["??"]. *)
 
-val check_cref_table : t_doc_settings -> t_cref_table -> t_cref_table
+val check_cref_table : t_doc_settings -> t_cref_table -> unit
 
 (** {2 Labels} *)
 
