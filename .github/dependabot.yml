@@ -12,9 +12,14 @@ updates:
     schedule:
       interval: weekly
 
-  # flake.lock inputs
+  # flake.lock inputs, except those that follow pins: they take whatever
+  # nix-pins locks, and bumping them here would only override that until the
+  # next pins bump undoes it. Add any new `follows` input to the ignore list
   - package-ecosystem: nix
     directory: /
     target-branch: dev
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: nixpkgs-unstable # follows pins/nixpkgs-unstable
+      - dependency-name: flake-utils      # follows pins/flake-utils
