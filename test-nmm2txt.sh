@@ -12,7 +12,7 @@ for nmm_file in ./test-data/*.nmm; do
     if ! [[ $nmm_file == ./test-data/exclude-mercury_* || $nmm_file == ./test-data/exclude-all_* ]]; then
       nmm_output_file="$(mktemp)"
       expected_output_file="${nmm_file%.nmm}.txt"
-      ./bin/nmm nmm2txt --margin 0 "$nmm_file" > "$nmm_output_file"
+      ./bin/nmm nmm2txt --margin 0 --quiet "$nmm_file" > "$nmm_output_file"
       diff --brief "$nmm_output_file" "$expected_output_file" > /dev/null
       if [[ "$?" -ne 0 ]]; then
           >&2 echo "output from"
@@ -30,7 +30,7 @@ for nmm_file in ./test-data/*.nmm; do
     if ! [[ $nmm_file == ./test-data/exclude-ocaml_* || $nmm_file == ./test-data/exclude-all_* ]]; then
       nmm_output_file="$(mktemp)"
       expected_output_file="${nmm_file%.nmm}.txt"
-      ./bin/nmm nmm2txt --parser-backend 'OCaml' --margin 0 "$nmm_file" > "$nmm_output_file"
+      ./bin/nmm nmm2txt --parser-backend 'OCaml' --margin 0 --quiet "$nmm_file" > "$nmm_output_file"
       diff --brief "$nmm_output_file" "$expected_output_file" > /dev/null
       if [[ "$?" -ne 0 ]]; then
           >&2 echo "output from"
