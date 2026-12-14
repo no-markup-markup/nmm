@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<cr_doc>
+<cu_doc_main_blks>
+<cs_blks>
+<cu_blk_txt>
+<cs_blk_txt>
+<cs_txt_lines>
+<cs_txt_line>
+<cs_txt_units>
+<cu_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>An escaped star </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_esc>
+<cs_emph_unit_esc>*</cs_emph_unit_esc>
+</cu_emph_unit_esc>
+</cs_emph_units>
+</cs_txt_unit_emph>
+</cu_txt_unit_emph>
+</cs_txt_units>
+</cs_txt_line>
+</cs_txt_lines>
+</cs_blk_txt>
+</cu_blk_txt>
+</cs_blks>
+</cu_doc_main_blks>
+</cr_doc>

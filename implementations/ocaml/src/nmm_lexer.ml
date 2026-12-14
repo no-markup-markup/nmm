@@ -6,6 +6,7 @@ exception ERROR of string
 
 let tab = [%sedlex.regexp? "\t"]
 let nl = [%sedlex.regexp? "\n" | "\r\n"]
+let nls = [%sedlex.regexp? Plus nl]
 let nl_tab = [%sedlex.regexp? nl, tab]
 let nl_tab_tab = [%sedlex.regexp? nl_tab, tab]
 let nl_tab_tab_tab = [%sedlex.regexp? nl_tab_tab, tab]
@@ -59,8 +60,8 @@ let par_id =
   [%sedlex.regexp?
     ("PAR" | tag_shared), ":", name, Opt (":", ("GBL" | "CH" | "SEC" | "APP"))]
 
-let itm_auto_tab_id = [%sedlex.regexp? itm_auto_tab, itm_id]
-let itm_custom_tab_id = [%sedlex.regexp? itm_custom_tab, itm_id]
+let itm_auto_tab_id = [%sedlex.regexp? itm_auto_tab, itm_id, nls]
+let itm_custom_tab_id = [%sedlex.regexp? itm_custom_tab, itm_id, nls]
 let star_tab_id = [%sedlex.regexp? star_tab, nte_id]
 let ch_tag_or_id_nl = [%sedlex.regexp? ch_tag_or_id, nl]
 let spaces = [%sedlex.regexp? Plus " "]
@@ -132,8 +133,8 @@ let remove_nls (s : string) : string =
 
 let remove_leading_tab (s : string) : string =
   match String.split_on_char '\t' s with
-  |hd :: tl -> String.concat "" [hd;String.concat "\t" tl]
-  |_ -> s
+  | hd :: tl -> String.concat "" [ hd; String.concat "\t" tl ]
+  | _ -> s
 
 (* lexer_env *)
 
@@ -248,8 +249,8 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
             (DSP_CUSTOM_TAB (get_label (lexeme lexbuf)))
       | itm_auto_tab -> ITM_AUTO_TAB
       | itm_custom_tab -> ITM_CUSTOM_TAB (get_label (lexeme lexbuf))
-      | itm_auto_tab_id -> ITM_AUTO_TAB_ID (lexeme lexbuf)
-      | itm_custom_tab_id -> ITM_CUSTOM_TAB_ID (lexeme lexbuf)
+      | itm_auto_tab_id -> ITM_AUTO_TAB_ID (remove_nls (lexeme lexbuf))
+      | itm_custom_tab_id -> ITM_CUSTOM_TAB_ID (remove_nls (lexeme lexbuf))
       | nl ->
           let _ : unit = skip_newlines lexbuf in
           NL
@@ -330,6 +331,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | section -> SECTION
       | pilcrow -> PILCROW
       | txt -> TXT (lexeme lexbuf)
+      | esc_char -> ESC_CHAR (get_esc_char (lexeme lexbuf))
       | _ ->
           raise
             (ERROR
@@ -338,12 +340,11 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
   | _, _, _, true -> (
       match%sedlex lexbuf with
       | end_preamble -> reset_preamble_and_return_token END_PREAMBLE
-      | preamble_line -> PREAMBLE_LINE (remove_leading_tab (remove_nls (lexeme lexbuf)))
+      | preamble_line ->
+          PREAMBLE_LINE (remove_leading_tab (remove_nls (lexeme lexbuf)))
       | nl -> PREAMBLE_LINE ""
       | _ ->
           raise
             (ERROR
                ("unexpected string on line " ^ line_of_lexbuf lexbuf ^ ": \""
               ^ lexeme lexbuf ^ "\"")))
-
-

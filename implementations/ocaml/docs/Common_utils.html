@@ -23,6 +23,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -378,10 +379,12 @@
 <p><code class="code">preamble_options_of_tr_doc&nbsp;doc</code> checks if <code class="code">doc</code> has a preamble. If so, it
     attempts to parse that preamble and return updated preamble options.</p>
 
-<p>Prints a warning to <code class="code">stderr</code> if parsing fails, and keeps the default setting.</p>
+<p>Prints a warning to <code class="code">stderr</code> if parsing fails, and keeps the default
+    setting.</p>
 
-<p><code class="code"><span class="constructor">Cs_preamble</span>&nbsp;(<span class="constructor">Cs_preamble_lines</span>&nbsp;[<span class="constructor">Cs_preamble_line</span>&nbsp;line_1;...;&nbsp;<span class="constructor">Cs_preamble_line</span>&nbsp;line_n])</code> is valid for parsing just in case
-    each string <code class="code">line_1</code>,...,<code class="code">line_n</code> has the following format:</p>
+<p><code class="code"><span class="constructor">Cs_preamble</span>&nbsp;(<span class="constructor">Cs_preamble_lines</span>&nbsp;[<span class="constructor">Cs_preamble_line</span>&nbsp;line_1;...;<span class="constructor">Cs_preamble_line</span>&nbsp;line_n])</code>
+    is valid for parsing just in case each string
+    <code class="code">line_1</code>,...,<code class="code">line_n</code> has the following format:</p>
 
 <pre class="verbatim">    LINE ::= | 'doc-width=' NAT
              | 'left-margin=' NAT
@@ -654,7 +657,9 @@
 <pre><span id="VALpath_to_app_node"><span class="keyword">val</span> <a href="code_VALCommon_utils.path_to_app_node.html">path_to_app_node</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; <a href="Common_utils.html#TYPEt_path">t_path</a></code></pre>
 <pre><span id="VALpath_to_par_node"><span class="keyword">val</span> <a href="code_VALCommon_utils.path_to_par_node.html">path_to_par_node</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; <a href="Common_utils.html#TYPEt_path">t_path</a></code></pre>
 <pre><span id="VALlvl_of_path"><span class="keyword">val</span> <a href="code_VALCommon_utils.lvl_of_path.html">lvl_of_path</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; int</code></pre>
+<pre><span id="VALstring_of_ts_tag"><span class="keyword">val</span> <a href="code_VALCommon_utils.string_of_ts_tag.html">string_of_ts_tag</a></span> : <code class="type"><a href="Doc_types.html#TYPEts_tag">Doc_types.ts_tag</a> -&gt; string</code></pre>
 <pre><span id="VALstring_of_tr_id"><span class="keyword">val</span> <a href="code_VALCommon_utils.string_of_tr_id.html">string_of_tr_id</a></span> : <code class="type"><a href="Doc_types.html#TYPEtr_id">Doc_types.tr_id</a> -&gt; string</code></pre>
+<pre><span id="VALstring_of_tu_tag_or_id"><span class="keyword">val</span> <a href="code_VALCommon_utils.string_of_tu_tag_or_id.html">string_of_tu_tag_or_id</a></span> : <code class="type"><a href="Doc_types.html#TYPEtu_tag_or_id">Doc_types.tu_tag_or_id</a> -&gt; string</code></pre>
 <pre><span id="VALstring_of_path"><span class="keyword">val</span> <a href="code_VALCommon_utils.string_of_path.html">string_of_path</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt; <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; string</code></pre>
 <pre><span id="VALstring_of_ts_c_ref"><span class="keyword">val</span> <a href="code_VALCommon_utils.string_of_ts_c_ref.html">string_of_ts_c_ref</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_cref_table">t_cref_table</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; <a href="Doc_types.html#TYPEts_c_ref">Doc_types.ts_c_ref</a> -&gt; string</code></pre><div class="info ">
 <div class="info-desc">
@@ -671,8 +676,8 @@
 <pre><span id="VALlabel_of_path_opt"><span class="keyword">val</span> <a href="code_VALCommon_utils.label_of_path_opt.html">label_of_path_opt</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt; <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; string option</code></pre>
 <pre><span id="VALlabel_of_path"><span class="keyword">val</span> <a href="code_VALCommon_utils.label_of_path.html">label_of_path</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt; <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; string</code></pre><h3 id="2_Nodes">Nodes</h3>
 <pre><span id="VALnode_of_tu_par"><span class="keyword">val</span> <a href="code_VALCommon_utils.node_of_tu_par.html">node_of_tu_par</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt; int -&gt; <a href="Doc_types.html#TYPEtu_par">Doc_types.tu_par</a> -&gt; <a href="Common_utils.html#TYPEt_node">t_node</a></code></pre>
-<pre><span id="VALnode_of_blk_itm"><span class="keyword">val</span> <a href="code_VALCommon_utils.node_of_blk_itm.html">node_of_blk_itm</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; int -&gt; <a href="Doc_types.html#TYPEtr_blk_itm">Doc_types.tr_blk_itm</a> -&gt; <a href="Common_utils.html#TYPEt_node">t_node</a></code></pre>
-<pre><span id="VALnode_of_dsp_line"><span class="keyword">val</span> <a href="code_VALCommon_utils.node_of_dsp_line.html">node_of_dsp_line</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; int -&gt; <a href="Doc_types.html#TYPEtr_dsp_line">Doc_types.tr_dsp_line</a> -&gt; <a href="Common_utils.html#TYPEt_node">t_node</a></code></pre><h3 id="2_Repeat">Repeat</h3>
+<pre><span id="VALnode_of_tr_blk_itm"><span class="keyword">val</span> <a href="code_VALCommon_utils.node_of_tr_blk_itm.html">node_of_tr_blk_itm</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; int -&gt; <a href="Doc_types.html#TYPEtr_blk_itm">Doc_types.tr_blk_itm</a> -&gt; <a href="Common_utils.html#TYPEt_node">t_node</a></code></pre>
+<pre><span id="VALnode_of_tr_dsp_line"><span class="keyword">val</span> <a href="code_VALCommon_utils.node_of_tr_dsp_line.html">node_of_tr_dsp_line</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; int -&gt; <a href="Doc_types.html#TYPEtr_dsp_line">Doc_types.tr_dsp_line</a> -&gt; <a href="Common_utils.html#TYPEt_node">t_node</a></code></pre><h3 id="2_Repeat">Repeat</h3>
 <pre><span id="VALpar_restated_of_tr_id"><span class="keyword">val</span> <a href="code_VALCommon_utils.par_restated_of_tr_id.html">par_restated_of_tr_id</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_cref_table">t_cref_table</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt;<br>       <a href="Doc_types.html#TYPEtr_id">Doc_types.tr_id</a> -&gt; (<a href="Doc_types.html#TYPEtr_par_std">Doc_types.tr_par_std</a> * <a href="Common_utils.html#TYPEt_path">t_path</a>) option</code></pre><h3 id="2_Date">Date</h3>
 <pre><code><span id="TYPEt_time"><span class="keyword">type</span> <code class="type"></code>t_time</span> = {</code></pre><table class="typetable">
 <tr>
@@ -757,6 +762,39 @@
 <pre><span id="VALstring_of_ts_nte_inline"><span class="keyword">val</span> <a href="code_VALCommon_utils.string_of_ts_nte_inline.html">string_of_ts_nte_inline</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_nte_table">t_nte_table</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; <a href="Doc_types.html#TYPEts_nte_inline">Doc_types.ts_nte_inline</a> -&gt; string</code></pre>
 <pre><span id="VALnte_table_of_ts_hdr_opt"><span class="keyword">val</span> <a href="code_VALCommon_utils.nte_table_of_ts_hdr_opt.html">nte_table_of_ts_hdr_opt</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_cref_table">t_cref_table</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_nte_table">t_nte_table</a> -&gt;<br>       <a href="Doc_types.html#TYPEts_hdr">Doc_types.ts_hdr</a> option -&gt; <a href="Common_utils.html#TYPEt_nte_table">t_nte_table</a></code></pre>
 <pre><span id="VALreference_of_ts_nte_ref"><span class="keyword">val</span> <a href="code_VALCommon_utils.reference_of_ts_nte_ref.html">reference_of_ts_nte_ref</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">t_doc_settings</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_cref_table">t_cref_table</a> -&gt;<br>       <a href="Common_utils.html#TYPEt_path">t_path</a> -&gt; <a href="Doc_types.html#TYPEts_nte_ref">Doc_types.ts_nte_ref</a> -&gt; <a href="Doc_types.html#TYPEtr_blk_nte">Doc_types.tr_blk_nte</a> option</code></pre><h3 id="2_Options">Options</h3>
+<pre><code><span id="TYPEt_nmm_options"><span class="keyword">type</span> <code class="type"></code>t_nmm_options</span> = {</code></pre><table class="typetable">
+<tr>
+<td align="left" valign="top" >
+<code>&nbsp;&nbsp;</code></td>
+<td align="left" valign="top" >
+<code><span id="TYPEELTt_nmm_options.indent">indent</span>&nbsp;: <code class="type">int option</code>;</code></td>
+
+</tr>
+<tr>
+<td align="left" valign="top" >
+<code>&nbsp;&nbsp;</code></td>
+<td align="left" valign="top" >
+<code><span id="TYPEELTt_nmm_options.width">width</span>&nbsp;: <code class="type">int option</code>;</code></td>
+
+</tr>
+<tr>
+<td align="left" valign="top" >
+<code>&nbsp;&nbsp;</code></td>
+<td align="left" valign="top" >
+<code><span id="TYPEELTt_nmm_options.tags">tags</span>&nbsp;: <code class="type">string option</code>;</code></td>
+
+</tr>
+<tr>
+<td align="left" valign="top" >
+<code>&nbsp;&nbsp;</code></td>
+<td align="left" valign="top" >
+<code><span id="TYPEELTt_nmm_options.quiet">quiet</span>&nbsp;: <code class="type">bool</code>;</code></td>
+
+</tr></table>
+<code>}</code>
+
+
+
 <pre><code><span id="TYPEt_txt_options"><span class="keyword">type</span> <code class="type"></code>t_txt_options</span> = {</code></pre><table class="typetable">
 <tr>
 <td align="left" valign="top" >
@@ -928,8 +966,10 @@
 <pre><span id="VALaxml_options_of_html_options"><span class="keyword">val</span> <a href="code_VALCommon_utils.axml_options_of_html_options.html">axml_options_of_html_options</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_html_options">t_html_options</a> -&gt; <a href="Common_utils.html#TYPEt_axml_options">t_axml_options</a></code></pre>
 <pre><span id="VALaxml_options_of_txt_options"><span class="keyword">val</span> <a href="code_VALCommon_utils.axml_options_of_txt_options.html">axml_options_of_txt_options</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_txt_options">t_txt_options</a> -&gt; <a href="Common_utils.html#TYPEt_axml_options">t_axml_options</a></code></pre>
 <pre><span id="VALaxml_options_of_exml_options"><span class="keyword">val</span> <a href="code_VALCommon_utils.axml_options_of_exml_options.html">axml_options_of_exml_options</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_exml_options">t_exml_options</a> -&gt; <a href="Common_utils.html#TYPEt_axml_options">t_axml_options</a></code></pre>
+<pre><span id="VALaxml_options_of_nmm_options"><span class="keyword">val</span> <a href="code_VALCommon_utils.axml_options_of_nmm_options.html">axml_options_of_nmm_options</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_nmm_options">t_nmm_options</a> -&gt; <a href="Common_utils.html#TYPEt_axml_options">t_axml_options</a></code></pre>
+<pre><span id="VALnmm_options_default"><span class="keyword">val</span> <a href="code_VALCommon_utils.nmm_options_default.html">nmm_options_default</a></span> : <code class="type">unit -&gt; <a href="Common_utils.html#TYPEt_nmm_options">t_nmm_options</a></code></pre>
 <pre><span id="VALtxt_options_default"><span class="keyword">val</span> <a href="code_VALCommon_utils.txt_options_default.html">txt_options_default</a></span> : <code class="type">unit -&gt; <a href="Common_utils.html#TYPEt_txt_options">t_txt_options</a></code></pre>
 <pre><span id="VALhtml_options_default"><span class="keyword">val</span> <a href="code_VALCommon_utils.html_options_default.html">html_options_default</a></span> : <code class="type">unit -&gt; <a href="Common_utils.html#TYPEt_html_options">t_html_options</a></code></pre>
 <pre><span id="VALexml_options_default"><span class="keyword">val</span> <a href="code_VALCommon_utils.exml_options_default.html">exml_options_default</a></span> : <code class="type">unit -&gt; <a href="Common_utils.html#TYPEt_exml_options">t_exml_options</a></code></pre>
 <pre><span id="VALaxml_options_default"><span class="keyword">val</span> <a href="code_VALCommon_utils.axml_options_default.html">axml_options_default</a></span> : <code class="type">unit -&gt; <a href="Common_utils.html#TYPEt_axml_options">t_axml_options</a></code></pre>
-<pre><span id="VALtxt_units_of_txt_lines"><span class="keyword">val</span> <a href="code_VALCommon_utils.txt_units_of_txt_lines.html">txt_units_of_txt_lines</a></span> : <code class="type"><a href="Doc_types.html#TYPEts_txt_lines">Doc_types.ts_txt_lines</a> -&gt; <a href="Doc_types.html#TYPEtu_txt_unit">Doc_types.tu_txt_unit</a> list</code></pre></body></html>
+<pre><span id="VALtxt_units_of_ts_txt_lines"><span class="keyword">val</span> <a href="code_VALCommon_utils.txt_units_of_ts_txt_lines.html">txt_units_of_ts_txt_lines</a></span> : <code class="type"><a href="Doc_types.html#TYPEts_txt_lines">Doc_types.ts_txt_lines</a> -&gt; <a href="Doc_types.html#TYPEtu_txt_unit">Doc_types.tu_txt_unit</a> list</code></pre></body></html>

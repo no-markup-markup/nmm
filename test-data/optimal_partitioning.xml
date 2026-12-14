@@ -212,7 +212,7 @@
 <cu_dsp_line_lbld>
 <cr_dsp_line_lbld>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
@@ -243,7 +243,7 @@
 <cu_dsp_line_lbld>
 <cr_dsp_line_lbld>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cr_id>
 <cs_tag>DSP</cs_tag>
@@ -557,7 +557,7 @@
 <cu_dsp_line_lbld>
 <cr_dsp_line_lbld>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cr_id>
 <cs_tag>DSP</cs_tag>
@@ -605,7 +605,7 @@
 <cu_dsp_line_lbld>
 <cr_dsp_line_lbld>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cr_id>
 <cs_tag>DSP</cs_tag>

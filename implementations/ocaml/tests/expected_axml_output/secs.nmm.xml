@@ -82,7 +82,25 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Emphasized text spanning multiple lines in the source code without breaking a sweat</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Emphasized text</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>spanning multiple</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>lines in the source code without breaking a sweat</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>.</cs_txt_unit_wysiwyg>
@@ -227,13 +245,31 @@
 <cs_txt_unit_wysiwyg>Furthermore, each item can be </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>named</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>named</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg> and </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>referred to</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>referred</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>to</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
@@ -702,7 +738,13 @@
 <cs_txt_unit_wysiwyg>Section headers are optional, but recommended. They may contain both </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>emphasized text</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>emphasized text</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg> and references, neither of which are recommended.</cs_txt_unit_wysiwyg>
@@ -761,7 +803,13 @@
 <cs_txt_unit_wysiwyg>This is a </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>paragraph header</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>paragraph header</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>, referencing </cs_txt_unit_wysiwyg>

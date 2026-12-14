@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -26,12 +27,10 @@
 <link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Main.html_body_of_nmm</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> html_body_of_nmm (options : <span class="constructor">Common_utils</span>.t_html_options)
-    (path : string) : string =
+<code class="code"><span class="keyword">let</span> html_body_of_nmm (options : <span class="constructor">Common_utils</span>.t_html_options) (path : string) :
+    string =
   <span class="keyword">let</span> axml_options : <span class="constructor">Common_utils</span>.t_axml_options =
     <span class="constructor">Common_utils</span>.axml_options_of_html_options options
   <span class="keyword">in</span>
-  <span class="keyword">let</span> doc : <span class="constructor">Doc_types</span>.tr_doc =
-    doc_of_nmm axml_options path
-  <span class="keyword">in</span>
+  <span class="keyword">let</span> doc : <span class="constructor">Doc_types</span>.tr_doc = doc_of_nmm axml_options path <span class="keyword">in</span>
   html_body_of_doc options doc</code></body></html>

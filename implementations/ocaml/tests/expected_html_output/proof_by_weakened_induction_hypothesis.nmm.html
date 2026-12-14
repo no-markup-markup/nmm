@@ -433,7 +433,7 @@
 <p class="blk txt">Inductive step: if the sum of the first n odd numbers is a perfect square k², then the sum of the first n + 1 odd numbers is</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">1 + 3 + ... + (2n - 1) + (2n + 1) = k² + 2n + 1</div>
+<pre class="dsp_line_main">1 + 3 + ... + (2n - 1) + (2n + 1) = k² + 2n + 1</pre>
 </div>
 </div>
 <p class="blk txt">But it is not true that k² + 2n + 1 is a perfect square for all k and n. So we are “stuck”.</p>
@@ -479,23 +479,23 @@
 <div class="DSP dsp_line" id="DSP_bad1">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">PA ⊬ φ(0) ∧ ∀x(φ(x) → φ(x&apos;))</div>
+<pre class="dsp_line_main">PA ⊬ φ(0) ∧ ∀x(φ(x) → φ(x&apos;))</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_bad2">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">PA ⊢ ψ(0) ∧ ∀x(ψ(x) → ψ(x&apos;))</div>
+<pre class="dsp_line_main">PA ⊢ ψ(0) ∧ ∀x(ψ(x) → ψ(x&apos;))</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_bad3">
 <div class="dsp_line_lbl">(c)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">PA ⊢ ∀xψ(x) → ∀xφ(x)</div>
+<pre class="dsp_line_main">PA ⊢ ∀xψ(x) → ∀xφ(x)</pre>
 </div>
 </div>
 <p class="blk txt">In fact, this situation is impossible: <a class="txt_unit_c_ref" href="#DSP_bad2">(b)</a> yields PA ⊢ ∀xψ(x), which by <a class="txt_unit_c_ref" href="#DSP_bad3">(c)</a> yields PA ⊢ ∀xφ(x), which by pure logic yields</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">PA ⊢ φ(0) ∧ ∀x(φ(x) → φ(x&apos;))</div>
+<pre class="dsp_line_main">PA ⊢ φ(0) ∧ ∀x(φ(x) → φ(x&apos;))</pre>
 </div>
 </div>
 <p class="blk txt">which contradicts <a class="txt_unit_c_ref" href="#DSP_bad1">(a)</a>.</p>
@@ -508,13 +508,13 @@
 <p class="blk txt">Instead, the situation may perhaps be characterized as follows: starting from the axioms of Peano arithmetic minus the induction axioms, we successively prove more and more theorems using logic and the rule of induction:</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">φ(0)   ∀x(φ(x) → φ(x&apos;))</div>
+<pre class="dsp_line_main">φ(0)   ∀x(φ(x) → φ(x&apos;))</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">───────────────────────</div>
+<pre class="dsp_line_main">───────────────────────</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">         ∀xφ(x)</div>
+<pre class="dsp_line_main">         ∀xφ(x)</pre>
 </div>
 </div>
 <p class="blk txt">Suppose that, at some stage in this process of mathematical inquiry, we have reached a theory T consisting of the axioms and hitherto proved theorems. Then, as we show in <a class="txt_unit_c_ref" href="#SEC_model">§ 3</a> below, a situation may indeed arise satisfying the following definition:</p>
@@ -531,17 +531,17 @@
 <div class="DSP dsp_line" id="DSP_good1">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊬ φ(0) ∧ ∀x(φ(x) → φ(x&apos;))</div>
+<pre class="dsp_line_main">T ⊬ φ(0) ∧ ∀x(φ(x) → φ(x&apos;))</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_good2">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊢ ψ(0) ∧ ∀x(ψ(x) → ψ(x&apos;))</div>
+<pre class="dsp_line_main">T ⊢ ψ(0) ∧ ∀x(ψ(x) → ψ(x&apos;))</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_good3">
 <div class="dsp_line_lbl">(c)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊢ ∀xψ(x) → ∀xφ(x)</div>
+<pre class="dsp_line_main">T ⊢ ∀xψ(x) → ∀xφ(x)</pre>
 </div>
 </div>
 </div>
@@ -575,7 +575,7 @@
 <p class="blk txt">We define a non-standard model M of Robinson arithmetic as follows. Let</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">A = {..., a[−2], a[−1], a[0] ,a[1] , a[2], ...}</div>
+<pre class="dsp_line_main">A = {..., a[−2], a[−1], a[0] ,a[1] , a[2], ...}</pre>
 </div>
 </div>
 <p class="blk txt">be a countably infinite set disjoint from the natural numbers ℕ, and let the domain of the model be ℕ ∪ A. We shall call A the (set of) <em class="txt_unit_emph">non-standard numbers</em> (of M). Let the constant 0 be interpreted as the number 0, and extend the interpretation of the function symbols &apos;, +, and × to the non-standard numbers as follows:</p>
@@ -583,42 +583,42 @@
 <div class="DSP dsp_line" id="DSP_m1">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">a[z]&apos; = a[z+1] for z ∈ ℤ.</div>
+<pre class="dsp_line_main">a[z]&apos; = a[z+1] for z ∈ ℤ.</pre>
 </div>
 </div>
 <div class="blk dsp">
 <div class="DSP dsp_line" id="DSP_m2">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">a[z] + n = n + a[z] = a[z+n] for z ∈ ℤ and n ∈ ℕ.</div>
+<pre class="dsp_line_main">a[z] + n = n + a[z] = a[z+n] for z ∈ ℤ and n ∈ ℕ.</pre>
 </div>
 </div>
 <div class="blk dsp">
 <div class="DSP dsp_line" id="DSP_m3">
 <div class="dsp_line_lbl">(c)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">a[z] + a[u] = a[u] + a[z] = a[z+u] for z,u ∈ ℤ.</div>
+<pre class="dsp_line_main">a[z] + a[u] = a[u] + a[z] = a[z+u] for z,u ∈ ℤ.</pre>
 </div>
 </div>
 <div class="blk dsp">
 <div class="DSP dsp_line" id="DSP_m4">
 <div class="dsp_line_lbl">(d)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">a[z] × 0 = 0 × a[z] = 0 for z ∈ ℤ.</div>
+<pre class="dsp_line_main">a[z] × 0 = 0 × a[z] = 0 for z ∈ ℤ.</pre>
 </div>
 </div>
 <div class="blk dsp">
 <div class="DSP dsp_line" id="DSP_m5">
 <div class="dsp_line_lbl">(e)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">a[z] × n = n × a[z] = a[z × n] for z ∈ ℤ and n ∈ ℕ − {0}.</div>
+<pre class="dsp_line_main">a[z] × n = n × a[z] = a[z × n] for z ∈ ℤ and n ∈ ℕ − {0}.</pre>
 </div>
 </div>
 <div class="blk dsp">
 <div class="DSP dsp_line" id="DSP_m6">
 <div class="dsp_line_lbl">(f)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">a[z] × a[u] = a[u] × a[z] = a[z × u] for z,u ∈ ℤ.</div>
+<pre class="dsp_line_main">a[z] × a[u] = a[u] × a[z] = a[z × u] for z,u ∈ ℤ.</pre>
 </div>
 </div>
 </div>
@@ -639,16 +639,16 @@
 <p class="blk txt">To verify that cases of proof by non-straightforward induction are indeed possible, it suffices to find <em class="txt_unit_emph">true</em> formulas φ(x) and ψ(x) (<em class="txt_unit_emph">true</em> in the sense of being satisfied by all natural numbers in the standard model as well as in the non-standard model) with the following profile regarding the non-standard numbers of M:</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">       ...  a[−2]  a[−1]  a[0]   a[1]   a[2]   ...</div>
+<pre class="dsp_line_main">       ...  a[−2]  a[−1]  a[0]   a[1]   a[2]   ...</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">     ──────────────────────────────────────────────</div>
+<pre class="dsp_line_main">     ──────────────────────────────────────────────</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">φ(x) | ...  false  false  true   false  false  ...</div>
+<pre class="dsp_line_main">φ(x) | ...  false  false  true   false  false  ...</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">ψ(x) | ...  false  false  false  false  false  ...</div>
+<pre class="dsp_line_main">ψ(x) | ...  false  false  false  false  false  ...</pre>
 </div>
 </div>
 <p class="blk txt">The induction step will then fail for φ(x) with a[0] assigned to x, but will not fail for ψ(x). Granted as much, we can let T be the theory you get by adding, to minimal arithmetic, the axioms</p>
@@ -656,25 +656,25 @@
 <div class="DSP dsp_line" id="DSP_ind">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">ψ(0) ∧ ∀x(ψ(x) → ψ(x&apos;))</div>
+<pre class="dsp_line_main">ψ(0) ∧ ∀x(ψ(x) → ψ(x&apos;))</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_imp">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">∀xψ(x) → ∀xφ(x)</div>
+<pre class="dsp_line_main">∀xψ(x) → ∀xφ(x)</pre>
 </div>
 </div>
 <p class="blk txt">Since <a class="txt_unit_c_ref" href="#DSP_ind">(a)</a> and <a class="txt_unit_c_ref" href="#DSP_imp">(b)</a> will be true in M, the model will satisfy T. Moreover, <a class="txt_unit_c_ref" href="#DSP_good1">(a) of Definition 2.3</a> will be satisfied as witnessed by a[0] assigned to x.</p>
 <p class="blk txt">For instance, let φ(x) be the formula</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">∀y∀z(x = x × x ∨ (y + x = z + x → y = z))</div>
+<pre class="dsp_line_main">∀y∀z(x = x × x ∨ (y + x = z + x → y = z))</pre>
 </div>
 </div>
 <p class="blk txt">and let ψ(x) be the formula</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">∀y∀z(y + x = z + x → y = z)</div>
+<pre class="dsp_line_main">∀y∀z(y + x = z + x → y = z)</pre>
 </div>
 </div>
 <p class="blk txt">Clearly, ψ(x) characterizes the non-standard numbers of M in the sense that they and only they fail to satisfy it. But due to <a class="txt_unit_c_ref" href="#DSP_m5">(e) of ¶ 3.1</a>, φ(x) is satisfied by M in the special case of a[0] being assigned to x.</p>
@@ -706,17 +706,17 @@
 <div class="DSP dsp_line" id="DSP_inc1">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊢ ∀xφ(x) → ∀xψ(x)</div>
+<pre class="dsp_line_main">T ⊢ ∀xφ(x) → ∀xψ(x)</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_inc2">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊬ ∀x(ψ(x) → φ(x))</div>
+<pre class="dsp_line_main">T ⊬ ∀x(ψ(x) → φ(x))</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_inc3">
 <div class="dsp_line_lbl">(c)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊬ ∀x(φ(x) → ψ(x))</div>
+<pre class="dsp_line_main">T ⊬ ∀x(φ(x) → ψ(x))</pre>
 </div>
 </div>
 </div>
@@ -729,7 +729,7 @@
 <p class="blk txt">By <a class="txt_unit_c_ref" href="#DSP_inc1">(a) of Definition 4.2</a> and <a class="txt_unit_c_ref" href="#DSP_good3">(c) of Definition 2.3</a>, we have in effect</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">T ⊢ ∀xφ(x) ↔ ∀xψ(x)</div>
+<pre class="dsp_line_main">T ⊢ ∀xφ(x) ↔ ∀xψ(x)</pre>
 </div>
 </div>
 <p class="blk txt">But because of <a class="txt_unit_c_ref" href="#DSP_inc2">(b) of Definition 4.2</a> and <a class="txt_unit_c_ref" href="#DSP_inc3">(c) of Definition 4.2</a>, we may still say that φ(x) and  ψ(x) are <em class="txt_unit_emph">incomparable</em> relative to T.</p>
@@ -751,28 +751,28 @@
 <p class="blk txt">To show that proof by incomparable induction hypothesis is possible, it suffices to find true formulas φ(x) and ψ(x) with the following profile regarding the non-standard numbers of M:</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">       ...  a[−2]  a[−1]  a[0]   a[1]   a[2]   ...</div>
+<pre class="dsp_line_main">       ...  a[−2]  a[−1]  a[0]   a[1]   a[2]   ...</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">     ──────────────────────────────────────────────</div>
+<pre class="dsp_line_main">     ──────────────────────────────────────────────</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">φ(x) | ...  true   true   true   false  false  ...</div>
+<pre class="dsp_line_main">φ(x) | ...  true   true   true   false  false  ...</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">ψ(x) | ...  false  false  true   true   true   ...</div>
+<pre class="dsp_line_main">ψ(x) | ...  false  false  true   true   true   ...</pre>
 </div>
 </div>
 <p class="blk txt">For instance, let φ(x) be the formula</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">∀y(x ≠ y ∧ ∃z(y + z = x) → x × x ≠ y × y)</div>
+<pre class="dsp_line_main">∀y(x ≠ y ∧ ∃z(y + z = x) → x × x ≠ y × y)</pre>
 </div>
 </div>
 <p class="blk txt">and let ψ(x) be the formula</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">∀y(x ≠ y ∧ ∃z(x + z = y) → x × x ≠ y × y)</div>
+<pre class="dsp_line_main">∀y(x ≠ y ∧ ∃z(x + z = y) → x × x ≠ y × y)</pre>
 </div>
 </div>
 <p class="blk txt">Observe that, by simple relabeling of variables, we have</p>
@@ -780,7 +780,7 @@
 <div class="dsp_line">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">⊢ ∀xφ(x) ↔ ∀xψ(x)</div>
+<pre class="dsp_line_main">⊢ ∀xφ(x) ↔ ∀xψ(x)</pre>
 </div>
 </div>
 <p class="blk txt">Thus, let T be the theory you get by adding, to minimal arithmetic, the axiom</p>
@@ -788,7 +788,7 @@
 <div class="dsp_line">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">ψ(0) ∧ ∀x(ψ(x) → ψ(x&apos;))</div>
+<pre class="dsp_line_main">ψ(0) ∧ ∀x(ψ(x) → ψ(x&apos;))</pre>
 </div>
 </div>
 <p class="blk txt">Clearly, both φ(x) and ψ(x) are true of all natural numbers in the standard model. To verify that φ(x) has the required profile with respect to M, we need to consider the following two cases:</p>
@@ -820,17 +820,17 @@
 <div class="DSP dsp_line" id="DSP_weak1">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊢ ∀xφ(x) → ∀xψ(x)</div>
+<pre class="dsp_line_main">T ⊢ ∀xφ(x) → ∀xψ(x)</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_weak2">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊬ ∀x(ψ(x) → φ(x))</div>
+<pre class="dsp_line_main">T ⊬ ∀x(ψ(x) → φ(x))</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_weak3">
 <div class="dsp_line_lbl">(c)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊢ ∀x(φ(x) → ψ(x))</div>
+<pre class="dsp_line_main">T ⊢ ∀x(φ(x) → ψ(x))</pre>
 </div>
 </div>
 </div>
@@ -843,7 +843,7 @@
 <p class="blk txt">By <a class="txt_unit_c_ref" href="#DSP_weak1">(a) of Definition 4.6</a> and <a class="txt_unit_c_ref" href="#DSP_good3">(c) of Definition 2.3</a>, we have in effect</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">T ⊢ ∀xφ(x) ↔ ∀xψ(x)</div>
+<pre class="dsp_line_main">T ⊢ ∀xφ(x) ↔ ∀xψ(x)</pre>
 </div>
 </div>
 <p class="blk txt">But because of <a class="txt_unit_c_ref" href="#DSP_weak2">(b) of Definition 4.6</a> and <a class="txt_unit_c_ref" href="#DSP_weak3">(c) of Definition 4.6</a>, we may still say that ψ(x) is <em class="txt_unit_emph">weaker</em> than φ(x) relative to T.</p>
@@ -865,34 +865,34 @@
 <p class="blk txt">To show that proof by weakened induction hypothesis is possible, it suffices to find true  formulas φ(x) and ψ(x) with the following profile:</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">       ...  a[−2]  a[−1]  a[0]   a[1]   a[2]   ...</div>
+<pre class="dsp_line_main">       ...  a[−2]  a[−1]  a[0]   a[1]   a[2]   ...</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">     ──────────────────────────────────────────────</div>
+<pre class="dsp_line_main">     ──────────────────────────────────────────────</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">φ(x) | ...  false  false  true   false  false  ...</div>
+<pre class="dsp_line_main">φ(x) | ...  false  false  true   false  false  ...</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">ψ(x) | ...  false  false  true   true   true   ...</div>
+<pre class="dsp_line_main">ψ(x) | ...  false  false  true   true   true   ...</pre>
 </div>
 </div>
 <p class="blk txt">For instance, let φ(x) be the formula</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">∀y(x ≠ y → x × x ≠ y × y)</div>
+<pre class="dsp_line_main">∀y(x ≠ y → x × x ≠ y × y)</pre>
 </div>
 </div>
 <p class="blk txt">and let ψ(x) be the formula</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">∀y(x ≠ y ∧ ∃z(x + z = y) → x × x ≠ y × y)</div>
+<pre class="dsp_line_main">∀y(x ≠ y ∧ ∃z(x + z = y) → x × x ≠ y × y)</pre>
 </div>
 </div>
 <p class="blk txt">Observe that ⊢ ∀x(φ(x) → ψ(x)). It should be clear from <a class="txt_unit_c_ref" href="#PRF_inc">Proof 4.5</a> that the formulas have the required profile. Moreover, with u &lt; v defined as</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">u ≠ v ∧ ∃z(u + z = v)</div>
+<pre class="dsp_line_main">u ≠ v ∧ ∃z(u + z = v)</pre>
 </div>
 </div>
 <p class="blk txt">we have</p>
@@ -900,7 +900,7 @@
 <div class="dsp_line">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">∀x∀y(x &lt; y ∨ x = y ∨ y &lt; x) ⊢ ∀xψ(x) → ∀xφ(x)</div>
+<pre class="dsp_line_main">∀x∀y(x &lt; y ∨ x = y ∨ y &lt; x) ⊢ ∀xψ(x) → ∀xφ(x)</pre>
 </div>
 </div>
 <p class="blk txt">To see why, assume that</p>
@@ -908,7 +908,7 @@
 <div class="DSP dsp_line" id="DSP_tot">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">∀x∀y(x &lt; y ∨ x = y ∨ y &lt; x)</div>
+<pre class="dsp_line_main">∀x∀y(x &lt; y ∨ x = y ∨ y &lt; x)</pre>
 </div>
 </div>
 <p class="blk txt">and</p>
@@ -916,13 +916,13 @@
 <div class="DSP dsp_line" id="DSP_psi">
 <div class="dsp_line_lbl">(c)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">∀x∀y(x ≠ y ∧ ∃z(x + z = y) → x × x ≠ y × y)</div>
+<pre class="dsp_line_main">∀x∀y(x ≠ y ∧ ∃z(x + z = y) → x × x ≠ y × y)</pre>
 </div>
 </div>
 <p class="blk txt">Suppose that x ≠ y. By <a class="txt_unit_c_ref" href="#DSP_tot">(b)</a>, we have x &lt; y or y &lt; x. In the case of x &lt; y, we have by definition that ∃z(x + z = y). Thus, by <a class="txt_unit_c_ref" href="#DSP_psi">(c)</a>, we have x × x ≠ y × y, as desired. In the case of y &lt; x, we have by definition that ∃z(y + z = x). By <a class="txt_unit_c_ref" href="#DSP_tot">(b)</a>, we get by relabeling of variables that</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">∀y∀x(y ≠ x ∧ ∃z(y + z = x) → y × y ≠ x × x)</div>
+<pre class="dsp_line_main">∀y∀x(y ≠ x ∧ ∃z(y + z = x) → y × y ≠ x × x)</pre>
 </div>
 </div>
 <p class="blk txt">Hence, by <a class="txt_unit_c_ref" href="#DSP_psi">(c)</a>, we get y × y ≠ x × x, which yields the desired result by pure logic.</p>
@@ -931,12 +931,12 @@
 <div class="dsp_line">
 <div class="dsp_line_lbl">(d)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">∀x∀y(x &lt; y ∨ x = y ∨ y &lt; x)</div>
+<pre class="dsp_line_main">∀x∀y(x &lt; y ∨ x = y ∨ y &lt; x)</pre>
 </div>
 <div class="dsp_line">
 <div class="dsp_line_lbl">(e)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">ψ(0) ∧ ∀x(ψ(x) → ψ(x&apos;))</div>
+<pre class="dsp_line_main">ψ(0) ∧ ∀x(ψ(x) → ψ(x&apos;))</pre>
 </div>
 </div>
 </div>
@@ -971,7 +971,7 @@
 <p class="blk txt">For each formula Θ(x,z̄), we define the corresponding induction axiom IΘ as the closed formula</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → ∀xθ(x,z̄)]</div>
+<pre class="dsp_line_main">∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → ∀xθ(x,z̄)]</pre>
 </div>
 </div>
 </div>
@@ -985,7 +985,7 @@
 <p class="blk txt">Let Θ(x,z̄) be a formula, and define φ(x) as</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → θ(x,z̄)]</div>
+<pre class="dsp_line_main">∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → θ(x,z̄)]</pre>
 </div>
 </div>
 <p class="blk txt">Then we have</p>
@@ -993,7 +993,7 @@
 <div class="LMA dsp_line" id="LMA_lma1">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">⊢ φ(0) ∧ ∀x(φ(x) → φ(x&apos;)) </div>
+<pre class="dsp_line_main">⊢ φ(0) ∧ ∀x(φ(x) → φ(x&apos;)) </pre>
 </div>
 </div>
 <p class="blk txt">and</p>
@@ -1001,7 +1001,7 @@
 <div class="LMA dsp_line" id="LMA_lma2">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">⊢ ∀xφ(x) ↔ Iθ</div>
+<pre class="dsp_line_main">⊢ ∀xφ(x) ↔ Iθ</pre>
 </div>
 </div>
 </div>
@@ -1016,7 +1016,7 @@
 <div class="DSP dsp_line" id="DSP_lma1ass1">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → θ(a,z̄)]</div>
+<pre class="dsp_line_main">∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → θ(a,z̄)]</pre>
 </div>
 </div>
 <p class="blk txt">Assume also </p>
@@ -1024,25 +1024,25 @@
 <div class="DSP dsp_line" id="DSP_lma1ass2">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">θ(0, b̄) ∧ ∀y(θ(y, b̄) → θ(y&apos;,b̄))</div>
+<pre class="dsp_line_main">θ(0, b̄) ∧ ∀y(θ(y, b̄) → θ(y&apos;,b̄))</pre>
 </div>
 </div>
 <p class="blk txt">By <a class="txt_unit_c_ref" href="#DSP_lma1ass1">(a)</a> and ∀-elimination, we have</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄)) → θ(a,b̄)</div>
+<pre class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄)) → θ(a,b̄)</pre>
 </div>
 </div>
 <p class="blk txt">With <a class="txt_unit_c_ref" href="#DSP_lma1ass2">(b)</a>, →-elimination yields Θ(a,b̄). By the second conjunct of <a class="txt_unit_c_ref" href="#DSP_lma1ass2">(b)</a>, this yields Θ(a&apos;,b̄). Discharing <a class="txt_unit_c_ref" href="#DSP_lma1ass2">(b)</a>, →-introduction yields</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄)) → θ(a&apos;,b̄)</div>
+<pre class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄)) → θ(a&apos;,b̄)</pre>
 </div>
 </div>
 <p class="blk txt">By ∀-introduction, we get</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → θ(a&apos;,z̄)]</div>
+<pre class="dsp_line_main">∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → θ(a&apos;,z̄)]</pre>
 </div>
 </div>
 <p class="blk txt">Discharging <a class="txt_unit_c_ref" href="#DSP_lma1ass1">(a)</a>, →-introduction yields ⊢ φ(a) → φ(a&apos;), and ∀-introduction finally yields ⊢ ∀x(φ(x) → φ(x&apos;)).</p>
@@ -1051,7 +1051,7 @@
 <div class="DSP dsp_line" id="DSP_lma2ass1">
 <div class="dsp_line_lbl">(c)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → ∀xθ(x,z̄)]</div>
+<pre class="dsp_line_main">∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → ∀xθ(x,z̄)]</pre>
 </div>
 </div>
 <p class="blk txt">We need to show ∀xφ(x), i.e.</p>
@@ -1059,7 +1059,7 @@
 <div class="DSP dsp_line" id="DSP_lma2goal">
 <div class="dsp_line_lbl">(d)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">∀x∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → θ(x,z̄)]</div>
+<pre class="dsp_line_main">∀x∀z̄[θ(0,z̄) ∧ ∀y(θ(y,z̄) → θ(y&apos;,z̄)) → θ(x,z̄)]</pre>
 </div>
 </div>
 <p class="blk txt">To this end, assume</p>
@@ -1067,13 +1067,13 @@
 <div class="DSP dsp_line" id="DSP_lma2ass2">
 <div class="dsp_line_lbl">(e)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄))</div>
+<pre class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄))</pre>
 </div>
 </div>
 <p class="blk txt">By <a class="txt_unit_c_ref" href="#DSP_lma2ass1">(c)</a> and ∀-elimination, we get</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄)) → ∀xθ(x,b̄)</div>
+<pre class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄)) → ∀xθ(x,b̄)</pre>
 </div>
 </div>
 <p class="blk txt">With <a class="txt_unit_c_ref" href="#DSP_lma2ass2">(e)</a>, →-elimination yields ∀xθ(x,b̄), which by ∀-elimination yields θ(a,b̄). Discharging <a class="txt_unit_c_ref" href="#DSP_lma2ass2">(e)</a>, →-introduction followed by ∀-introduction yields <a class="txt_unit_c_ref" href="#DSP_lma2goal">(d)</a>.</p>
@@ -1082,13 +1082,13 @@
 <div class="DSP dsp_line" id="DSP_lma2ass3">
 <div class="dsp_line_lbl">(f)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄))</div>
+<pre class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄))</pre>
 </div>
 </div>
 <p class="blk txt">By <a class="txt_unit_c_ref" href="#DSP_lma2goal">(d)</a> and ∀-elimination, we get</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄)) → θ(a,b̄)</div>
+<pre class="dsp_line_main">θ(0,b̄) ∧ ∀y(θ(y,b̄) → θ(y&apos;,b̄)) → θ(a,b̄)</pre>
 </div>
 </div>
 <p class="blk txt">Together with <a class="txt_unit_c_ref" href="#DSP_lma2ass3">(f)</a> and →-elimination, this yields get θ(a,b̄). By ∀-introduction, this yields ∀xΘ(x,b̄). Discharging <a class="txt_unit_c_ref" href="#DSP_lma2ass3">(f)</a>, →-introduction followed by ∀-introduction yields <a class="txt_unit_c_ref" href="#DSP_lma2ass1">(c)</a>.</p>
@@ -1105,7 +1105,7 @@
 <div class="DSP dsp_line" id="DSP_fct1.1">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">⊢ ϕ(0) ∧ ∀x(ϕ(x) → ϕ(x&apos;))</div>
+<pre class="dsp_line_main">⊢ ϕ(0) ∧ ∀x(ϕ(x) → ϕ(x&apos;))</pre>
 </div>
 </div>
 <p class="blk txt">and</p>
@@ -1113,7 +1113,7 @@
 <div class="DSP dsp_line" id="DSP_fct1.2">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">⊢ ∀xϕ(x) ↔ Iθ₁ ∧ ... ∧ Iθₙ</div>
+<pre class="dsp_line_main">⊢ ∀xϕ(x) ↔ Iθ₁ ∧ ... ∧ Iθₙ</pre>
 </div>
 </div>
 </div>
@@ -1128,7 +1128,7 @@
 <div class="DSP dsp_line" id="DSP_prf1.1">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">⊢ φₖ(0) ∧ ∀x(φₖ(x) → φₖ(x&apos;))</div>
+<pre class="dsp_line_main">⊢ φₖ(0) ∧ ∀x(φₖ(x) → φₖ(x&apos;))</pre>
 </div>
 </div>
 <p class="blk txt">and</p>
@@ -1136,13 +1136,13 @@
 <div class="DSP dsp_line" id="DSP_prf1.2">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">⊢ ∀xφₖ(x) ↔ Iθₖ</div>
+<pre class="dsp_line_main">⊢ ∀xφₖ(x) ↔ Iθₖ</pre>
 </div>
 </div>
 <p class="blk txt">Define φ(x) as φ₁(x) ∧ ... ∧ φₙ(x). Then <a class="txt_unit_c_ref" href="#DSP_fct1.1">(a) of Fact 5.5</a> easily follows from <a class="txt_unit_c_ref" href="#DSP_prf1.1">(a)</a>. Likewise, <a class="txt_unit_c_ref" href="#DSP_fct1.2">(b) of Fact 5.5</a> follows from <a class="txt_unit_c_ref" href="#DSP_prf1.2">(b)</a> and the fact that</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">⊢ ∀xφ₁(x) ∧ ... ∧ ∀xφₙ(x) ↔ ∀x(φ₁(x) ∧ ... ∧ φₙ(x))</div>
+<pre class="dsp_line_main">⊢ ∀xφ₁(x) ∧ ... ∧ ∀xφₙ(x) ↔ ∀x(φ₁(x) ∧ ... ∧ φₙ(x))</pre>
 </div>
 </div>
 </div>
@@ -1163,13 +1163,13 @@
 <p class="blk txt">By <a class="txt_unit_c_ref" href="#FCT_fct1">Fact 5.5</a>, there is a formula φ(x) such that</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">⊢ φ(0) ∧ ∀x(φ(x) → φ(x&apos;))</div>
+<pre class="dsp_line_main">⊢ φ(0) ∧ ∀x(φ(x) → φ(x&apos;))</pre>
 </div>
 </div>
 <p class="blk txt">and</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">⊢ ∀xφ(x) ↔ Iθ₁ ∧ ... ∧ Iθₙ</div>
+<pre class="dsp_line_main">⊢ ∀xφ(x) ↔ Iθ₁ ∧ ... ∧ Iθₙ</pre>
 </div>
 </div>
 <p class="blk txt">What remains is to observe that ⊢ ∀xφ(x) ↔ Iφ. Left to right follows essentially by ∀-elimination. For right to left, assume Iφ. Then ∀xφ(x) follows by →-elimination.</p>
@@ -1203,12 +1203,12 @@
 <div class="DSP dsp_line" id="DSP_fct2.1">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T + IND ⊢ ∀xφ(x)</div>
+<pre class="dsp_line_main">T + IND ⊢ ∀xφ(x)</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_fct2.2">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊬ ∀xφ(x)</div>
+<pre class="dsp_line_main">T ⊬ ∀xφ(x)</pre>
 </div>
 </div>
 <p class="blk txt">and there is ψ(x) such that</p>
@@ -1216,7 +1216,7 @@
 <div class="DSP dsp_line" id="DSP_fct2.3">
 <div class="dsp_line_lbl">(c)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T + Iψ ⊢ ∀xφ(x)</div>
+<pre class="dsp_line_main">T + Iψ ⊢ ∀xφ(x)</pre>
 </div>
 </div>
 <p class="blk txt">Moreover, for any such ψ(x), we have </p>
@@ -1224,7 +1224,7 @@
 <div class="DSP dsp_line" id="DSP_fct2.4">
 <div class="dsp_line_lbl">(d)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">T ⊬ ∀x(ψ(x) → φ(x))</div>
+<pre class="dsp_line_main">T ⊬ ∀x(ψ(x) → φ(x))</pre>
 </div>
 </div>
 </div>

@@ -92,6 +92,7 @@ docs: bin/nmm-ocaml
 		tags.mli tags.ml \
 		txt_utils.mli txt_utils.ml \
 		exml_utils.mli exml_utils.ml \
+		nmm_utils.mli nmm_utils.ml \
 		compiler_of_doc.mli compiler_of_doc.ml \
 		axml_of_doc.mli axml_of_doc.ml \
 		doc_of_axml.mli doc_of_axml.ml \
@@ -142,6 +143,7 @@ native: src
 		common_utils.mli common_utils.ml \
 		txt_utils.mli txt_utils.ml \
 		exml_utils.mli exml_utils.ml \
+		nmm_utils.mli nmm_utils.ml \
 		compiler_of_doc.mli compiler_of_doc.ml \
 		axml_of_doc.mli axml_of_doc.ml \
 		doc_of_axml.mli doc_of_axml.ml \
@@ -157,7 +159,8 @@ native: src
 		xml_right_parser.cmx xml_right_lexer.cmx xml_right.cmx \
 		nmm_parser.cmx nmm_lexer.cmx doc_of_nmm.cmx \
 		tags.cmx common_utils.cmx \
-		txt_utils.cmx exml_utils.cmx compiler_of_doc.cmx \
+		txt_utils.cmx exml_utils.cmx nmm_utils.cmx \
+		compiler_of_doc.cmx \
 		axml_of_doc.cmx doc_of_axml.cmx \
 		html_utils.cmx main.cmx test.cmx
 	ocamlfind ocamlopt -a -o nmm_ocaml.cmxa nmm_ocaml.cmx
@@ -205,6 +208,7 @@ byte: src
 		common_utils.mli common_utils.ml \
 		txt_utils.mli txt_utils.ml \
 		exml_utils.mli exml_utils.ml \
+		nmm_utils.mli nmm_utils.ml \
 		compiler_of_doc.mli compiler_of_doc.ml \
 		axml_of_doc.mli axml_of_doc.ml \
 		doc_of_axml.mli doc_of_axml.ml \
@@ -220,7 +224,8 @@ byte: src
 		xml_right_parser.cmo xml_right_lexer.cmo xml_right.cmo \
 		nmm_parser.cmo nmm_lexer.cmo doc_of_nmm.cmo \
 		tags.cmo common_utils.cmo \
-		txt_utils.cmo exml_utils.cmo compiler_of_doc.cmo \
+		txt_utils.cmo exml_utils.cmo nmm_utils.cmo\
+		compiler_of_doc.cmo \
 		axml_of_doc.cmo doc_of_axml.cmo \
 		html_utils.cmo main.cmo test.cmo
 	ocamlc -a -o nmm_ocaml.cma nmm_ocaml.cmo

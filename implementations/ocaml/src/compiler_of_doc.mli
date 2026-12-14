@@ -19,3 +19,18 @@ val exml_of_tr_doc : Common_utils.t_exml_options -> Doc_types.tr_doc -> Xml.xml
 val margin_labels_of_tr_doc :
   Common_utils.t_doc_settings -> Doc_types.tr_doc -> string list
 (** For determining the size of the left margin. *)
+
+val nmm_of_tr_doc : Common_utils.t_nmm_options -> Doc_types.tr_doc -> string
+(** [nmm_of_tr_doc options doc] evaluates to string representing nmm
+    source-code, formatted according to [options].
+
+    Ideally,
+
+    [txt_of_tr_doc txt_options (]{!val:Doc_of_nmm.doc_of_nmm_string}[ false (nmm_of_tr_doc options doc))]
+
+    should evaluate to the same thing as [txt_of_tr_doc txt_options doc].
+    Mutatis mutandis for [exml_of_tr_doc].
+
+    However, because of line breaks, it need not be the case that
+    {!val:Doc_of_nmm.doc_of_nmm_string}[ false (nmm_of_tr_doc options doc)]
+    evaluates to the same thing as [doc]. *)

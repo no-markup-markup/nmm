@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -34,6 +35,7 @@
 <br>
 <span class="keyword">let</span>&nbsp;tab&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="string">"\t"</span>]<br>
 <span class="keyword">let</span>&nbsp;nl&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="string">"\n"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"\r\n"</span>]<br>
+<span class="keyword">let</span>&nbsp;nls&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="constructor">Plus</span>&nbsp;nl]<br>
 <span class="keyword">let</span>&nbsp;nl_tab&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;nl,&nbsp;tab]<br>
 <span class="keyword">let</span>&nbsp;nl_tab_tab&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;nl_tab,&nbsp;tab]<br>
 <span class="keyword">let</span>&nbsp;nl_tab_tab_tab&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;nl_tab_tab,&nbsp;tab]<br>
@@ -87,8 +89,8 @@
 &nbsp;&nbsp;[%sedlex.regexp?<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"PAR"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;tag_shared),&nbsp;<span class="string">":"</span>,&nbsp;name,&nbsp;<span class="constructor">Opt</span>&nbsp;(<span class="string">":"</span>,&nbsp;(<span class="string">"GBL"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"CH"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"SEC"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"APP"</span>))]<br>
 <br>
-<span class="keyword">let</span>&nbsp;itm_auto_tab_id&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;itm_auto_tab,&nbsp;itm_id]<br>
-<span class="keyword">let</span>&nbsp;itm_custom_tab_id&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;itm_custom_tab,&nbsp;itm_id]<br>
+<span class="keyword">let</span>&nbsp;itm_auto_tab_id&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;itm_auto_tab,&nbsp;itm_id,&nbsp;nls]<br>
+<span class="keyword">let</span>&nbsp;itm_custom_tab_id&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;itm_custom_tab,&nbsp;itm_id,&nbsp;nls]<br>
 <span class="keyword">let</span>&nbsp;star_tab_id&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;star_tab,&nbsp;nte_id]<br>
 <span class="keyword">let</span>&nbsp;ch_tag_or_id_nl&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;ch_tag_or_id,&nbsp;nl]<br>
 <span class="keyword">let</span>&nbsp;spaces&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="constructor">Plus</span>&nbsp;<span class="string">"&nbsp;"</span>]<br>
@@ -160,8 +162,8 @@
 <br>
 <span class="keyword">let</span>&nbsp;remove_leading_tab&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;<span class="constructor">String</span>.split_on_char&nbsp;<span class="string">'\t'</span>&nbsp;s&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>hd&nbsp;::&nbsp;tl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;[hd;<span class="constructor">String</span>.concat&nbsp;<span class="string">"\t"</span>&nbsp;tl]<br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;tl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;[&nbsp;hd;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">"\t"</span>&nbsp;tl&nbsp;]<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
 <br>
 <span class="comment">(*&nbsp;lexer_env&nbsp;*)</span><br>
 <br>
@@ -276,8 +278,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">DSP_CUSTOM_TAB</span>&nbsp;(get_label&nbsp;(lexeme&nbsp;lexbuf)))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_auto_tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_AUTO_TAB</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_custom_tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_CUSTOM_TAB</span>&nbsp;(get_label&nbsp;(lexeme&nbsp;lexbuf))<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_auto_tab_id&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_AUTO_TAB_ID</span>&nbsp;(lexeme&nbsp;lexbuf)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_custom_tab_id&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_CUSTOM_TAB_ID</span>&nbsp;(lexeme&nbsp;lexbuf)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_auto_tab_id&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_AUTO_TAB_ID</span>&nbsp;(remove_nls&nbsp;(lexeme&nbsp;lexbuf))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_custom_tab_id&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_CUSTOM_TAB_ID</span>&nbsp;(remove_nls&nbsp;(lexeme&nbsp;lexbuf))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;nl&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;_&nbsp;:&nbsp;unit&nbsp;=&nbsp;skip_newlines&nbsp;lexbuf&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">NL</span><br>
@@ -358,6 +360,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;section&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">SECTION</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;pilcrow&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">PILCROW</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;txt&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">TXT</span>&nbsp;(lexeme&nbsp;lexbuf)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;esc_char&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ESC_CHAR</span>&nbsp;(get_esc_char&nbsp;(lexeme&nbsp;lexbuf))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">ERROR</span><br>
@@ -366,13 +369,12 @@
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_,&nbsp;_,&nbsp;_,&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>%sedlex&nbsp;lexbuf&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;end_preamble&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;reset_preamble_and_return_token&nbsp;<span class="constructor">END_PREAMBLE</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;preamble_line&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">PREAMBLE_LINE</span>&nbsp;(remove_leading_tab&nbsp;(remove_nls&nbsp;(lexeme&nbsp;lexbuf)))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;preamble_line&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">PREAMBLE_LINE</span>&nbsp;(remove_leading_tab&nbsp;(remove_nls&nbsp;(lexeme&nbsp;lexbuf)))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;nl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">PREAMBLE_LINE</span>&nbsp;<span class="string">""</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">ERROR</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"unexpected&nbsp;string&nbsp;on&nbsp;line&nbsp;"</span>&nbsp;^&nbsp;line_of_lexbuf&nbsp;lexbuf&nbsp;^&nbsp;<span class="string">":&nbsp;\""</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^&nbsp;lexeme&nbsp;lexbuf&nbsp;^&nbsp;<span class="string">"\""</span>)))<br>
-<br>
-<br>
 </code></body></html>

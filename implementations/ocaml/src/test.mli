@@ -1,7 +1,5 @@
-(**
-For testing various properties of {!module:Xml_right}, {!module:Axml_of_doc}, and {!module:Doc_of_axml}.
-*)
-
+(** For testing various properties of {!module:Xml_right},
+    {!module:Axml_of_doc}, and {!module:Doc_of_axml}. *)
 
 exception Error of string
 

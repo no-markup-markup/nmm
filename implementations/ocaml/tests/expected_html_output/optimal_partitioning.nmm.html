@@ -443,7 +443,7 @@
 <div class="dsp_line">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">q = (1 - p)^(n/k)</div>
+<pre class="dsp_line_main">q = (1 - p)^(n/k)</pre>
 </div>
 </div>
 <p class="blk txt">The expected number of comparisons that need to be performed is then given by the following sum:</p>
@@ -451,49 +451,49 @@
 <div class="DSP dsp_line" id="DSP_exp_sum">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">k + q^(k - 0) × (1 - q)^0 × k!/0!/(k - 0)! × 0 × n/k</div>
+<pre class="dsp_line_main">k + q^(k - 0) × (1 - q)^0 × k!/0!/(k - 0)! × 0 × n/k</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          + </div>
+<pre class="dsp_line_main">                          + </pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">    q^(k - 1) × (1 - q)^1 × k!/1!/(k - 1)! × 1 × n/k</div>
+<pre class="dsp_line_main">    q^(k - 1) × (1 - q)^1 × k!/1!/(k - 1)! × 1 × n/k</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          +</div>
+<pre class="dsp_line_main">                          +</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          .</div>
+<pre class="dsp_line_main">                          .</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          .</div>
+<pre class="dsp_line_main">                          .</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          .</div>
+<pre class="dsp_line_main">                          .</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          +</div>
+<pre class="dsp_line_main">                          +</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">    q^(k - i) × (1 - q)^i × k!/i!/(k - i)! × i × n/k</div>
+<pre class="dsp_line_main">    q^(k - i) × (1 - q)^i × k!/i!/(k - i)! × i × n/k</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          +</div>
+<pre class="dsp_line_main">                          +</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          .</div>
+<pre class="dsp_line_main">                          .</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          .</div>
+<pre class="dsp_line_main">                          .</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          .</div>
+<pre class="dsp_line_main">                          .</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">                          +</div>
+<pre class="dsp_line_main">                          +</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">    q^(k - k) × (1 - q)^k × k!/k!/(k - k)! × n × n/k</div>
+<pre class="dsp_line_main">    q^(k - k) × (1 - q)^k × k!/k!/(k - k)! × n × n/k</pre>
 </div>
 </div>
 <p class="blk txt">For a given p and n, we want to find a k that minimizes <a class="txt_unit_c_ref" href="#DSP_exp_sum">(b)</a>. Provided that n is sufficiently small, we can always do so using numerical brute force methods. There may also be a way of approximating <a class="txt_unit_c_ref" href="#DSP_exp_sum">(b)</a> that makes it amenable to analytical methods, but let us consider an alternative approach instead.</p>
@@ -532,7 +532,7 @@
 <div class="DSP dsp_line" id="DSP_simple_sum">
 <div class="dsp_line_lbl">(a)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">k + n/k</div>
+<pre class="dsp_line_main">k + n/k</pre>
 </div>
 </div>
 <p class="blk txt">The derivative of <a class="txt_unit_c_ref" href="#DSP_simple_sum">(a)</a> with respect to k is given by</p>
@@ -540,19 +540,19 @@
 <div class="DSP dsp_line" id="DSP_derivative">
 <div class="dsp_line_lbl">(b)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">1 - n/k²</div>
+<pre class="dsp_line_main">1 - n/k²</pre>
 </div>
 </div>
 <p class="blk txt">For a given n, to minimize <a class="txt_unit_c_ref" href="#DSP_simple_sum">(a)</a> with respect to k is simply a matter of finding the root of <a class="txt_unit_c_ref" href="#DSP_derivative">(b)</a> with respect to k, i.e. to solve the following equation for k:</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">1 - n/k² = 0</div>
+<pre class="dsp_line_main">1 - n/k² = 0</pre>
 </div>
 </div>
 <p class="blk txt">The solution is given by</p>
 <div class="blk dsp">
 <div class="dsp_line">
-<div class="dsp_line_main">k = √n</div>
+<pre class="dsp_line_main">k = √n</pre>
 </div>
 </div>
 </div>

@@ -207,6 +207,17 @@ let xml_of_ts_nte_inline (doc_settings : t_doc_settings)
 
 (* blk_txt *)
 
+let string_of_emph_unit (emph_unit : tu_emph_unit) : string =
+  match emph_unit with
+  | Cu_emph_unit_std (Cs_emph_unit_std s) -> s
+  | Cu_emph_unit_esc (Cs_emph_unit_esc s) -> s
+
+let xml_of_ts_emph_units (emph_units : ts_emph_units) : Xml.xml =
+  match emph_units with
+  | Cs_emph_units emph_unit_list ->
+      xml_of_string
+        (String.concat "" (List.map string_of_emph_unit emph_unit_list))
+
 let xml_of_ts_txt_unit_wysiwyg (a : ts_txt_unit_wysiwyg) : Xml.xml =
   match a with
   | Cs_txt_unit_wysiwyg (b : string) ->
@@ -214,8 +225,8 @@ let xml_of_ts_txt_unit_wysiwyg (a : ts_txt_unit_wysiwyg) : Xml.xml =
 
 let xml_of_ts_txt_unit_emph (a : ts_txt_unit_emph) : Xml.xml =
   match a with
-  | Cs_txt_unit_emph (b : string) ->
-      Xml.Element ("txt_unit_emph", [], [ xml_of_string b ])
+  | Cs_txt_unit_emph (b : ts_emph_units) ->
+      Xml.Element ("txt_unit_emph", [], [ xml_of_ts_emph_units b ])
 
 let xml_of_ts_txt_unit_c_ref (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (path : t_path) (a : ts_txt_unit_c_ref) :
@@ -247,6 +258,11 @@ let xml_of_ts_txt_unit_nte_inline (doc_settings : t_doc_settings)
           attr_list_of_ts_nte_inline doc_settings path b,
           [ xml_of_ts_nte_inline doc_settings nte_table path b ] )
 
+let xml_of_ts_txt_unit_esc (a : ts_txt_unit_esc) : Xml.xml =
+  match a with
+  | Cs_txt_unit_esc (b : string) ->
+      Xml.Element ("txt_unit_esc", [], [ xml_of_string b ])
+
 let xml_of_tu_txt_unit (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (a : tu_txt_unit) : Xml.xml =
@@ -260,6 +276,7 @@ let xml_of_tu_txt_unit (doc_settings : t_doc_settings)
       xml_of_ts_txt_unit_nte_ref doc_settings nte_table path b
   | Cu_txt_unit_nte_inline (b : ts_txt_unit_nte_inline) ->
       xml_of_ts_txt_unit_nte_inline doc_settings nte_table path b
+  | Cu_txt_unit_esc (b : ts_txt_unit_esc) -> xml_of_ts_txt_unit_esc b
 
 let xml_list_of_ts_txt_units (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
@@ -272,7 +289,7 @@ let xml_list_of_ts_txt_lines (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (txt_lines : ts_txt_lines) : Xml.xml list =
   xml_list_of_ts_txt_units doc_settings cref_table nte_table path
-    (Cs_txt_units (Common_utils.txt_units_of_txt_lines txt_lines))
+    (Cs_txt_units (Common_utils.txt_units_of_ts_txt_lines txt_lines))
 
 let xml_of_ts_blk_txt (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
@@ -283,7 +300,7 @@ let xml_of_ts_blk_txt (doc_settings : t_doc_settings)
         ( "blk_txt",
           [],
           xml_list_of_ts_txt_units doc_settings cref_table nte_table path
-            (Cs_txt_units (Common_utils.txt_units_of_txt_lines txt_lines)) )
+            (Cs_txt_units (Common_utils.txt_units_of_ts_txt_lines txt_lines)) )
 
 (* dsp_line *)
 
@@ -306,8 +323,7 @@ let xml_of_tr_dsp_line (doc_settings : t_doc_settings)
   in
   match a.fld_dsp_line_lbl with
   | None -> Xml.Element ("dsp_line", attr_list, [ xml_main ])
-  | Some _ ->
-      Xml.Element ("dsp_line", attr_list, [ xml_lbl; xml_main ])
+  | Some _ -> Xml.Element ("dsp_line", attr_list, [ xml_lbl; xml_main ])
 
 (* blk_vrb *)
 
@@ -332,7 +348,8 @@ let xml_of_ts_blk_vrb (blk_vrb : ts_blk_vrb) : Xml.xml =
 
 let xml_of_ts_qtn_unit_emph (qtn_unit_emph : ts_qtn_unit_emph) : Xml.xml =
   match qtn_unit_emph with
-  | Cs_qtn_unit_emph s -> Xml.Element ("txt_unit_emph", [], [ xml_of_string s ])
+  | Cs_qtn_unit_emph emph_units ->
+      Xml.Element ("txt_unit_emph", [], [ xml_of_ts_emph_units emph_units ])
 
 let xml_of_ts_qtn_unit_wysiwyg (qtn_unit_wysiwyg : ts_qtn_unit_wysiwyg) :
     Xml.xml =
@@ -340,11 +357,16 @@ let xml_of_ts_qtn_unit_wysiwyg (qtn_unit_wysiwyg : ts_qtn_unit_wysiwyg) :
   | Cs_qtn_unit_wysiwyg s ->
       Xml.Element ("txt_unit_wysiwyg", [], [ xml_of_string s ])
 
+let xml_of_ts_qtn_unit_esc (qtn_unit_esc : ts_qtn_unit_esc) : Xml.xml =
+  match qtn_unit_esc with
+  | Cs_qtn_unit_esc s -> Xml.Element ("txt_unit_esc", [], [ xml_of_string s ])
+
 let xml_of_tu_qtn_unit (qtn_unit : tu_qtn_unit) : Xml.xml =
   match qtn_unit with
   | Cu_qtn_unit_wysiwyg qtn_unit_wysiwyg ->
       xml_of_ts_qtn_unit_wysiwyg qtn_unit_wysiwyg
   | Cu_qtn_unit_emph qtn_unit_emph -> xml_of_ts_qtn_unit_emph qtn_unit_emph
+  | Cu_qtn_unit_esc qtn_unit_esc -> xml_of_ts_qtn_unit_esc qtn_unit_esc
 
 let xml_list_of_tu_qtn_unit_list (qtn_unit_list : tu_qtn_unit list) :
     Xml.xml list =
@@ -400,12 +422,12 @@ let xml_of_ts_blk_qtn (blk_qtn : ts_blk_qtn) : Xml.xml =
 
 let add_parens (xml_list : Xml.xml list) : Xml.xml list =
   let left_paren : Xml.xml =
-    Xml.Element ("txt_unit_wysiwyg", [], [Xml.PCData "("])
+    Xml.Element ("txt_unit_wysiwyg", [], [ Xml.PCData "(" ])
   in
   let right_paren : Xml.xml =
-    Xml.Element ("txt_unit_wysiwyg", [], [Xml.PCData ")"])
+    Xml.Element ("txt_unit_wysiwyg", [], [ Xml.PCData ")" ])
   in
-  List.concat [[left_paren]; xml_list; [right_paren]]
+  List.concat [ [ left_paren ]; xml_list; [ right_paren ] ]
 
 let par_hdr_opt (doc_settings : t_doc_settings) (cref_table : t_cref_table)
     (nte_table : t_nte_table) (path : t_path)
@@ -428,25 +450,28 @@ let par_hdr_opt (doc_settings : t_doc_settings) (cref_table : t_cref_table)
     | Some (Cs_hdr (txt_lines : ts_txt_lines)) ->
         Some
           (xml_list_of_ts_txt_units doc_settings cref_table nte_table path
-             (Cs_txt_units (Common_utils.txt_units_of_txt_lines txt_lines)))
+             (Cs_txt_units (Common_utils.txt_units_of_ts_txt_lines txt_lines)))
   in
   let label : string = label_of_path doc_settings path in
   match (tag_content_opt, hdr_content_opt) with
   | Some tag_content, Some hdr_content ->
       let tag : string =
         match tag_content with
-        | [Xml.PCData s] -> s
+        | [ Xml.PCData s ] -> s
         | _ -> "" (* cannot happen *)
       in
       Some
         [
           Xml.Element ("par_tag", [], tag_content);
-          Xml.Element ("par_hdr", [("bookmark", label ^ "  " ^ tag)], add_parens hdr_content);
+          Xml.Element
+            ( "par_hdr",
+              [ ("bookmark", label ^ "  " ^ tag) ],
+              add_parens hdr_content );
         ]
   | None, Some hdr_content ->
-      Some [ Xml.Element ("par_hdr", [("bookmark", label)], hdr_content) ]
+      Some [ Xml.Element ("par_hdr", [ ("bookmark", label) ], hdr_content) ]
   | Some tag_content, None ->
-      Some [ Xml.Element ("par_tag_hdr", [("bookmark", label)], tag_content) ]
+      Some [ Xml.Element ("par_tag_hdr", [ ("bookmark", label) ], tag_content) ]
   | None, None -> None
 
 (* normalize *)
@@ -512,14 +537,7 @@ let doc_settings_of_exml_options (doc_settings : t_doc_settings)
     | None -> doc_settings.expand_tag
     | Some path -> Tags.expander_of_file path
   in
-  {
-    doc_settings with
-    expand_tag = expand_tag;
-    auto_numbering = auto_numbering;
-    allow_custom_numbering = allow_custom_numbering;
-  }
-
-
+  { doc_settings with expand_tag; auto_numbering; allow_custom_numbering }
 
 (* exml.dtd *)
 
@@ -573,7 +591,7 @@ let exml_schema () : string =
     (blk_txt | blk_blt | blk_itm | blk_dsp | blk_vrb | blk_qtn )+)
 >
 
-<!ELEMENT blk_txt (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte)+>
+<!ELEMENT blk_txt (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte | txt_unit_esc)+>
 <!ELEMENT blk_blt (blk_blt_lbl, blk_blt_main)>
 <!ELEMENT blk_itm (blk_itm_lbl, blk_itm_main)>
 <!ATTLIST blk_itm 
@@ -586,18 +604,18 @@ let exml_schema () : string =
 <!ELEMENT vrb_line (#PCDATA)>
 <!ELEMENT vrb_line_empty EMPTY>
 
-<!ELEMENT blk_qtn (txt_unit_wysiwyg | txt_unit_emph | br)+>
+<!ELEMENT blk_qtn (txt_unit_wysiwyg | txt_unit_emph | br | txt_unit_esc)+>
 <!ELEMENT br EMPTY>
 
 <!ELEMENT blk_blt_main (blk_txt | blk_blt | blk_itm | blk_dsp | blk_vrb | blk_qtn)+>
 <!ELEMENT blk_itm_main (blk_txt | blk_blt | blk_itm | blk_dsp | blk_vrb | blk_qtn)+>
 
-<!ELEMENT ch_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte)+>
-<!ELEMENT sec_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte)+>
+<!ELEMENT ch_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte | txt_unit_esc)+>
+<!ELEMENT sec_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte | txt_unit_esc)+>
 <!ATTLIST sec_hdr
     bookmark CDATA #REQUIRED
 >
-<!ELEMENT par_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte)+>
+<!ELEMENT par_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte | txt_unit_esc)+>
 <!ATTLIST par_hdr
     bookmark CDATA #REQUIRED
 >
@@ -629,6 +647,7 @@ let exml_schema () : string =
     href CDATA #REQUIRED
     id CDATA #REQUIRED
 >
+<!ELEMENT txt_unit_esc (#PCDATA)>
 
 <!ELEMENT dsp_line (dsp_line_lbl?, dsp_line_main)>
 <!ATTLIST dsp_line 
@@ -636,7 +655,7 @@ let exml_schema () : string =
     id CDATA #IMPLIED
 >
 
-<!ELEMENT dsp_line_main (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte)+>
+<!ELEMENT dsp_line_main (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte | txt_unit_esc)+>
 
 <!ELEMENT doc_endnotes (doc_endnotes_hdr?, blk_nte+)>
 <!ELEMENT ch_endnotes (ch_endnotes_hdr?, blk_nte+)>

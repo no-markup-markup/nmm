@@ -543,7 +543,19 @@
 <cs_txt_unit_wysiwyg>Thesis title: </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Analyticity, Necessity and Belief: Aspects of Two-Dimensional Semantics</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Analyticity, Necessity and Belief</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>:</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> Aspects of Two-Dimensional Semantics</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>. </cs_txt_unit_wysiwyg>
@@ -605,7 +617,13 @@
 <cs_txt_unit_wysiwyg>Master (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Magister</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Magister</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>) in Theoretical philosophy</cs_txt_unit_wysiwyg>
@@ -671,7 +689,13 @@
 <cs_txt_unit_wysiwyg>High school diploma (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>gymnasieexamen</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>gymnasieexamen</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>)</cs_txt_unit_wysiwyg>
@@ -1746,7 +1770,13 @@
 <cs_txt_unit_wysiwyg>Logik I (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Logic I</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Logic I</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -1784,7 +1814,13 @@
 <cs_txt_unit_wysiwyg>Inledning till logik (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Introduction to logic</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Introduction to logic</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -1822,7 +1858,13 @@
 <cs_txt_unit_wysiwyg>Introduktion till logik (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Introduction to logic</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Introduction to logic</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -1860,7 +1902,13 @@
 <cs_txt_unit_wysiwyg>Logik II (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Logic II</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Logic II</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -1898,7 +1946,13 @@
 <cs_txt_unit_wysiwyg>Logisk följd (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Logical consequence</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Logical consequence</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -1936,7 +1990,19 @@
 <cs_txt_unit_wysiwyg>Metalogik 1: fullständighet (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Metalogic 1: completeness</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Metalogic 1</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>:</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> completeness</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -2029,7 +2095,13 @@
 <cs_txt_unit_wysiwyg>Statistikens filosofi (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>The philosophy of statistics</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>The philosophy of statistics</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -2067,7 +2139,13 @@
 <cs_txt_unit_wysiwyg>Logik (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Logic</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Logic</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -2108,7 +2186,25 @@
 <cs_txt_unit_wysiwyg>Metod: argumentation, semantik och formell logik (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Method: argumentation, semantics and formal logic</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Method</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>:</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> argumentation, semantics</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>and formal logic</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 6 ECTS.</cs_txt_unit_wysiwyg>
@@ -2146,7 +2242,13 @@
 <cs_txt_unit_wysiwyg>Matematikens filosofi (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Philosophy of mathematics</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Philosophy of mathematics</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -2184,7 +2286,13 @@
 <cs_txt_unit_wysiwyg>Språkfilosofi (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Philosophy of language</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Philosophy of language</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -2222,7 +2330,25 @@
 <cs_txt_unit_wysiwyg>Context sensitivity: avancerad kurs i språkfilosofi (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Context sensitivity: graduate course in the philosophy of language</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Context sensitivity</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>:</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> graduate course</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>in the philosophy of language</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>
@@ -2260,7 +2386,25 @@
 <cs_txt_unit_wysiwyg>Formella metoder inom filosofin: en översikt (</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>Formal methods in philosophy: an overview</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>Formal methods in philosophy</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>:</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> an</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>overview</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>), 7.5 ECTS.</cs_txt_unit_wysiwyg>

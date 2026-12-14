@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -342,27 +343,28 @@
 &nbsp;&nbsp;nte_numbering&nbsp;:&nbsp;(int&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;string)&nbsp;option;<br>
 }<br>
 <br>
-<span class="keyword">let</span>&nbsp;preamble_options_default&nbsp;()&nbsp;:&nbsp;t_preamble_options&nbsp;=&nbsp;{<br>
-&nbsp;&nbsp;doc_width&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;left_margin&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;title_indent&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;author_indent&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;date_indent&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;abstract_indent&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;refs_indent&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;tab_length&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;abstract_hdr&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;refs_hdr&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;endnotes_hdr&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;ch_prefix&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;sec_prefix&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;app_prefix&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;par_prefix&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;expand_tag&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;auto_numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;allow_custom_numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-&nbsp;&nbsp;nte_numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
-}<br>
+<span class="keyword">let</span>&nbsp;preamble_options_default&nbsp;()&nbsp;:&nbsp;t_preamble_options&nbsp;=<br>
+&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;doc_width&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;left_margin&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;title_indent&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;author_indent&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;date_indent&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;abstract_indent&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;refs_indent&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tab_length&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;abstract_hdr&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;refs_hdr&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;endnotes_hdr&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ch_prefix&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sec_prefix&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;app_prefix&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;par_prefix&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;expand_tag&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;auto_numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nte_numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;}<br>
 <br>
 <span class="keyword">let</span>&nbsp;tag_value_of_string<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(expand_tag_old&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.ts_tag&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(string&nbsp;*&nbsp;string)&nbsp;option)&nbsp;(v&nbsp;:&nbsp;string)<br>
@@ -589,7 +591,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;old_expander&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.expand_tag&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;expander&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;expander<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<span class="keyword">fun</span>&nbsp;(tag&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.ts_tag)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">None</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="keyword">fun</span>&nbsp;(tag&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.ts_tag)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">None</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;options&nbsp;<span class="keyword">with</span>&nbsp;expand_tag&nbsp;=&nbsp;<span class="constructor">Some</span>&nbsp;(tag_value_of_string&nbsp;old_expander&nbsp;v)&nbsp;}<br>
 &nbsp;&nbsp;<span class="keyword">with</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
@@ -602,8 +604,7 @@
 <br>
 <span class="keyword">let</span>&nbsp;set_nte_numbering&nbsp;(v&nbsp;:&nbsp;string)&nbsp;(options&nbsp;:&nbsp;t_preamble_options)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;t_preamble_options&nbsp;=<br>
-&nbsp;&nbsp;<span class="keyword">try</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;options&nbsp;<span class="keyword">with</span>&nbsp;nte_numbering&nbsp;=&nbsp;<span class="constructor">Some</span>&nbsp;(nte_numbering_of_string&nbsp;v)&nbsp;}<br>
+&nbsp;&nbsp;<span class="keyword">try</span>&nbsp;{&nbsp;options&nbsp;<span class="keyword">with</span>&nbsp;nte_numbering&nbsp;=&nbsp;<span class="constructor">Some</span>&nbsp;(nte_numbering_of_string&nbsp;v)&nbsp;}<br>
 &nbsp;&nbsp;<span class="keyword">with</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;_&nbsp;:&nbsp;unit&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">IO</span>.print_warning<br>
@@ -614,38 +615,38 @@
 <br>
 <span class="keyword">let</span>&nbsp;set_auto_numbering&nbsp;(v&nbsp;:&nbsp;string)&nbsp;(options&nbsp;:&nbsp;t_preamble_options)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;t_preamble_options&nbsp;=<br>
-&nbsp;&nbsp;<span class="keyword">try</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;options&nbsp;<span class="keyword">with</span>&nbsp;auto_numbering&nbsp;=&nbsp;<span class="constructor">Some</span>&nbsp;(auto_numbering_of_string&nbsp;v)&nbsp;}<br>
+&nbsp;&nbsp;<span class="keyword">try</span>&nbsp;{&nbsp;options&nbsp;<span class="keyword">with</span>&nbsp;auto_numbering&nbsp;=&nbsp;<span class="constructor">Some</span>&nbsp;(auto_numbering_of_string&nbsp;v)&nbsp;}<br>
 &nbsp;&nbsp;<span class="keyword">with</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;_&nbsp;:&nbsp;unit&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">IO</span>.print_warning<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="string">"WARNING:&nbsp;invalid&nbsp;auto-numbering&nbsp;value:&nbsp;"</span>;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v;&nbsp;<span class="string">";&nbsp;"</span>;&nbsp;<span class="string">"ignoring&nbsp;it."</span>&nbsp;])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"WARNING:&nbsp;invalid&nbsp;auto-numbering&nbsp;value:&nbsp;"</span>;&nbsp;v;&nbsp;<span class="string">";&nbsp;"</span>;&nbsp;<span class="string">"ignoring&nbsp;it."</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;])<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;options<br>
 <br>
 <span class="keyword">let</span>&nbsp;set_allow_custom_numbering&nbsp;(v&nbsp;:&nbsp;string)&nbsp;(options&nbsp;:&nbsp;t_preamble_options)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;t_preamble_options&nbsp;=<br>
-&nbsp;&nbsp;<span class="keyword">try</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;options&nbsp;<span class="keyword">with</span>&nbsp;allow_custom_numbering&nbsp;=&nbsp;<span class="constructor">Some</span>&nbsp;(bool_of_string&nbsp;v)&nbsp;}<br>
+&nbsp;&nbsp;<span class="keyword">try</span>&nbsp;{&nbsp;options&nbsp;<span class="keyword">with</span>&nbsp;allow_custom_numbering&nbsp;=&nbsp;<span class="constructor">Some</span>&nbsp;(bool_of_string&nbsp;v)&nbsp;}<br>
 &nbsp;&nbsp;<span class="keyword">with</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;_&nbsp;:&nbsp;unit&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">IO</span>.print_warning<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="string">"WARNING:&nbsp;invalid&nbsp;allow-custom-numbering&nbsp;value:&nbsp;"</span>;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v;&nbsp;<span class="string">";&nbsp;"</span>;&nbsp;<span class="string">"ignoring&nbsp;it."</span>&nbsp;])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"WARNING:&nbsp;invalid&nbsp;allow-custom-numbering&nbsp;value:&nbsp;"</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">";&nbsp;"</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"ignoring&nbsp;it."</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;])<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;options<br>
 <br>
-<span class="keyword">let</span>&nbsp;string_list_of_ts_preamble&nbsp;(preamble&nbsp;:&nbsp;ts_preamble)&nbsp;:&nbsp;string&nbsp;list=<br>
+<span class="keyword">let</span>&nbsp;string_list_of_ts_preamble&nbsp;(preamble&nbsp;:&nbsp;ts_preamble)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;map&nbsp;(preamble_line&nbsp;:&nbsp;ts_preamble_line)&nbsp;:&nbsp;string&nbsp;=<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;preamble_line&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_preamble_line</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;preamble_line&nbsp;<span class="keyword">with</span>&nbsp;<span class="constructor">Cs_preamble_line</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;preamble&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_preamble</span>&nbsp;(<span class="constructor">Cs_preamble_lines</span>&nbsp;lst)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.map&nbsp;map&nbsp;lst<br>
-<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;preamble&nbsp;<span class="keyword">with</span>&nbsp;<span class="constructor">Cs_preamble</span>&nbsp;(<span class="constructor">Cs_preamble_lines</span>&nbsp;lst)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.map&nbsp;map&nbsp;lst<br>
 <br>
 <span class="keyword">let</span>&nbsp;preamble_options_of_ts_preamble&nbsp;(options&nbsp;:&nbsp;t_preamble_options)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(preamble&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.ts_preamble)&nbsp;:&nbsp;t_preamble_options&nbsp;=<br>
@@ -653,45 +654,48 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t_preamble_options&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;str_list&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;tl&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>&nbsp;hd&nbsp;=&nbsp;<span class="string">""</span>&nbsp;<span class="keyword">then</span>&nbsp;aux&nbsp;tl&nbsp;options&nbsp;<span class="keyword">else</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;new_preamble_options&nbsp;:&nbsp;t_preamble_options&nbsp;=<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;key_value_pair_of_string_opt&nbsp;hd&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"doc-width"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_doc_width&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"left-margin"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_left_margin&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"title-indent"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_title_indent&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"author-indent"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_author_indent&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"date-indent"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_date_indent&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"abstract-indent"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_abstract_indent&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"refs-indent"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_refs_indent&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"tab-length"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_tab_length&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"ch-prefix"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_ch_prefix&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"sec-prefix"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_sec_prefix&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"par-prefix"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_par_prefix&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"abstract-hdr"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_abstract_hdr&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"refs-hdr"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_refs_hdr&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"endnotes-hdr"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_endnotes_hdr&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"tag"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_expand_tag&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"notes"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_nte_numbering&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"auto-numbering"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_auto_numbering&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"allow-custom-numbering"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set_allow_custom_numbering&nbsp;v&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(_,_)&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;_&nbsp;:&nbsp;unit&nbsp;=<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">IO</span>.print_warning<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="string">"WARNING:&nbsp;invalid&nbsp;preamble&nbsp;attribute:&nbsp;\'"</span>;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hd;&nbsp;<span class="string">"\';&nbsp;"</span>;&nbsp;<span class="string">"ignoring&nbsp;it"</span>&nbsp;])<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;options<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aux&nbsp;tl&nbsp;new_preamble_options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>&nbsp;hd&nbsp;=&nbsp;<span class="string">""</span>&nbsp;<span class="keyword">then</span>&nbsp;aux&nbsp;tl&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">else</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;new_preamble_options&nbsp;:&nbsp;t_preamble_options&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;key_value_pair_of_string_opt&nbsp;hd&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"doc-width"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_doc_width&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"left-margin"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_left_margin&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"title-indent"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_title_indent&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"author-indent"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_author_indent&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"date-indent"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_date_indent&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"abstract-indent"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_abstract_indent&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"refs-indent"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_refs_indent&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"tab-length"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_tab_length&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"ch-prefix"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_ch_prefix&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"sec-prefix"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_sec_prefix&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"par-prefix"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_par_prefix&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"abstract-hdr"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_abstract_hdr&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"refs-hdr"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_refs_hdr&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"endnotes-hdr"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_endnotes_hdr&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"tag"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_expand_tag&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"notes"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_nte_numbering&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"auto-numbering"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_auto_numbering&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="string">"allow-custom-numbering"</span>,&nbsp;v)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set_allow_custom_numbering&nbsp;v&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(_,&nbsp;_)&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;_&nbsp;:&nbsp;unit&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">IO</span>.print_warning<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"WARNING:&nbsp;invalid&nbsp;preamble&nbsp;attribute:&nbsp;\'"</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hd;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"\';&nbsp;"</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"ignoring&nbsp;it"</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;options<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aux&nbsp;tl&nbsp;new_preamble_options<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;options<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;aux&nbsp;(string_list_of_ts_preamble&nbsp;preamble)&nbsp;options<br>
 <br>
-<br>
-<span class="keyword">let</span>&nbsp;preamble_options_of_tr_doc&nbsp;(doc&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.tr_doc)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;t_preamble_options&nbsp;=<br>
+<span class="keyword">let</span>&nbsp;preamble_options_of_tr_doc&nbsp;(doc&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.tr_doc)&nbsp;:&nbsp;t_preamble_options&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;doc.fld_doc_preamble&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;preamble_options_default&nbsp;()<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;preamble&nbsp;<span class="keywordsign">-&gt;</span><br>
@@ -700,69 +704,57 @@
 <span class="keyword">let</span>&nbsp;doc_settings_of_preamble_options&nbsp;(options&nbsp;:&nbsp;t_preamble_options)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;t_doc_settings&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;default&nbsp;=&nbsp;doc_settings_default&nbsp;()&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;{&nbsp;default&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;tab_length&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.tab_length&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;default&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;tab_length&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.tab_length&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.tab_length<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;abstract_hdr&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.abstract_hdr&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.tab_length);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;abstract_hdr&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.abstract_hdr&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.abstract_hdr<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;refs_hdr&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.refs_hdr&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.abstract_hdr);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;refs_hdr&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.refs_hdr&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.refs_hdr<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;endnotes_hdr&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.endnotes_hdr&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.refs_hdr);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;endnotes_hdr&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.endnotes_hdr&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.endnotes_hdr<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;ch_prefix&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.ch_prefix&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.endnotes_hdr);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ch_prefix&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.ch_prefix&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.ch_prefix<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;sec_prefix&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.sec_prefix&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.ch_prefix);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sec_prefix&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.sec_prefix&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.sec_prefix<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;app_prefix&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.app_prefix&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.sec_prefix);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;app_prefix&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.app_prefix&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.app_prefix<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;par_prefix&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.par_prefix&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.app_prefix);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;par_prefix&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.par_prefix&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.par_prefix<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;expand_tag&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.expand_tag&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.par_prefix);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;expand_tag&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.expand_tag&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.expand_tag<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;nte_numbering&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.nte_numbering&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.expand_tag);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nte_numbering&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.nte_numbering&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.nte_numbering<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;auto_numbering&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.auto_numbering&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.nte_numbering);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;auto_numbering&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.auto_numbering&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.auto_numbering<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering&nbsp;=&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;options.allow_custom_numbering&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.auto_numbering);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="keyword">match</span>&nbsp;options.allow_custom_numbering&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;value&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;value<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.allow_custom_numbering<br>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;default.allow_custom_numbering);<br>
 &nbsp;&nbsp;}<br>
-<br>
 <br>
 <span class="comment">(*&nbsp;cross-references&nbsp;*)</span><br>
 <br>
@@ -877,10 +869,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.rev&nbsp;rev_id_loc)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_,&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;id_loc&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[hd]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[&nbsp;hd&nbsp;]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;raise&nbsp;(<span class="constructor">Error</span>&nbsp;<span class="string">"id_loc&nbsp;not&nbsp;expected&nbsp;to&nbsp;be&nbsp;an&nbsp;empty&nbsp;path"</span>))<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[],&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.rev&nbsp;rev_id_loc<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[],&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.rev&nbsp;rev_id_loc<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;aux&nbsp;rev_c_ref_loc&nbsp;rev_id_loc<br>
 <br>
@@ -1131,6 +1122,13 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">":"</span>&nbsp;[&nbsp;tag;&nbsp;name;&nbsp;string_of_tu_scope&nbsp;scope&nbsp;]<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_tag</span>&nbsp;tag,&nbsp;<span class="constructor">Cs_name</span>&nbsp;name,&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">":"</span>&nbsp;[&nbsp;tag;&nbsp;name&nbsp;]<br>
 <br>
+<span class="keyword">let</span>&nbsp;string_of_ts_tag&nbsp;(tag&nbsp;:&nbsp;ts_tag)&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="keyword">match</span>&nbsp;tag&nbsp;<span class="keyword">with</span>&nbsp;<span class="constructor">Cs_tag</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
+<br>
+<span class="keyword">let</span>&nbsp;string_of_tu_tag_or_id&nbsp;(tag_or_id&nbsp;:&nbsp;tu_tag_or_id)&nbsp;:&nbsp;string&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;tag_or_id&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_tag_or_id_id</span>&nbsp;id&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;string_of_tr_id&nbsp;id<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_tag_or_id_tag</span>&nbsp;tag&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;string_of_ts_tag&nbsp;tag<br>
+<br>
 <span class="keyword">let</span>&nbsp;<span class="keyword">rec</span>&nbsp;string_of_ts_c_ref&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(c_ref_loc&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(c_ref&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.ts_c_ref)&nbsp;:&nbsp;string&nbsp;=<br>
@@ -1275,7 +1273,7 @@
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_par_rpt</span>&nbsp;(<span class="constructor">Cs_par_rpt</span>&nbsp;(id&nbsp;:&nbsp;tr_id))&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">PAR_NODE</span>&nbsp;(<span class="constructor">PAR_AUTO</span>&nbsp;auto_nr)<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_par_std</span>&nbsp;(par&nbsp;:&nbsp;tr_par_std)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;node_of_tr_par_std&nbsp;doc_settings&nbsp;auto_nr&nbsp;par<br>
 <br>
-<span class="keyword">let</span>&nbsp;node_of_blk_itm&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
+<span class="keyword">let</span>&nbsp;node_of_tr_blk_itm&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(auto_nr&nbsp;:&nbsp;int)&nbsp;(a&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.tr_blk_itm)&nbsp;:&nbsp;t_node&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a.fld_blk_itm_lbl&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_lbl_auto</span>&nbsp;<span class="constructor">Cs_lbl_auto</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
@@ -1309,8 +1307,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;tag&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_tag</span>&nbsp;<span class="string">"BIB"</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_NODE</span>&nbsp;(<span class="constructor">ITM_BIB_CUSTOM</span>&nbsp;s)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_NODE</span>&nbsp;(<span class="constructor">ITM_AUTO</span>&nbsp;s))<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(_,&nbsp;tag)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_NODE</span>&nbsp;(<span class="constructor">ITM_TAG_AUTO</span>&nbsp;(tag,&nbsp;s)))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_NODE</span>&nbsp;(<span class="constructor">ITM_CUSTOM</span>&nbsp;s))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(_,&nbsp;tag)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_NODE</span>&nbsp;(<span class="constructor">ITM_TAG_CUSTOM</span>&nbsp;(tag,&nbsp;s)))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_tag_or_id_id</span>&nbsp;(id&nbsp;:&nbsp;tr_id)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;doc_settings.expand_tag&nbsp;id.fld_id_tag&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
@@ -1319,7 +1317,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_NODE</span>&nbsp;(<span class="constructor">ITM_CUSTOM</span>&nbsp;s))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(_,&nbsp;tag)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_NODE</span>&nbsp;(<span class="constructor">ITM_TAG_CUSTOM</span>&nbsp;(tag,&nbsp;s)))))<br>
 <br>
-<span class="keyword">let</span>&nbsp;node_of_dsp_line&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
+<span class="keyword">let</span>&nbsp;node_of_tr_dsp_line&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(auto_nr&nbsp;:&nbsp;int)&nbsp;(a&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.tr_dsp_line)&nbsp;:&nbsp;t_node&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a.fld_dsp_line_lbl&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="constructor">Cu_lbl_auto</span>&nbsp;<span class="constructor">Cs_lbl_auto</span>)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
@@ -1342,20 +1340,20 @@
 <br>
 <span class="comment">(*&nbsp;Repeat&nbsp;*)</span><br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_units_of_txt_line&nbsp;(txt_line&nbsp;:&nbsp;ts_txt_line)&nbsp;:&nbsp;tu_txt_unit&nbsp;list&nbsp;=<br>
+<span class="keyword">let</span>&nbsp;txt_units_of_ts_txt_line&nbsp;(txt_line&nbsp;:&nbsp;ts_txt_line)&nbsp;:&nbsp;tu_txt_unit&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;txt_line&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_line</span>&nbsp;(<span class="constructor">Cs_txt_units</span>&nbsp;txt_unit_list)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;txt_unit_list<br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_units_of_txt_lines&nbsp;(txt_lines&nbsp;:&nbsp;ts_txt_lines)&nbsp;:&nbsp;tu_txt_unit&nbsp;list&nbsp;=<br>
+<span class="keyword">let</span>&nbsp;txt_units_of_ts_txt_lines&nbsp;(txt_lines&nbsp;:&nbsp;ts_txt_lines)&nbsp;:&nbsp;tu_txt_unit&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;space&nbsp;:&nbsp;tu_txt_unit&nbsp;=&nbsp;<span class="constructor">Cu_txt_unit_wysiwyg</span>&nbsp;(<span class="constructor">Cs_txt_unit_wysiwyg</span>&nbsp;<span class="string">"&nbsp;"</span>)&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;txt_lines&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_lines</span>&nbsp;txt_line_list&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;<span class="keyword">rec</span>&nbsp;aux&nbsp;(lines&nbsp;:&nbsp;ts_txt_line&nbsp;list)&nbsp;(acc&nbsp;:&nbsp;tu_txt_unit&nbsp;list)&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;(lines,&nbsp;acc)&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[],&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;acc<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;tl,&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(txt_units_of_txt_line&nbsp;hd)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;tl,&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(txt_units_of_ts_txt_line&nbsp;hd)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;tl,&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">List</span>.concat&nbsp;[&nbsp;acc;&nbsp;[&nbsp;space&nbsp;];&nbsp;txt_units_of_txt_line&nbsp;hd&nbsp;])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">List</span>.concat&nbsp;[&nbsp;acc;&nbsp;[&nbsp;space&nbsp;];&nbsp;txt_units_of_ts_txt_line&nbsp;hd&nbsp;])<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aux&nbsp;txt_line_list&nbsp;[]<br>
 <br>
@@ -1395,7 +1393,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">List</span>.concat<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;txt_unit;&nbsp;space;&nbsp;lpar&nbsp;];<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txt_units_of_txt_lines&nbsp;txt_lines;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txt_units_of_ts_txt_lines&nbsp;txt_lines;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;rpar;&nbsp;space;&nbsp;restated&nbsp;];<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]));<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]))))<br>
@@ -1590,7 +1588,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(path&nbsp;:&nbsp;t_path)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(txt_lines&nbsp;:&nbsp;ts_txt_lines)&nbsp;:&nbsp;t_nte_table&nbsp;=<br>
 &nbsp;&nbsp;nte_table_of_ts_txt_units&nbsp;doc_settings&nbsp;cref_table&nbsp;path&nbsp;nte_table<br>
-&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Cs_txt_units</span>&nbsp;(txt_units_of_txt_lines&nbsp;txt_lines))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Cs_txt_units</span>&nbsp;(txt_units_of_ts_txt_lines&nbsp;txt_lines))<br>
 <br>
 <span class="keyword">let</span>&nbsp;nte_table_of_ts_blk_txt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(path&nbsp;:&nbsp;t_path)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)<br>
@@ -1672,6 +1670,13 @@
 <br>
 <span class="comment">(*&nbsp;options&nbsp;*)</span><br>
 <br>
+<span class="keyword">type</span>&nbsp;t_nmm_options&nbsp;=&nbsp;{<br>
+&nbsp;&nbsp;indent&nbsp;:&nbsp;int&nbsp;option;<br>
+&nbsp;&nbsp;width&nbsp;:&nbsp;int&nbsp;option;<br>
+&nbsp;&nbsp;tags&nbsp;:&nbsp;string&nbsp;option;<br>
+&nbsp;&nbsp;quiet&nbsp;:&nbsp;bool;<br>
+}<br>
+<br>
 <span class="keyword">type</span>&nbsp;t_txt_options&nbsp;=&nbsp;{<br>
 &nbsp;&nbsp;margin&nbsp;:&nbsp;int&nbsp;option;<br>
 &nbsp;&nbsp;indent&nbsp;:&nbsp;int&nbsp;option;<br>
@@ -1722,6 +1727,14 @@
 <span class="keyword">let</span>&nbsp;axml_options_of_exml_options&nbsp;(exml_options&nbsp;:&nbsp;t_exml_options)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;t_axml_options&nbsp;=<br>
 &nbsp;&nbsp;{&nbsp;tags&nbsp;=&nbsp;exml_options.tags&nbsp;}<br>
+<br>
+<span class="keyword">let</span>&nbsp;axml_options_of_nmm_options&nbsp;(nmm_options&nbsp;:&nbsp;t_nmm_options)&nbsp;:&nbsp;t_axml_options&nbsp;=<br>
+&nbsp;&nbsp;{&nbsp;tags&nbsp;=&nbsp;nmm_options.tags&nbsp;}<br>
+<br>
+<span class="comment">(*&nbsp;default&nbsp;options&nbsp;*)</span><br>
+<br>
+<span class="keyword">let</span>&nbsp;nmm_options_default&nbsp;()&nbsp;:&nbsp;t_nmm_options&nbsp;=<br>
+&nbsp;&nbsp;{&nbsp;indent&nbsp;=&nbsp;<span class="constructor">None</span>;&nbsp;width&nbsp;=&nbsp;<span class="constructor">None</span>;&nbsp;tags&nbsp;=&nbsp;<span class="constructor">None</span>;&nbsp;quiet&nbsp;=&nbsp;<span class="keyword">false</span>&nbsp;}<br>
 <br>
 <span class="keyword">let</span>&nbsp;txt_options_default&nbsp;()&nbsp;:&nbsp;t_txt_options&nbsp;=<br>
 &nbsp;&nbsp;{<br>

@@ -42,7 +42,6 @@ val default_css : unit -> string
 (** [default_css ()] evaluates to {!val:Html_utils.default_css}[ "6ch" "0"]. *)
 
 val internal_css_of_nmm : Common_utils.t_html_options -> string -> string
-
 val html_body_of_nmm : Common_utils.t_html_options -> string -> string
 
 (* axml *)
@@ -71,11 +70,8 @@ val html_of_axml : Common_utils.t_html_options -> string -> string
 val axml_of_nmm : Common_utils.t_axml_options -> string -> string
 (** [axml_of_nmm path] evaluates to [axml_of_doc (doc_of_nmm path)]. *)
 
-val internal_css_of_axml: Common_utils.t_html_options -> string -> string
-
+val internal_css_of_axml : Common_utils.t_html_options -> string -> string
 val html_body_of_axml : Common_utils.t_html_options -> string -> string
-
-
 val normalize_axml_file : string -> string
 
 (* exml *)
@@ -101,7 +97,6 @@ val validate_xml : string -> string -> string
     it calls [Dtd.prove] for proving (or disproving) that xml-file.xml is an
     instance of xml-schema.dtd. *)
 
-
 (* exml- and axml-validation *)
 
 val exml_schema_string : unit -> string
@@ -110,11 +105,12 @@ val exml_schema_string : unit -> string
 val axml_schema_string : unit -> string
 (** [axml_schema_string ()] evaluates to {!val:Axml_of_doc.axml_schema}[ ()]. *)
 
-
 val validate_exml : Xml.xml -> unit
-
 val validate_axml : Xml.xml -> unit
-
 val validate_exml_file : string -> unit
-
 val validate_axml_file : string -> unit
+
+(* nmm_of_nmm *)
+
+val nmm_of_nmm : Common_utils.t_nmm_options -> string -> string
+val nmm_of_axml : Common_utils.t_nmm_options -> string -> string

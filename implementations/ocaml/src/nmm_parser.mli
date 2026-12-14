@@ -67,5 +67,3 @@ type token =
 
 val main :
   (Stdlib.Lexing.lexbuf -> token) -> Stdlib.Lexing.lexbuf -> Doc_types.tr_doc
-
-

@@ -64,8 +64,8 @@
 <!ELEMENT cs_qtn_line_std (cs_qtn_units)>
 <!ELEMENT cs_qtn_line_br (cs_qtn_units)>
 
-<!ELEMENT cs_txt_units (cu_txt_unit_wysiwyg | cu_txt_unit_emph | cu_txt_unit_c_ref | cu_txt_unit_nte_ref | cu_txt_unit_nte_inline)+>
-<!ELEMENT cs_qtn_units (cu_qtn_unit_wysiwyg | cu_qtn_unit_emph)*>
+<!ELEMENT cs_txt_units (cu_txt_unit_wysiwyg | cu_txt_unit_emph | cu_txt_unit_c_ref | cu_txt_unit_nte_ref | cu_txt_unit_nte_inline | cu_txt_unit_esc)+>
+<!ELEMENT cs_qtn_units (cu_qtn_unit_wysiwyg | cu_qtn_unit_emph | cu_qtn_unit_esc)*>
 <!ELEMENT cs_dsp_lines (cu_dsp_line_no_lbl | cu_dsp_line_lbld)+>
 
 <!ELEMENT cu_dsp_line_no_lbl (cs_dsp_line_no_lbl)>
@@ -78,17 +78,28 @@
 <!ELEMENT cu_txt_unit_c_ref (cs_txt_unit_c_ref)>
 <!ELEMENT cu_txt_unit_nte_ref (cs_txt_unit_nte_ref)>
 <!ELEMENT cu_txt_unit_nte_inline (cs_txt_unit_nte_inline)>
+<!ELEMENT cu_txt_unit_esc (cs_txt_unit_esc)>
 
 <!ELEMENT cs_txt_unit_wysiwyg (#PCDATA)>
-<!ELEMENT cs_txt_unit_emph (#PCDATA)>
+<!ELEMENT cs_txt_unit_emph (cs_emph_units)>
 <!ELEMENT cs_txt_unit_c_ref (cs_c_ref)>
 <!ELEMENT cs_txt_unit_nte_ref (cs_nte_ref)>
 <!ELEMENT cs_txt_unit_nte_inline (cs_blks)>
+<!ELEMENT cs_txt_unit_esc (#PCDATA)>
+
+<!ELEMENT cs_emph_units (cu_emph_unit_std | cu_emph_unit_esc)+>
+<!ELEMENT cu_emph_unit_std (cs_emph_unit_std)>
+<!ELEMENT cu_emph_unit_esc (cs_emph_unit_esc)>
+<!ELEMENT cs_emph_unit_std (#PCDATA)>
+<!ELEMENT cs_emph_unit_esc (#PCDATA)>
 
 <!ELEMENT cu_qtn_unit_wysiwyg (cs_qtn_unit_wysiwyg)>
 <!ELEMENT cu_qtn_unit_emph (cs_qtn_unit_emph)>
+<!ELEMENT cu_qtn_unit_esc (cs_qtn_unit_esc)>
+
 <!ELEMENT cs_qtn_unit_wysiwyg (#PCDATA)>
-<!ELEMENT cs_qtn_unit_emph (#PCDATA)>
+<!ELEMENT cs_qtn_unit_emph (cs_emph_units)>
+<!ELEMENT cs_qtn_unit_esc (#PCDATA)>
 
 <!ELEMENT cs_c_ref (cr_id)>
 <!ELEMENT cs_nte_ref (cr_id)>

@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -82,11 +83,11 @@
                (<span class="constructor">String</span>.concat <span class="string">""</span>
                   [ <span class="string">"unexcpected element: "</span>; string_of_xml_list [ xml ] ])))
 
-
-<span class="keyword">and</span> f_ts_preamble_lines_of_xml_list (xml_list : <span class="constructor">Xml</span>.xml list) : ts_preamble_lines =
+<span class="keyword">and</span> f_ts_preamble_lines_of_xml_list (xml_list : <span class="constructor">Xml</span>.xml list) :
+    ts_preamble_lines =
   <span class="keyword">match</span> xml_list <span class="keyword">with</span>
   <span class="keywordsign">|</span> [] <span class="keywordsign">-&gt;</span> raise (<span class="constructor">Error</span> <span class="string">"empty preamble"</span>)
-  <span class="keywordsign">|</span> [xml] <span class="keywordsign">-&gt;</span> (
+  <span class="keywordsign">|</span> [ xml ] <span class="keywordsign">-&gt;</span> (
       <span class="keyword">match</span> xml <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_preamble_lines"</span>, [], xmls) <span class="keywordsign">-&gt;</span>
           <span class="constructor">Cs_preamble_lines</span> (<span class="constructor">List</span>.map f_ts_preamble_line_of_xml xmls)
@@ -94,14 +95,13 @@
           raise
             (<span class="constructor">Error</span>
                (<span class="constructor">String</span>.concat <span class="string">""</span>
-                  [ <span class="string">"unexcpected element: "</span>; string_of_xml_list [ xml ] ]))
-  )
+                  [ <span class="string">"unexcpected element: "</span>; string_of_xml_list [ xml ] ])))
   <span class="keywordsign">|</span> _ :: _ <span class="keywordsign">-&gt;</span>
       raise
         (<span class="constructor">Error</span>
            (<span class="constructor">String</span>.concat <span class="string">""</span>
               [ <span class="string">"unexcpected element: "</span>; string_of_xml_list xml_list ]))
- 
+
 <span class="keyword">and</span> f_ts_preamble_line_of_xml (xml : <span class="constructor">Xml</span>.xml) : ts_preamble_line =
   <span class="keyword">match</span> xml <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_preamble_line"</span>, [], xmls) <span class="keywordsign">-&gt;</span>
@@ -623,6 +623,10 @@
                      (f_ts_txt_unit_nte_inline_of_xml nte_nr xml)
                   :: acc)
                   (nte_nr + 1)
+            <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cu_txt_unit_esc"</span>, [], [ xml ]) <span class="keywordsign">-&gt;</span>
+                aux tl
+                  (<span class="constructor">Cu_txt_unit_esc</span> (f_ts_txt_unit_esc_of_xml xml) :: acc)
+                  nte_nr
             <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
                 raise
                   (<span class="constructor">Error</span>
@@ -652,6 +656,8 @@
       <span class="constructor">Cu_txt_unit_nte_ref</span> (f_ts_txt_unit_nte_ref_of_xml nte_count xml)
   <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cu_txt_unit_nte_inline"</span>, [], [ xml ]) <span class="keywordsign">-&gt;</span>
       <span class="constructor">Cu_txt_unit_nte_inline</span> (f_ts_txt_unit_nte_inline_of_xml nte_count xml)
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cu_txt_unit_esc"</span>, [], [ xml ]) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cu_txt_unit_esc</span> (f_ts_txt_unit_esc_of_xml xml)
   <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
       raise
         (<span class="constructor">Error</span>
@@ -676,13 +682,58 @@
 
 <span class="keyword">and</span> f_ts_txt_unit_emph_of_xml (xml : <span class="constructor">Xml</span>.xml) : ts_txt_unit_emph =
   <span class="keyword">match</span> xml <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_txt_unit_emph"</span>, [], pcdata_list) <span class="keywordsign">-&gt;</span>
-      <span class="constructor">Cs_txt_unit_emph</span> (f_string_of_pcdata_list pcdata_list)
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_txt_unit_emph"</span>, [], [ x ]) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cs_txt_unit_emph</span> (f_ts_emph_units_of_xml x)
   <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
       raise
         (<span class="constructor">Error</span>
            (<span class="constructor">String</span>.concat <span class="string">""</span>
               [ <span class="string">"expected cs_txt_unit_emph; got: "</span>; string_of_xml_list [ xml ] ]))
+
+<span class="keyword">and</span> f_ts_emph_units_of_xml (xml : <span class="constructor">Xml</span>.xml) : ts_emph_units =
+  <span class="keyword">match</span> xml <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_emph_units"</span>, [], xml_list) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cs_emph_units</span> (<span class="constructor">List</span>.map f_tu_emph_unit_of_xml xml_list)
+  <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
+      raise
+        (<span class="constructor">Error</span>
+           (<span class="constructor">String</span>.concat <span class="string">""</span>
+              [ <span class="string">"expected cs_emph_units; got: "</span>; string_of_xml_list [ xml ] ]))
+
+<span class="keyword">and</span> f_tu_emph_unit_of_xml (xml : <span class="constructor">Xml</span>.xml) : tu_emph_unit =
+  <span class="keyword">match</span> xml <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cu_emph_unit_std"</span>, [], [ x ]) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cu_emph_unit_std</span> (f_ts_emph_unit_std_of_xml x)
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cu_emph_unit_esc"</span>, [], [ x ]) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cu_emph_unit_esc</span> (f_ts_emph_unit_esc_of_xml x)
+  <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
+      raise
+        (<span class="constructor">Error</span>
+           (<span class="constructor">String</span>.concat <span class="string">""</span>
+              [
+                <span class="string">"expected cu_emph_unit_std or cu_emph_unit_esc; got: "</span>;
+                string_of_xml_list [ xml ];
+              ]))
+
+<span class="keyword">and</span> f_ts_emph_unit_std_of_xml (xml : <span class="constructor">Xml</span>.xml) : ts_emph_unit_std =
+  <span class="keyword">match</span> xml <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_emph_unit_std"</span>, [], pcdata_list) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cs_emph_unit_std</span> (f_string_of_pcdata_list pcdata_list)
+  <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
+      raise
+        (<span class="constructor">Error</span>
+           (<span class="constructor">String</span>.concat <span class="string">""</span>
+              [ <span class="string">"expected cs_emph_unit_std; got: "</span>; string_of_xml_list [ xml ] ]))
+
+<span class="keyword">and</span> f_ts_emph_unit_esc_of_xml (xml : <span class="constructor">Xml</span>.xml) : ts_emph_unit_esc =
+  <span class="keyword">match</span> xml <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_emph_unit_esc"</span>, [], pcdata_list) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cs_emph_unit_esc</span> (f_string_of_pcdata_list pcdata_list)
+  <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
+      raise
+        (<span class="constructor">Error</span>
+           (<span class="constructor">String</span>.concat <span class="string">""</span>
+              [ <span class="string">"expected cs_emph_unit_esc; got: "</span>; string_of_xml_list [ xml ] ]))
 
 <span class="keyword">and</span> f_ts_txt_unit_c_ref_of_xml (xml : <span class="constructor">Xml</span>.xml) : ts_txt_unit_c_ref =
   <span class="keyword">match</span> xml <span class="keyword">with</span>
@@ -723,6 +774,16 @@
                 <span class="string">"expected cs_txt_unit_nte_ref; got: "</span>;
                 string_of_xml_list [ xml ];
               ]))
+
+<span class="keyword">and</span> f_ts_txt_unit_esc_of_xml (xml : <span class="constructor">Xml</span>.xml) : ts_txt_unit_esc =
+  <span class="keyword">match</span> xml <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_txt_unit_esc"</span>, [], pcdata_list) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cs_txt_unit_esc</span> (f_string_of_pcdata_list pcdata_list)
+  <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
+      raise
+        (<span class="constructor">Error</span>
+           (<span class="constructor">String</span>.concat <span class="string">""</span>
+              [ <span class="string">"expected cs_txt_unit_esc; got: "</span>; string_of_xml_list [ xml ] ]))
 
 <span class="keyword">and</span> f_ts_txt_units_of_xml_list (nte_count : int) (xml_list : <span class="constructor">Xml</span>.xml list) :
     ts_txt_units * int =
@@ -824,6 +885,8 @@
       <span class="constructor">Cu_qtn_unit_wysiwyg</span> (f_ts_qtn_unit_wysiwyg_of_xml x)
   <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cu_qtn_unit_emph"</span>, [], [ x ]) <span class="keywordsign">-&gt;</span>
       <span class="constructor">Cu_qtn_unit_emph</span> (f_ts_qtn_unit_emph_of_xml x)
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cu_qtn_unit_esc"</span>, [], [ x ]) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cu_qtn_unit_esc</span> (f_ts_qtn_unit_esc_of_xml x)
   <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
       raise
         (<span class="constructor">Error</span>
@@ -848,13 +911,23 @@
 
 <span class="keyword">and</span> f_ts_qtn_unit_emph_of_xml (xml : <span class="constructor">Xml</span>.xml) : ts_qtn_unit_emph =
   <span class="keyword">match</span> xml <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_qtn_unit_emph"</span>, [], pcdata_list) <span class="keywordsign">-&gt;</span>
-      <span class="constructor">Cs_qtn_unit_emph</span> (f_string_of_pcdata_list pcdata_list)
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_qtn_unit_emph"</span>, [], [ x ]) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cs_qtn_unit_emph</span> (f_ts_emph_units_of_xml x)
   <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
       raise
         (<span class="constructor">Error</span>
            (<span class="constructor">String</span>.concat <span class="string">""</span>
               [ <span class="string">"expected cs_qtn_unit_emph; got: "</span>; string_of_xml_list [ xml ] ]))
+
+<span class="keyword">and</span> f_ts_qtn_unit_esc_of_xml (xml : <span class="constructor">Xml</span>.xml) : ts_qtn_unit_esc =
+  <span class="keyword">match</span> xml <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_qtn_unit_esc"</span>, [], pcdata_list) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Cs_qtn_unit_esc</span> (f_string_of_pcdata_list pcdata_list)
+  <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
+      raise
+        (<span class="constructor">Error</span>
+           (<span class="constructor">String</span>.concat <span class="string">""</span>
+              [ <span class="string">"expected cs_qtn_unit_esc; got: "</span>; string_of_xml_list [ xml ] ]))
 
 <span class="comment">(* blk_blt *)</span>
 
@@ -1170,8 +1243,7 @@
 <span class="keyword">and</span> f_ts_nte_ref_of_xml (nte_count : int) (xml : <span class="constructor">Xml</span>.xml) : ts_nte_ref =
   <span class="keyword">match</span> xml <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_nte_ref"</span>, [], [ xml ]) <span class="keywordsign">-&gt;</span>
-      <span class="constructor">Cs_nte_ref</span>
-        (f_tr_id_of_xml xml, <span class="constructor">Cs_int</span> nte_count)
+      <span class="constructor">Cs_nte_ref</span> (f_tr_id_of_xml xml, <span class="constructor">Cs_int</span> nte_count)
   <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
       raise
         (<span class="constructor">Error</span>
@@ -1183,9 +1255,7 @@
 <span class="keyword">and</span> f_ts_nte_inline_of_xml_list (nte_count : int) (xml_list : <span class="constructor">Xml</span>.xml list) :
     ts_nte_inline =
   <span class="keyword">match</span> f_ts_blks_of_xml_list nte_count xml_list <span class="keyword">with</span>
-  <span class="keywordsign">|</span> blks, nte_nr <span class="keywordsign">-&gt;</span>
-      <span class="constructor">Cs_nte_inline</span> (blks, <span class="constructor">Cs_int</span> nte_nr)
-
+  <span class="keywordsign">|</span> blks, nte_nr <span class="keywordsign">-&gt;</span> <span class="constructor">Cs_nte_inline</span> (blks, <span class="constructor">Cs_int</span> nte_nr)
 
 <span class="comment">(* lbl *)</span>
 

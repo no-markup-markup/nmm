@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -26,22 +27,19 @@
 <link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Test.test_with_nmm_file</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> test_with_nmm_file (options : <span class="constructor">Common_utils</span>.t_exml_options)
-    (path : string) : unit =
+<code class="code"><span class="keyword">let</span> test_with_nmm_file (options : <span class="constructor">Common_utils</span>.t_exml_options) (path : string) :
+    unit =
   <span class="keyword">try</span>
     <span class="keyword">let</span> doc : <span class="constructor">Doc_types</span>.tr_doc =
       <span class="constructor">Main</span>.doc_of_nmm (<span class="constructor">Common_utils</span>.axml_options_of_exml_options options) path
     <span class="keyword">in</span>
     <span class="keyword">let</span> axml : <span class="constructor">Xml</span>.xml = <span class="constructor">Axml_of_doc</span>.axml_of_tr_doc doc <span class="keyword">in</span>
     <span class="keyword">let</span> doc_of_axml : <span class="constructor">Doc_types</span>.tr_doc = <span class="constructor">Doc_of_axml</span>.f_tr_doc_of_axml axml <span class="keyword">in</span>
-    <span class="keyword">let</span> exml : <span class="constructor">Xml</span>.xml = <span class="constructor">Compiler_of_doc</span>.exml_of_tr_doc options doc
-    <span class="keyword">in</span>
+    <span class="keyword">let</span> exml : <span class="constructor">Xml</span>.xml = <span class="constructor">Compiler_of_doc</span>.exml_of_tr_doc options doc <span class="keyword">in</span>
     <span class="keyword">let</span> _ : unit =
       <span class="keyword">match</span> doc_of_axml = doc <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="keyword">true</span> <span class="keywordsign">-&gt;</span> ()
-      <span class="keywordsign">|</span> <span class="keyword">false</span> <span class="keywordsign">-&gt;</span>
-        raise
-          (<span class="constructor">Error</span> <span class="string">"doc_of_axml (axml_of_doc doc) != doc"</span>)
+      <span class="keywordsign">|</span> <span class="keyword">false</span> <span class="keywordsign">-&gt;</span> raise (<span class="constructor">Error</span> <span class="string">"doc_of_axml (axml_of_doc doc) != doc"</span>)
     <span class="keyword">in</span>
     <span class="keyword">let</span> _ : unit = xml_right_test <span class="string">"axml"</span> axml <span class="keyword">in</span>
     <span class="keyword">let</span> _ : unit = xml_right_test <span class="string">"exml"</span> exml <span class="keyword">in</span>
@@ -51,8 +49,7 @@
     <span class="keyword">let</span> _ : unit = <span class="constructor">Main</span>.validate_exml exml <span class="keyword">in</span>
     print_endline (path ^ <span class="string">" -&gt; All tests PASSED"</span>)
   <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">Error</span> e <span class="keywordsign">-&gt;</span> 
-      raise (<span class="constructor">Error</span> (<span class="constructor">String</span>.concat <span class="string">" "</span> [ path; <span class="string">"-&gt;"</span>; <span class="string">"Error:"</span>; e ]))
+  <span class="keywordsign">|</span> <span class="constructor">Error</span> e <span class="keywordsign">-&gt;</span> raise (<span class="constructor">Error</span> (<span class="constructor">String</span>.concat <span class="string">" "</span> [ path; <span class="string">"-&gt;"</span>; <span class="string">"Error:"</span>; e ]))
   <span class="keywordsign">|</span> <span class="constructor">Xml_right</span>.<span class="constructor">Error</span> e <span class="keywordsign">-&gt;</span>
       raise (<span class="constructor">Error</span> (<span class="constructor">String</span>.concat <span class="string">" "</span> [ path; <span class="string">"-&gt;"</span>; <span class="string">"Xml_right.Error:"</span>; e ]))
   <span class="keywordsign">|</span> <span class="constructor">Main</span>.<span class="constructor">Error</span> e <span class="keywordsign">-&gt;</span>
@@ -61,5 +58,4 @@
       raise
         (<span class="constructor">Error</span> (<span class="constructor">String</span>.concat <span class="string">" "</span> [ path; <span class="string">"-&gt;"</span>; <span class="string">"Compiler_of_doc.Error:"</span>; e ]))
   <span class="keywordsign">|</span> <span class="constructor">Doc_of_axml</span>.<span class="constructor">Error</span> e <span class="keywordsign">-&gt;</span>
-      raise
-        (<span class="constructor">Error</span> (<span class="constructor">String</span>.concat <span class="string">" "</span> [ path; <span class="string">"-&gt;"</span>; <span class="string">"Doc_of_axml.Error:"</span>; e ]))</code></body></html>
+      raise (<span class="constructor">Error</span> (<span class="constructor">String</span>.concat <span class="string">" "</span> [ path; <span class="string">"-&gt;"</span>; <span class="string">"Doc_of_axml.Error:"</span>; e ]))</code></body></html>

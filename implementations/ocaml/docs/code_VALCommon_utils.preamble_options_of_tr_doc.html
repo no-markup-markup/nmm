@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -26,8 +27,7 @@
 <link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Common_utils.preamble_options_of_tr_doc</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> preamble_options_of_tr_doc (doc : <span class="constructor">Doc_types</span>.tr_doc)
-    : t_preamble_options =
+<code class="code"><span class="keyword">let</span> preamble_options_of_tr_doc (doc : <span class="constructor">Doc_types</span>.tr_doc) : t_preamble_options =
   <span class="keyword">match</span> doc.fld_doc_preamble <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> preamble_options_default ()
   <span class="keywordsign">|</span> <span class="constructor">Some</span> preamble <span class="keywordsign">-&gt;</span>

@@ -15,7 +15,6 @@ let par_hdr_of_doc_class (doc_class : Common_utils.t_doc_class) : string =
   | DOC_PARS -> "h2"
   | DOC_BLKS -> raise (Error "unexpected document class")
 
-
 let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
     : Xml.xml =
   let clear : Xml.xml =
@@ -101,11 +100,8 @@ let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
           List.map (html_of_exml doc_class) xml_list )
   | Xml.Element ("sec", attr_list, xml_list) -> (
       match List.map (html_of_exml doc_class) xml_list with
-      | hd::tl -> 
-          Xml.Element
-            ("section", attr_list, hd::clear::tl )
-      | [] -> raise (Error "empty sec") 
-  )
+      | hd :: tl -> Xml.Element ("section", attr_list, hd :: clear :: tl)
+      | [] -> raise (Error "empty sec"))
   | Xml.Element ("sec_lbl", _, xml_list) ->
       Xml.Element
         ( "div",
@@ -128,11 +124,8 @@ let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
           List.map (html_of_exml doc_class) xml_list )
   | Xml.Element ("par", attr_list, xml_list) -> (
       match List.map (html_of_exml doc_class) xml_list with
-      | hd::tl -> 
-          Xml.Element
-            ("section", attr_list, hd::clear::tl )
-      | [] -> raise (Error "empty par") 
-  )
+      | hd :: tl -> Xml.Element ("section", attr_list, hd :: clear :: tl)
+      | [] -> raise (Error "empty par"))
   | Xml.Element ("par_lbl", _, xml_list) ->
       Xml.Element
         ( "div",
@@ -177,15 +170,12 @@ let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
       Xml.Element
         ( "p",
           [ ("class", "blk qtn") ],
-          List.map (html_of_exml doc_class) xml_list
-        )
+          List.map (html_of_exml doc_class) xml_list )
   | Xml.Element ("br", _, _) -> Xml.Element ("br", [], [])
   | Xml.Element ("blk_itm", attr_list, xml_list) -> (
       match List.map (html_of_exml doc_class) xml_list with
-      | hd::tl -> 
-          Xml.Element ("div", attr_list, hd::clear::tl)
-      | [] -> raise (Error "empty blk_itm")
-  )
+      | hd :: tl -> Xml.Element ("div", attr_list, hd :: clear :: tl)
+      | [] -> raise (Error "empty blk_itm"))
   | Xml.Element ("blk_itm_lbl", _, xml_list) ->
       Xml.Element
         ( "div",
@@ -198,13 +188,9 @@ let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
           List.map (html_of_exml doc_class) xml_list )
   | Xml.Element ("blk_blt", _, xml_list) -> (
       match List.map (html_of_exml doc_class) xml_list with
-      | hd::tl -> 
-          Xml.Element
-            ( "div",
-              [ ("class", "blk blt") ],
-              hd::clear::tl )
-      | [] -> raise (Error "empty blk_blt")
-  )
+      | hd :: tl ->
+          Xml.Element ("div", [ ("class", "blk blt") ], hd :: clear :: tl)
+      | [] -> raise (Error "empty blk_blt"))
   | Xml.Element ("blk_blt_lbl", _, xml_list) ->
       Xml.Element
         ( "div",
@@ -222,11 +208,8 @@ let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
           List.map (html_of_exml doc_class) xml_list )
   | Xml.Element ("dsp_line", attr_list, xml_list) -> (
       match List.map (html_of_exml doc_class) xml_list with
-      | [lbl; main] -> 
-          Xml.Element ("div", attr_list, [lbl; clear; main])
-      | lst -> 
-          Xml.Element ("div", attr_list, lst)
-  )
+      | [ lbl; main ] -> Xml.Element ("div", attr_list, [ lbl; clear; main ])
+      | lst -> Xml.Element ("div", attr_list, lst))
   | Xml.Element ("dsp_line_lbl", _, xml_list) ->
       Xml.Element
         ( "div",
@@ -234,7 +217,7 @@ let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
           List.map (html_of_exml doc_class) xml_list )
   | Xml.Element ("dsp_line_main", _, xml_list) ->
       Xml.Element
-        ( "div",
+        ( "pre",
           [ ("class", "dsp_line_main") ],
           List.map (html_of_exml doc_class) xml_list )
   | Xml.Element ("blk_vrb", _, xml_list) ->
@@ -250,6 +233,7 @@ let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
   | Xml.Element ("vrb_line_empty", _, _) ->
       Xml.Element ("br", [ ("class", "vrb_line_empty") ], [])
   | Xml.Element ("txt_unit_wysiwyg", _, [ Xml.PCData s ]) -> Xml.PCData s
+  | Xml.Element ("txt_unit_esc", _, [ Xml.PCData s ]) -> Xml.PCData s
   | Xml.Element ("txt_unit_emph", _, xml_list) ->
       Xml.Element
         ( "em",
@@ -327,11 +311,10 @@ let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
           List.map (html_of_exml doc_class) xml_list )
   | Xml.Element ("blk_nte", attr_list, xml_list) -> (
       match List.map (html_of_exml doc_class) xml_list with
-      | hd::tl ->
-        Xml.Element
-          ( "div", ("class", "blk nte") :: attr_list, hd::clear::tl )
-      | [] -> raise (Error "empty blk_nte")
-  )
+      | hd :: tl ->
+          Xml.Element
+            ("div", ("class", "blk nte") :: attr_list, hd :: clear :: tl)
+      | [] -> raise (Error "empty blk_nte"))
   | Xml.Element ("blk_nte_lbl", attr_list, xml_list) ->
       Xml.Element
         ( "a",
@@ -351,7 +334,7 @@ let margin_left_of_tr_doc (doc : Doc_types.tr_doc) : float =
   let preamble_options : t_preamble_options =
     Common_utils.preamble_options_of_tr_doc doc
   in
-  let doc_settings_preamble : t_doc_settings = 
+  let doc_settings_preamble : t_doc_settings =
     Common_utils.doc_settings_of_preamble_options preamble_options
   in
   let margin_labels =
@@ -359,7 +342,7 @@ let margin_left_of_tr_doc (doc : Doc_types.tr_doc) : float =
   in
   match Txt_utils.max_length_of_margin_labels margin_labels with
   | 0 -> 0.0
-  | n -> (Float.of_int (n+4)) *. 0.6
+  | n -> Float.of_int (n + 4) *. 0.6
 
 let internal_css_of_file (path : string) : string =
   let comment : string =
@@ -406,11 +389,13 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .doc.pars .title {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : "
+  ^ margin_left ^ ";
 }
 
 .doc.secs .title {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : " ^ margin_left
+  ^ ";
 }
 
 .doc.chs .title {
@@ -433,22 +418,26 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .doc.pars .authors {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : "
+  ^ margin_left ^ ";
 }
 
 .doc.secs .authors {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : " ^ margin_left
+  ^ ";
 }
 
 /************ DATE ******************/
 
 
 .doc.pars .date {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : "
+  ^ margin_left ^ ";
 }
 
 .doc.secs .date {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : " ^ margin_left
+  ^ ";
 }
 
 /************ ABSTRACT ******************/
@@ -462,11 +451,13 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .doc.pars .abstract {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : "
+  ^ margin_left ^ ";
 }
 
 .doc.secs .abstract {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : " ^ margin_left
+  ^ ";
 }
 
 .abstract_hdr {
@@ -484,11 +475,13 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .doc.pars .refs {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : "
+  ^ margin_left ^ ";
 }
 
 .doc.secs .refs {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : " ^ margin_left
+  ^ ";
 }
 
 .doc.chs .refs {
@@ -559,7 +552,9 @@ let default_css (tab_length : string) (margin_left : string) : string =
 
 .sec_hdr {
   margin-top     : 0;
-  margin-left    : " ^ margin_left ^ ";
+  margin-left    : "
+  ^ margin_left
+  ^ ";
   font-size      : 150%;
   line-height    : 130%;
   bookmark-label : attr(bookmark) \"  \" content();
@@ -595,7 +590,9 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .par_main {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : "
+  ^ margin_left
+  ^ ";
 }
 
 
@@ -618,7 +615,9 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .sec_main > .blk {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : "
+  ^ margin_left
+  ^ ";
 }
 
 .blk.txt {
@@ -631,7 +630,9 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .blk_blt_main {
-  margin-left : " ^ tab_length ^ ";
+  margin-left : "
+  ^ tab_length
+  ^ ";
 }
 
 .blk_itm_lbl {
@@ -639,7 +640,9 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .blk_itm_main {
-  margin-left : " ^ tab_length ^ ";
+  margin-left : "
+  ^ tab_length
+  ^ ";
 }
 
 .dsp_line_lbl {
@@ -647,14 +650,18 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .dsp_line_main {
-  margin-left : " ^ tab_length ^ ";
+  margin-left : "
+  ^ tab_length
+  ^ ";
   white-space : pre;
 }
 
 .blk.qtn {
   hyphens     : auto;
   white-space : pre-wrap;
-  margin-left : " ^ tab_length ^ ";
+  margin-left : "
+  ^ tab_length
+  ^ ";
 }
 
 /******** ENDNOTES/FOOTNOTES ************/
@@ -672,7 +679,9 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .sec_endnotes, .par_endnotes {
-  margin-left : " ^ margin_left ^ ";
+  margin-left : "
+  ^ margin_left
+  ^ ";
 }
 
 .blk_nte_lbl {
@@ -680,7 +689,9 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .blk_nte_main {
-  margin-left : " ^ tab_length ^ ";
+  margin-left : "
+  ^ tab_length
+  ^ ";
 }
 
 /*************** BIB ********************/

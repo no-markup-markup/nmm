@@ -5,7 +5,7 @@
 <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="Start" href="index.html">
-<link rel="previous" href="Exml_utils.html">
+<link rel="previous" href="Nmm_utils.html">
 <link rel="next" href="Axml_of_doc.html">
 <link rel="Up" href="index.html">
 <link title="Index of types" rel=Appendix href="index_types.html">
@@ -23,6 +23,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -31,7 +32,7 @@
 <link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Compiler_of_doc</title>
 </head>
 <body>
-<div class="navbar"><a class="pre" href="Exml_utils.html" title="Exml_utils">Previous</a>
+<div class="navbar"><a class="pre" href="Nmm_utils.html" title="Nmm_utils">Previous</a>
 &nbsp;<a class="up" href="index.html" title="Index">Up</a>
 &nbsp;<a class="post" href="Axml_of_doc.html" title="Axml_of_doc">Next</a>
 </div>
@@ -69,6 +70,24 @@
 <pre><span id="VALmargin_labels_of_tr_doc"><span class="keyword">val</span> <a href="code_VALCompiler_of_doc.margin_labels_of_tr_doc.html">margin_labels_of_tr_doc</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">Common_utils.t_doc_settings</a> -&gt; <a href="Doc_types.html#TYPEtr_doc">Doc_types.tr_doc</a> -&gt; string list</code></pre><div class="info ">
 <div class="info-desc">
 <p>For determining the size of the left margin.</p>
+</div>
+</div>
+
+<pre><span id="VALnmm_of_tr_doc"><span class="keyword">val</span> <a href="code_VALCompiler_of_doc.nmm_of_tr_doc.html">nmm_of_tr_doc</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_nmm_options">Common_utils.t_nmm_options</a> -&gt; <a href="Doc_types.html#TYPEtr_doc">Doc_types.tr_doc</a> -&gt; string</code></pre><div class="info ">
+<div class="info-desc">
+<p><code class="code">nmm_of_tr_doc&nbsp;options&nbsp;doc</code> evaluates to string representing nmm
+    source-code, formatted according to <code class="code">options</code>.</p>
+
+<p>Ideally,</p>
+
+<p><code class="code">txt_of_tr_doc&nbsp;txt_options&nbsp;(</code><a href="Doc_of_nmm.html#VALdoc_of_nmm_string"><code class="code"><span class="constructor">Doc_of_nmm</span>.doc_of_nmm_string</code></a><code class="code">&nbsp;<span class="keyword">false</span>&nbsp;(nmm_of_tr_doc&nbsp;options&nbsp;doc))</code></p>
+
+<p>should evaluate to the same thing as <code class="code">txt_of_tr_doc&nbsp;txt_options&nbsp;doc</code>.
+    Mutatis mutandis for <code class="code">exml_of_tr_doc</code>.</p>
+
+<p>However, because of line breaks, it need not be the case that
+    <a href="Doc_of_nmm.html#VALdoc_of_nmm_string"><code class="code"><span class="constructor">Doc_of_nmm</span>.doc_of_nmm_string</code></a><code class="code">&nbsp;<span class="keyword">false</span>&nbsp;(nmm_of_tr_doc&nbsp;options&nbsp;doc)</code>
+    evaluates to the same thing as <code class="code">doc</code>.</p>
 </div>
 </div>
 </body></html>

@@ -42,14 +42,26 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>Given a named item under REFERENCES, say with the the name ‘ITM:Euler’,</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>Given a named item under REFERENCES, say with the the name ‘ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>Euler’,</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>what should the cross reference ‘[ITM:Euler]’ look like?</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>what should the cross reference ‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>Euler]’ look like?</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>

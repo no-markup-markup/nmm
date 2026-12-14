@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -31,17 +32,17 @@
   <span class="keyword">let</span> preamble_options : t_preamble_options =
     <span class="constructor">Common_utils</span>.preamble_options_of_tr_doc doc
   <span class="keyword">in</span>
-  <span class="keyword">let</span> doc_settings_preamble : t_doc_settings = 
+  <span class="keyword">let</span> doc_settings_preamble : t_doc_settings =
     <span class="constructor">Common_utils</span>.doc_settings_of_preamble_options preamble_options
   <span class="keyword">in</span>
   <span class="keyword">let</span> margin_labels : string list =
-      margin_labels_of_tr_doc doc_settings_preamble doc
+    margin_labels_of_tr_doc doc_settings_preamble doc
   <span class="keyword">in</span>
   <span class="keyword">let</span> margin_auto : int =
     <span class="constructor">Txt_utils</span>.left_margin_of_margin_labels margin_labels
   <span class="keyword">in</span>
   <span class="keyword">let</span> doc_settings : t_doc_settings =
-    <span class="constructor">Txt_utils</span>.doc_settings_of_options doc_settings_preamble
-      margin_auto preamble_options txt_options
+    <span class="constructor">Txt_utils</span>.doc_settings_of_options doc_settings_preamble margin_auto
+      preamble_options txt_options
   <span class="keyword">in</span>
-  <span class="constructor">String</span>.concat <span class="string">"\n"</span> (lines_of_tr_doc doc_settings doc)</code></body></html>
+  <span class="constructor">String</span>.concat <span class="string">"\n"</span> (txt_lines_of_tr_doc doc_settings doc)</code></body></html>

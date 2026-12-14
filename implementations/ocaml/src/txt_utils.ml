@@ -42,19 +42,17 @@ let utf_8_length (s : string) : int = List.length (utf_8_grapheme_clusters s)
 let rec indent_of_path (doc_settings : t_doc_settings) (path : t_path) : int =
   match path with
   | [] -> doc_settings.left_margin
-  | hd :: tl ->
+  | hd :: tl -> (
       match hd with
       | REFS_NODE -> doc_settings.refs_indent
       | ABSTRACT_NODE -> doc_settings.abstract_indent
-      | CH_NODE _
-      | SEC_NODE _
-      | APP_NODE _
-      | PAR_NODE _ -> doc_settings.left_margin
+      | CH_NODE _ | SEC_NODE _ | APP_NODE _ | PAR_NODE _ ->
+          doc_settings.left_margin
       | ITM_NODE _ -> indent_of_path doc_settings tl + doc_settings.tab_length
       | BLT_NODE -> indent_of_path doc_settings tl + doc_settings.tab_length
       | DSP_NODE -> indent_of_path doc_settings tl + doc_settings.tab_length
       | NTE_NODE _ -> indent_of_path doc_settings tl + doc_settings.tab_length
-      | DSP_LINE_NODE _ -> indent_of_path doc_settings tl
+      | DSP_LINE_NODE _ -> indent_of_path doc_settings tl)
 
 let insert_string (label : string) (pos : int) (s : string) : string =
   let string_len : int = String.length s in
@@ -75,20 +73,17 @@ let insert_string (label : string) (pos : int) (s : string) : string =
 let pos_of_label (doc_settings : t_doc_settings) (path : t_path) : int =
   match path with
   | [] -> 0
-  | hd :: tl ->
+  | hd :: tl -> (
       match hd with
       | ITM_NODE _ -> indent_of_path doc_settings path - doc_settings.tab_length
       | BLT_NODE -> indent_of_path doc_settings path - doc_settings.tab_length
-      | DSP_LINE_NODE _ ->
-          indent_of_path doc_settings path - doc_settings.tab_length
+      | DSP_NODE -> indent_of_path doc_settings path - doc_settings.tab_length
       | NTE_NODE _ -> indent_of_path doc_settings path - doc_settings.tab_length
-      | REFS_NODE
-      | ABSTRACT_NODE
-      | CH_NODE _
-      | SEC_NODE _
-      | APP_NODE _
-      | PAR_NODE _
-      | DSP_NODE -> 0
+      | REFS_NODE | ABSTRACT_NODE | CH_NODE _ | SEC_NODE _ | APP_NODE _
+      | PAR_NODE _ ->
+          0
+      | DSP_LINE_NODE _ ->
+          indent_of_path doc_settings path - doc_settings.tab_length)
 
 let insert_label (doc_settings : t_doc_settings) (path : t_path) (s : string) :
     string =
@@ -158,8 +153,8 @@ let line_break (line_width : int) (s : string) : string list =
   in
   List.rev (aux graphemes None None [])
 
-let lines_of_string (doc_width : int) (indent : int) (s : string)
-    : string list =
+let lines_of_string (doc_width : int) (indent : int) (s : string) : string list
+    =
   match s with
   | "" -> [ "" ]
   | _ ->
@@ -193,7 +188,7 @@ let lines_of_ts_title (doc_settings : t_doc_settings) (title : ts_title) :
           [ indent ^ underline; "" ];
         ]
 
-let lines_of_ts_title_opt (doc_settings : t_doc_settings)
+let txt_lines_of_ts_title_opt (doc_settings : t_doc_settings)
     (title_opt : ts_title option) : string list =
   match title_opt with
   | None -> []
@@ -206,7 +201,10 @@ let lines_of_ts_author (doc_settings : t_doc_settings) (author : ts_author) :
   match author with
   | Cs_author (s : string) ->
       List.concat
-        [ lines_of_string doc_settings.doc_width doc_settings.author_indent s; [ "" ] ]
+        [
+          lines_of_string doc_settings.doc_width doc_settings.author_indent s;
+          [ "" ];
+        ]
 
 let lines_of_ts_authors (doc_settings : t_doc_settings) (authors : ts_authors) :
     string list =
@@ -215,7 +213,7 @@ let lines_of_ts_authors (doc_settings : t_doc_settings) (authors : ts_authors) :
       List.concat
         [ List.concat (List.map (lines_of_ts_author doc_settings) author_list) ]
 
-let lines_of_ts_authors_opt (doc_settings : t_doc_settings)
+let txt_lines_of_ts_authors_opt (doc_settings : t_doc_settings)
     (authors_opt : ts_authors option) : string list =
   match authors_opt with
   | None -> []
@@ -228,7 +226,10 @@ let lines_of_ts_date_custom (doc_settings : t_doc_settings)
   match date with
   | Cs_date_custom (s : string) ->
       List.concat
-        [ lines_of_string doc_settings.doc_width doc_settings.date_indent s; [ "" ] ]
+        [
+          lines_of_string doc_settings.doc_width doc_settings.date_indent s;
+          [ "" ];
+        ]
 
 let lines_of_ts_date_auto (doc_settings : t_doc_settings) (date : ts_date_auto)
     : string list =
@@ -248,7 +249,10 @@ let lines_of_ts_date_auto (doc_settings : t_doc_settings) (date : ts_date_auto)
           [ date_string; time_string; utc_timezone time.timezone ]
       in
       List.concat
-        [ lines_of_string doc_settings.doc_width doc_settings.date_indent s; [ "" ] ]
+        [
+          lines_of_string doc_settings.doc_width doc_settings.date_indent s;
+          [ "" ];
+        ]
 
 let lines_of_tu_date (doc_settings : t_doc_settings) (date : tu_date) :
     string list =
@@ -256,7 +260,7 @@ let lines_of_tu_date (doc_settings : t_doc_settings) (date : tu_date) :
   | Cu_date_auto d -> lines_of_ts_date_auto doc_settings d
   | Cu_date_custom d -> lines_of_ts_date_custom doc_settings d
 
-let lines_of_tu_date_opt (doc_settings : t_doc_settings)
+let txt_lines_of_tu_date_opt (doc_settings : t_doc_settings)
     (date_opt : tu_date option) : string list =
   match date_opt with
   | None -> []
@@ -273,18 +277,30 @@ let underline (s : string) : string =
 
 let emph (a : string) : string = underline a
 
+let string_of_tu_emph_unit (emph_unit : tu_emph_unit) : string =
+  match emph_unit with
+  | Cu_emph_unit_std (Cs_emph_unit_std s) -> s
+  | Cu_emph_unit_esc (Cs_emph_unit_esc s) -> s
+
+let string_of_ts_emph_units (emph_units : ts_emph_units) : string =
+  match emph_units with
+  | Cs_emph_units emph_unit_list ->
+      emph (String.concat "" (List.map string_of_tu_emph_unit emph_unit_list))
+
 let string_of_tu_txt_unit (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (a : tu_txt_unit) : string =
   match a with
   | Cu_txt_unit_wysiwyg (Cs_txt_unit_wysiwyg (b : string)) -> b
-  | Cu_txt_unit_emph (Cs_txt_unit_emph (b : string)) -> emph b
+  | Cu_txt_unit_emph (Cs_txt_unit_emph (b : ts_emph_units)) ->
+      string_of_ts_emph_units b
   | Cu_txt_unit_c_ref (Cs_txt_unit_c_ref (b : ts_c_ref)) ->
       string_of_ts_c_ref doc_settings cref_table path b
   | Cu_txt_unit_nte_ref (Cs_txt_unit_nte_ref (b : ts_nte_ref)) ->
       string_of_ts_nte_ref doc_settings nte_table path b
   | Cu_txt_unit_nte_inline (Cs_txt_unit_nte_inline (b : ts_nte_inline)) ->
       string_of_ts_nte_inline doc_settings nte_table path b
+  | Cu_txt_unit_esc (Cs_txt_unit_esc (b : string)) -> b
 
 let string_of_ts_txt_units (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
@@ -315,11 +331,11 @@ let string_of_ts_txt_lines (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (txt_lines : ts_txt_lines) : string =
   string_of_ts_txt_units doc_settings cref_table nte_table path
-    (Cs_txt_units (Common_utils.txt_units_of_txt_lines txt_lines))
+    (Cs_txt_units (Common_utils.txt_units_of_ts_txt_lines txt_lines))
 
 (* abstract *)
 
-let lines_of_abstract_hdr (doc_settings : t_doc_settings)
+let txt_lines_of_abstract_hdr (doc_settings : t_doc_settings)
     (doc_class : t_doc_class) : string list =
   match doc_settings.abstract_hdr with
   | None -> []
@@ -340,7 +356,8 @@ let lines_of_ts_hdr (doc_settings : t_doc_settings) (cref_table : t_cref_table)
               txt_lines
           in
           let hdr_lines : string list =
-            lines_of_string doc_settings.doc_width doc_settings.left_margin hdr_string
+            lines_of_string doc_settings.doc_width doc_settings.left_margin
+              hdr_string
           in
           match path_hd with
           | SEC_NODE _ | APP_NODE _ -> (
@@ -372,7 +389,7 @@ let lines_of_ts_hdr (doc_settings : t_doc_settings) (cref_table : t_cref_table)
           | _ -> [])
       | [] -> [])
 
-let lines_of_ts_hdr_opt (doc_settings : t_doc_settings)
+let txt_lines_of_ts_hdr_opt (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (hdr_opt : ts_hdr option) : string list =
   match hdr_opt with
@@ -432,7 +449,7 @@ let copy_hdr_to_main (doc_settings : t_doc_settings) (par : tr_par_std) :
                            (List.concat
                               [
                                 [ s; space; lpar ];
-                                Common_utils.txt_units_of_txt_lines h;
+                                Common_utils.txt_units_of_ts_txt_lines h;
                                 [ rpar; space ];
                               ]))
                      :: txt_lines)))
@@ -453,7 +470,8 @@ let copy_hdr_to_main (doc_settings : t_doc_settings) (par : tr_par_std) :
                         (Cs_txt_units
                            (List.concat
                               [
-                                Common_utils.txt_units_of_txt_lines h; [ space ];
+                                Common_utils.txt_units_of_ts_txt_lines h;
+                                [ space ];
                               ]))
                      :: txt_lines)))
             :: tl);
@@ -495,7 +513,7 @@ let copy_hdr_to_main (doc_settings : t_doc_settings) (par : tr_par_std) :
                             (List.concat
                                [
                                  [ s; space; lpar ];
-                                 Common_utils.txt_units_of_txt_lines h;
+                                 Common_utils.txt_units_of_ts_txt_lines h;
                                  [ rpar ];
                                ]));
                      ]))
@@ -522,8 +540,8 @@ let copy_hdr_to_main (doc_settings : t_doc_settings) (par : tr_par_std) :
 
 (* refs_hdr *)
 
-let lines_of_refs_hdr (doc_settings : t_doc_settings) (doc_class : t_doc_class)
-    : string list =
+let txt_lines_of_refs_hdr (doc_settings : t_doc_settings)
+    (doc_class : t_doc_class) : string list =
   match doc_settings.refs_hdr with
   | None -> []
   | Some (hdr, _) ->
@@ -544,26 +562,28 @@ let lines_of_refs_hdr (doc_settings : t_doc_settings) (doc_class : t_doc_class)
 
 (* endnotes_hdr *)
 
-let lines_of_endnotes_hdr (doc_settings : t_doc_settings) (path : t_path) :
+let txt_lines_of_endnotes_hdr (doc_settings : t_doc_settings) (path : t_path) :
     string list =
   match doc_settings.endnotes_hdr with
   | None -> []
   | Some hdr ->
-      lines_of_string doc_settings.doc_width (indent_of_path doc_settings path) hdr
+      lines_of_string doc_settings.doc_width
+        (indent_of_path doc_settings path)
+        hdr
 
 (* blk_txt *)
 
-let lines_of_ts_blk_txt (doc_settings : t_doc_settings)
+let txt_lines_of_ts_blk_txt (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (blk_txt : ts_blk_txt) : string list =
   match blk_txt with
   | Cs_blk_txt (txt_lines : ts_txt_lines) ->
       lines_of_ts_txt_units doc_settings cref_table nte_table path
-        (Cs_txt_units (Common_utils.txt_units_of_txt_lines txt_lines))
+        (Cs_txt_units (Common_utils.txt_units_of_ts_txt_lines txt_lines))
 
 (* dsp_line *)
 
-let lines_of_tr_dsp_line (doc_settings : t_doc_settings)
+let txt_lines_of_tr_dsp_line (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (a : tr_dsp_line) : string list =
   match
@@ -578,17 +598,21 @@ let lines_of_tr_dsp_line (doc_settings : t_doc_settings)
 (* blk_qtn *)
 
 let string_of_ts_qtn_unit_emph (qtn_unit_emph : ts_qtn_unit_emph) : string =
-  match qtn_unit_emph with Cs_qtn_unit_emph s -> emph s
+  match qtn_unit_emph with Cs_qtn_unit_emph s -> string_of_ts_emph_units s
 
 let string_of_ts_qtn_unit_wysiwyg (qtn_unit_wysiwyg : ts_qtn_unit_wysiwyg) :
     string =
   match qtn_unit_wysiwyg with Cs_qtn_unit_wysiwyg s -> s
+
+let string_of_ts_qtn_unit_esc (qtn_unit_esc : ts_qtn_unit_esc) : string =
+  match qtn_unit_esc with Cs_qtn_unit_esc s -> s
 
 let string_of_tu_qtn_unit (qtn_unit : tu_qtn_unit) : string =
   match qtn_unit with
   | Cu_qtn_unit_wysiwyg qtn_unit_wysiwyg ->
       string_of_ts_qtn_unit_wysiwyg qtn_unit_wysiwyg
   | Cu_qtn_unit_emph qtn_unit_emph -> string_of_ts_qtn_unit_emph qtn_unit_emph
+  | Cu_qtn_unit_esc qtn_unit_esc -> string_of_ts_qtn_unit_esc qtn_unit_esc
 
 let string_of_tu_qtn_unit_list (qtn_unit_list : tu_qtn_unit list) : string =
   String.concat "" (List.map string_of_tu_qtn_unit qtn_unit_list)
@@ -625,7 +649,8 @@ let lines_of_tu_qtn_line_list (doc_settings : t_doc_settings) (path : t_path)
   let indent : int =
     (doc_settings.tab_length * lvl) + doc_settings.left_margin
   in
-  List.concat (List.map (lines_of_string doc_settings.doc_width indent) string_list)
+  List.concat
+    (List.map (lines_of_string doc_settings.doc_width indent) string_list)
 
 let lines_of_ts_qtn_lines (doc_settings : t_doc_settings) (path : t_path)
     (qtn_lines : ts_qtn_lines) : string list =
@@ -633,7 +658,7 @@ let lines_of_ts_qtn_lines (doc_settings : t_doc_settings) (path : t_path)
   | Cs_qtn_lines qtn_line_list ->
       lines_of_tu_qtn_line_list doc_settings path qtn_line_list
 
-let lines_of_ts_blk_qtn (doc_settings : t_doc_settings) (path : t_path)
+let txt_lines_of_ts_blk_qtn (doc_settings : t_doc_settings) (path : t_path)
     (blk_qtn : ts_blk_qtn) : string list =
   match blk_qtn with
   | Cs_blk_qtn qtn_lines -> lines_of_ts_qtn_lines doc_settings path qtn_lines
@@ -655,7 +680,7 @@ let lines_of_ts_vrb_lines (doc_settings : t_doc_settings) (path : t_path)
   | Cs_vrb_lines (vrb_line_list : ts_vrb_line list) ->
       List.map (line_of_vrb_line doc_settings path) vrb_line_list
 
-let lines_of_ts_blk_vrb (doc_settings : t_doc_settings) (path : t_path)
+let txt_lines_of_ts_blk_vrb (doc_settings : t_doc_settings) (path : t_path)
     (blk_vrb : ts_blk_vrb) : string list =
   match blk_vrb with
   | Cs_blk_vrb (vrb_lines : ts_vrb_lines) ->
@@ -677,29 +702,24 @@ let left_margin_of_margin_labels (margin_labels : string list) : int =
 
 (* doc settings *)
 
-
-let doc_settings_of_options (doc_settings : t_doc_settings)
-    (margin_auto : int)
-    (preamble_options : t_preamble_options)
-    (txt_options : t_txt_options) : t_doc_settings =
+let doc_settings_of_options (doc_settings : t_doc_settings) (margin_auto : int)
+    (preamble_options : t_preamble_options) (txt_options : t_txt_options) :
+    t_doc_settings =
   let left_margin : int =
-    match margin_auto, preamble_options.left_margin, txt_options.margin with
+    match (margin_auto, preamble_options.left_margin, txt_options.margin) with
     | 0, _, _ -> 0
     | _, None, None -> margin_auto
-    | _, _ , Some n -> n
+    | _, _, Some n -> n
     | _, Some n, None -> n
   in
   let doc_width : int =
-    match preamble_options.doc_width, txt_options.width with
-    | None, None ->
-        if 68 + left_margin > 80 then 80 else 68 + left_margin
-    | _ , Some n -> n
+    match (preamble_options.doc_width, txt_options.width) with
+    | None, None -> if 68 + left_margin > 80 then 80 else 68 + left_margin
+    | _, Some n -> n
     | Some n, None -> n
   in
   let title_indent : int =
-    match preamble_options.title_indent with
-    | None -> left_margin
-    | Some n -> n
+    match preamble_options.title_indent with None -> left_margin | Some n -> n
   in
   let author_indent : int =
     match preamble_options.author_indent with
@@ -707,9 +727,7 @@ let doc_settings_of_options (doc_settings : t_doc_settings)
     | Some n -> n
   in
   let date_indent : int =
-    match preamble_options.date_indent with
-    | None -> left_margin
-    | Some n -> n
+    match preamble_options.date_indent with None -> left_margin | Some n -> n
   in
   let abstract_indent : int =
     match preamble_options.abstract_indent with
@@ -717,9 +735,7 @@ let doc_settings_of_options (doc_settings : t_doc_settings)
     | Some n -> n
   in
   let refs_indent : int =
-    match preamble_options.refs_indent with
-    | None -> left_margin
-    | Some n -> n
+    match preamble_options.refs_indent with None -> left_margin | Some n -> n
   in
   let tab_length : int =
     match txt_options.indent with
@@ -743,16 +759,15 @@ let doc_settings_of_options (doc_settings : t_doc_settings)
   in
   {
     doc_settings with
-    doc_width = doc_width;
-    left_margin = left_margin;
-    title_indent = title_indent;
-    author_indent = author_indent;
-    date_indent = date_indent;
-    abstract_indent = abstract_indent;
-    refs_indent = refs_indent;
-    tab_length = tab_length;
-    expand_tag = expand_tag;
-    auto_numbering = auto_numbering;
-    allow_custom_numbering = allow_custom_numbering;
+    doc_width;
+    left_margin;
+    title_indent;
+    author_indent;
+    date_indent;
+    abstract_indent;
+    refs_indent;
+    tab_length;
+    expand_tag;
+    auto_numbering;
+    allow_custom_numbering;
   }
-

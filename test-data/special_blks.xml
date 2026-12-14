@@ -21,7 +21,7 @@
 <cu_dsp_line_lbld>
 <cr_dsp_line_lbld>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
@@ -51,7 +51,7 @@
 <cu_dsp_line_lbld>
 <cr_dsp_line_lbld>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
@@ -66,7 +66,7 @@
 <cu_blk_itm>
 <cr_blk_itm>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cs_blks>
 <cu_blk_txt>
@@ -101,7 +101,7 @@
 <cu_dsp_line_lbld>
 <cr_dsp_line_lbld>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
@@ -241,7 +241,7 @@
 <cu_dsp_line_lbld>
 <cr_dsp_line_lbld>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
@@ -262,7 +262,7 @@
 <cu_dsp_line_lbld>
 <cr_dsp_line_lbld>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cr_id>
 <cs_tag>DSP</cs_tag>
@@ -281,7 +281,7 @@
 <cu_blk_itm>
 <cr_blk_itm>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cs_blks>
 <cu_blk_txt>
@@ -300,7 +300,7 @@
 <cu_blk_itm>
 <cr_blk_itm>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cs_blks>
 <cu_blk_txt>
@@ -350,13 +350,25 @@
 <cs_txt_unit_wysiwyg>Furthermore, each item can be </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>named</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>named</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg> and </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>referred to</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>referred to</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
@@ -369,7 +381,7 @@
 <cu_blk_itm>
 <cr_blk_itm>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cu_tag_or_id_id>
 <cr_id>
@@ -397,7 +409,7 @@
 <cu_blk_itm>
 <cr_blk_itm>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cu_tag_or_id_id>
 <cr_id>
@@ -534,7 +546,7 @@
 <cu_blk_itm>
 <cr_blk_itm>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cu_tag_or_id_id>
 <cr_id>
@@ -571,7 +583,7 @@
 <cu_dsp_line_lbld>
 <cr_dsp_line_lbld>
 <cu_lbl_auto>
-<cs_lbl_auto />
+<cs_lbl_auto/>
 </cu_lbl_auto>
 <cr_id>
 <cs_tag>DSP</cs_tag>

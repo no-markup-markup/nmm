@@ -49,17 +49,21 @@ and xml_list_of_ts_preamble_opt (preamble_opt : ts_preamble option) :
 and xml_of_ts_preamble (preamble : ts_preamble) : Xml.xml =
   match preamble with
   | Cs_preamble (preamble_lines : ts_preamble_lines) ->
-      Xml.Element ("cs_preamble", [], [ xml_of_ts_preamble_lines preamble_lines ])
+      Xml.Element
+        ("cs_preamble", [], [ xml_of_ts_preamble_lines preamble_lines ])
 
 and xml_of_ts_preamble_lines (preamble_lines : ts_preamble_lines) : Xml.xml =
   match preamble_lines with
   | Cs_preamble_lines (preamble_line_list : ts_preamble_line list) ->
-      Xml.Element ("cs_preamble_lines", [], List.map xml_of_ts_preamble_line preamble_line_list)
+      Xml.Element
+        ( "cs_preamble_lines",
+          [],
+          List.map xml_of_ts_preamble_line preamble_line_list )
 
 and xml_of_ts_preamble_line (preamble_line : ts_preamble_line) : Xml.xml =
   match preamble_line with
   | Cs_preamble_line (s : string) ->
-      Xml.Element ("cs_preamble_line",  [], [ xml_of_string s ])
+      Xml.Element ("cs_preamble_line", [], [ xml_of_string s ])
 
 (* title *)
 
@@ -288,6 +292,8 @@ and xml_of_tu_txt_unit (a : tu_txt_unit) : Xml.xml =
   | Cu_txt_unit_nte_inline (b : ts_txt_unit_nte_inline) ->
       Xml.Element
         ("cu_txt_unit_nte_inline", [], [ xml_of_ts_txt_unit_nte_inline b ])
+  | Cu_txt_unit_esc (b : ts_txt_unit_esc) ->
+      Xml.Element ("cu_txt_unit_esc", [], [ xml_of_ts_txt_unit_esc b ])
 
 and xml_of_ts_txt_unit_wysiwyg (a : ts_txt_unit_wysiwyg) : Xml.xml =
   match a with
@@ -296,8 +302,8 @@ and xml_of_ts_txt_unit_wysiwyg (a : ts_txt_unit_wysiwyg) : Xml.xml =
 
 and xml_of_ts_txt_unit_emph (a : ts_txt_unit_emph) : Xml.xml =
   match a with
-  | Cs_txt_unit_emph (b : string) ->
-      Xml.Element ("cs_txt_unit_emph", [], [ xml_of_string b ])
+  | Cs_txt_unit_emph (emph_units : ts_emph_units) ->
+      Xml.Element ("cs_txt_unit_emph", [], [ xml_of_ts_emph_units emph_units ])
 
 and xml_of_ts_txt_unit_c_ref (a : ts_txt_unit_c_ref) : Xml.xml =
   match a with
@@ -313,6 +319,36 @@ and xml_of_ts_txt_unit_nte_inline (a : ts_txt_unit_nte_inline) : Xml.xml =
   match a with
   | Cs_txt_unit_nte_inline (b : ts_nte_inline) ->
       Xml.Element ("cs_txt_unit_nte_inline", [], [ xml_of_ts_nte_inline b ])
+
+and xml_of_ts_txt_unit_esc (a : ts_txt_unit_esc) : Xml.xml =
+  match a with
+  | Cs_txt_unit_esc (b : string) ->
+      Xml.Element ("cs_txt_unit_esc", [], [ xml_of_string b ])
+
+and xml_of_ts_emph_units (emph_units : ts_emph_units) : Xml.xml =
+  match emph_units with
+  | Cs_emph_units emph_unit_list ->
+      Xml.Element
+        ("cs_emph_units", [], List.map xml_of_tu_emph_unit emph_unit_list)
+
+and xml_of_tu_emph_unit (emph_unit : tu_emph_unit) : Xml.xml =
+  match emph_unit with
+  | Cu_emph_unit_std emph_unit_std ->
+      Xml.Element
+        ("cu_emph_unit_std", [], [ xml_of_ts_emph_unit_std emph_unit_std ])
+  | Cu_emph_unit_esc emph_unit_esc ->
+      Xml.Element
+        ("cu_emph_unit_esc", [], [ xml_of_ts_emph_unit_esc emph_unit_esc ])
+
+and xml_of_ts_emph_unit_std (std : ts_emph_unit_std) : Xml.xml =
+  match std with
+  | Cs_emph_unit_std s ->
+      Xml.Element ("cs_emph_unit_std", [], [ xml_of_string s ])
+
+and xml_of_ts_emph_unit_esc (esc : ts_emph_unit_esc) : Xml.xml =
+  match esc with
+  | Cs_emph_unit_esc s ->
+      Xml.Element ("cs_emph_unit_esc", [], [ xml_of_string s ])
 
 (* blk_qtn *)
 
@@ -355,6 +391,8 @@ and xml_of_tu_qtn_unit (a : tu_qtn_unit) : Xml.xml =
       Xml.Element ("cu_qtn_unit_wysiwyg", [], [ xml_of_ts_qtn_unit_wysiwyg b ])
   | Cu_qtn_unit_emph (b : ts_qtn_unit_emph) ->
       Xml.Element ("cu_qtn_unit_emph", [], [ xml_of_ts_qtn_unit_emph b ])
+  | Cu_qtn_unit_esc (b : ts_qtn_unit_esc) ->
+      Xml.Element ("cu_qtn_unit_esc", [], [ xml_of_ts_qtn_unit_esc b ])
 
 and xml_of_ts_qtn_unit_wysiwyg (a : ts_qtn_unit_wysiwyg) : Xml.xml =
   match a with
@@ -363,8 +401,13 @@ and xml_of_ts_qtn_unit_wysiwyg (a : ts_qtn_unit_wysiwyg) : Xml.xml =
 
 and xml_of_ts_qtn_unit_emph (a : ts_qtn_unit_emph) : Xml.xml =
   match a with
-  | Cs_qtn_unit_emph (b : string) ->
-      Xml.Element ("cs_qtn_unit_emph", [], [ xml_of_string b ])
+  | Cs_qtn_unit_emph (emph_units : ts_emph_units) ->
+      Xml.Element ("cs_qtn_unit_emph", [], [ xml_of_ts_emph_units emph_units ])
+
+and xml_of_ts_qtn_unit_esc (a : ts_qtn_unit_esc) : Xml.xml =
+  match a with
+  | Cs_qtn_unit_esc (b : string) ->
+      Xml.Element ("cs_qtn_unit_esc", [], [ xml_of_string b ])
 
 (* blk_blt *)
 
@@ -695,8 +738,8 @@ let axml_schema () : string =
 <!ELEMENT cs_qtn_line_std (cs_qtn_units)>
 <!ELEMENT cs_qtn_line_br (cs_qtn_units)>
 
-<!ELEMENT cs_txt_units (cu_txt_unit_wysiwyg | cu_txt_unit_emph | cu_txt_unit_c_ref | cu_txt_unit_nte_ref | cu_txt_unit_nte_inline)+>
-<!ELEMENT cs_qtn_units (cu_qtn_unit_wysiwyg | cu_qtn_unit_emph)*>
+<!ELEMENT cs_txt_units (cu_txt_unit_wysiwyg | cu_txt_unit_emph | cu_txt_unit_c_ref | cu_txt_unit_nte_ref | cu_txt_unit_nte_inline | cu_txt_unit_esc)+>
+<!ELEMENT cs_qtn_units (cu_qtn_unit_wysiwyg | cu_qtn_unit_emph | cu_qtn_unit_esc)*>
 <!ELEMENT cs_dsp_lines (cu_dsp_line_no_lbl | cu_dsp_line_lbld)+>
 
 <!ELEMENT cu_dsp_line_no_lbl (cs_dsp_line_no_lbl)>
@@ -709,17 +752,28 @@ let axml_schema () : string =
 <!ELEMENT cu_txt_unit_c_ref (cs_txt_unit_c_ref)>
 <!ELEMENT cu_txt_unit_nte_ref (cs_txt_unit_nte_ref)>
 <!ELEMENT cu_txt_unit_nte_inline (cs_txt_unit_nte_inline)>
+<!ELEMENT cu_txt_unit_esc (cs_txt_unit_esc)>
 
 <!ELEMENT cs_txt_unit_wysiwyg (#PCDATA)>
-<!ELEMENT cs_txt_unit_emph (#PCDATA)>
+<!ELEMENT cs_txt_unit_emph (cs_emph_units)>
 <!ELEMENT cs_txt_unit_c_ref (cs_c_ref)>
 <!ELEMENT cs_txt_unit_nte_ref (cs_nte_ref)>
 <!ELEMENT cs_txt_unit_nte_inline (cs_blks)>
+<!ELEMENT cs_txt_unit_esc (#PCDATA)>
+
+<!ELEMENT cs_emph_units (cu_emph_unit_std | cu_emph_unit_esc)+>
+<!ELEMENT cu_emph_unit_std (cs_emph_unit_std)>
+<!ELEMENT cu_emph_unit_esc (cs_emph_unit_esc)>
+<!ELEMENT cs_emph_unit_std (#PCDATA)>
+<!ELEMENT cs_emph_unit_esc (#PCDATA)>
 
 <!ELEMENT cu_qtn_unit_wysiwyg (cs_qtn_unit_wysiwyg)>
 <!ELEMENT cu_qtn_unit_emph (cs_qtn_unit_emph)>
+<!ELEMENT cu_qtn_unit_esc (cs_qtn_unit_esc)>
+
 <!ELEMENT cs_qtn_unit_wysiwyg (#PCDATA)>
-<!ELEMENT cs_qtn_unit_emph (#PCDATA)>
+<!ELEMENT cs_qtn_unit_emph (cs_emph_units)>
+<!ELEMENT cs_qtn_unit_esc (#PCDATA)>
 
 <!ELEMENT cs_c_ref (cr_id)>
 <!ELEMENT cs_nte_ref (cr_id)>

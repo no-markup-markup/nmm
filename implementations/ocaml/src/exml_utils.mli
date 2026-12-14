@@ -1,5 +1,5 @@
-(** A toolkit used by {!module:Compiler_of_doc} when compiling to XML, mostly
-    for handling attributes and pcdata. *)
+(** A toolkit used by {!val:Compiler_of_doc.exml_of_tr_doc} when compiling to
+    XML, mostly for handling attributes and pcdata. *)
 
 (* string *)
 
