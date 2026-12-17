@@ -227,6 +227,13 @@
 <td align="left" valign="top" >
 <code><span id="TYPEELTt_doc_settings.nte_numbering">nte_numbering</span>&nbsp;: <code class="type">int -&gt; string</code>;</code></td>
 
+</tr>
+<tr>
+<td align="left" valign="top" >
+<code>&nbsp;&nbsp;</code></td>
+<td align="left" valign="top" >
+<code><span id="TYPEELTt_doc_settings.trim_lines">trim_lines</span>&nbsp;: <code class="type">bool</code>;</code></td>
+
 </tr></table>
 <code>}</code>
 
@@ -382,9 +389,9 @@
 <p>Prints a warning to <code class="code">stderr</code> if parsing fails, and keeps the default
     setting.</p>
 
-<p><code class="code"><span class="constructor">Cs_preamble</span>&nbsp;(<span class="constructor">Cs_preamble_lines</span>&nbsp;[<span class="constructor">Cs_preamble_line</span>&nbsp;line_1;...;<span class="constructor">Cs_preamble_line</span>&nbsp;line_n])</code>
-    is valid for parsing just in case each string
-    <code class="code">line_1</code>,...,<code class="code">line_n</code> has the following format:</p>
+<p><code class="code"><span class="constructor">Cs_preamble</span>&nbsp;(<span class="constructor">Cs_preamble_lines</span>&nbsp;[<span class="constructor">Cs_preamble_line</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;line_1;...;<span class="constructor">Cs_preamble_line</span>&nbsp;line_n])</code> is valid for parsing just in case
+    each string <code class="code">line_1</code>,...,<code class="code">line_n</code> has the following format:</p>
 
 <pre class="verbatim">    LINE ::= | 'doc-width=' NAT
              | 'left-margin=' NAT
@@ -790,6 +797,13 @@
 <td align="left" valign="top" >
 <code><span id="TYPEELTt_nmm_options.quiet">quiet</span>&nbsp;: <code class="type">bool</code>;</code></td>
 
+</tr>
+<tr>
+<td align="left" valign="top" >
+<code>&nbsp;&nbsp;</code></td>
+<td align="left" valign="top" >
+<code><span id="TYPEELTt_nmm_options.trim">trim</span>&nbsp;: <code class="type">bool</code>;</code></td>
+
 </tr></table>
 <code>}</code>
 
@@ -843,6 +857,13 @@
 <code>&nbsp;&nbsp;</code></td>
 <td align="left" valign="top" >
 <code><span id="TYPEELTt_txt_options.tags">tags</span>&nbsp;: <code class="type">string option</code>;</code></td>
+
+</tr>
+<tr>
+<td align="left" valign="top" >
+<code>&nbsp;&nbsp;</code></td>
+<td align="left" valign="top" >
+<code><span id="TYPEELTt_txt_options.trim">trim</span>&nbsp;: <code class="type">bool</code>;</code></td>
 
 </tr></table>
 <code>}</code>

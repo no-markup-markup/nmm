@@ -29,7 +29,13 @@
 <body>
 <code class="code"><span class="keyword">let</span> nmm_lines_of_tr_dsp_line (doc_settings : t_doc_settings) (path : t_path)
     (a : tr_dsp_line) : string list =
-  <span class="keyword">let</span> string_main : string = nmm_string_of_ts_txt_units a.fld_dsp_line_units <span class="keyword">in</span>
+  <span class="keyword">let</span> string_main : string =
+    <span class="constructor">String</span>.concat <span class="string">""</span>
+      [
+        <span class="constructor">String</span>.make (nmm_indent_of_path doc_settings path) <span class="string">'\t'</span>;
+        nmm_string_of_ts_txt_units a.fld_dsp_line_units;
+      ]
+  <span class="keyword">in</span>
   <span class="keyword">let</span> line_main : string = nmm_insert_label doc_settings path string_main <span class="keyword">in</span>
   <span class="keyword">match</span> a.fld_dsp_line_id <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> [ line_main ]

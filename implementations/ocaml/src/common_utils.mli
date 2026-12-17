@@ -33,6 +33,7 @@ type t_doc_settings = {
   auto_numbering : int -> int -> string;
   allow_custom_numbering : bool;
   nte_numbering : int -> string;
+  trim_lines : bool;
 }
 
 (** {3 Default settings} *)
@@ -78,9 +79,9 @@ val preamble_options_of_tr_doc : Doc_types.tr_doc -> t_preamble_options
     Prints a warning to [stderr] if parsing fails, and keeps the default
     setting.
 
-    [Cs_preamble (Cs_preamble_lines [Cs_preamble_line line_1;...;Cs_preamble_line line_n])]
-    is valid for parsing just in case each string
-    [line_1],...,[line_n] has the following format:
+    [Cs_preamble (Cs_preamble_lines [Cs_preamble_line
+     line_1;...;Cs_preamble_line line_n])] is valid for parsing just in case
+    each string [line_1],...,[line_n] has the following format:
 
     {v
     LINE ::= | 'doc-width=' NAT
@@ -272,6 +273,7 @@ type t_nmm_options = {
   width : int option;
   tags : string option;
   quiet : bool;
+  trim : bool;
 }
 
 type t_txt_options = {
@@ -282,6 +284,7 @@ type t_txt_options = {
   numbering : string option;
   allow_custom_numbering : bool option;
   tags : string option;
+  trim : bool;
 }
 
 type t_html_options = {

@@ -87,7 +87,7 @@
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;string_len&nbsp;:&nbsp;int&nbsp;=&nbsp;<span class="constructor">String</span>.length&nbsp;s&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;label_len&nbsp;:&nbsp;int&nbsp;=&nbsp;utf_8_length&nbsp;label&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;string_len&nbsp;&lt;&nbsp;pos&nbsp;+&nbsp;label_len&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">"\n"</span>&nbsp;[&nbsp;label;&nbsp;s&nbsp;]<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;[&nbsp;<span class="constructor">String</span>.make&nbsp;pos&nbsp;<span class="string">'&nbsp;'</span>;&nbsp;label;&nbsp;<span class="string">"\n"</span>;&nbsp;s&nbsp;]<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;actual_target&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="constructor">String</span>.sub&nbsp;s&nbsp;pos&nbsp;label_len&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;ideal_target&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="constructor">String</span>.make&nbsp;label_len&nbsp;<span class="string">'&nbsp;'</span>&nbsp;<span class="keyword">in</span><br>
@@ -126,7 +126,8 @@
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;ind&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="constructor">String</span>.make&nbsp;indent&nbsp;<span class="string">'&nbsp;'</span>&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;[&nbsp;ind&nbsp;^&nbsp;s&nbsp;]<br>
 <br>
-<span class="keyword">let</span>&nbsp;line_break&nbsp;(line_width&nbsp;:&nbsp;int)&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
+<span class="keyword">let</span>&nbsp;line_break_gen&nbsp;(allowed_break_points&nbsp;:&nbsp;string&nbsp;list)&nbsp;(line_width&nbsp;:&nbsp;int)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;graphemes&nbsp;:&nbsp;string&nbsp;list&nbsp;=&nbsp;utf_8_grapheme_clusters&nbsp;s&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;<span class="keyword">rec</span>&nbsp;aux&nbsp;(remaining_graphemes&nbsp;:&nbsp;string&nbsp;list)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(acc_line&nbsp;:&nbsp;(string&nbsp;*&nbsp;string&nbsp;*&nbsp;int)&nbsp;option)<br>
@@ -144,54 +145,57 @@
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;tl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;(acc_line,&nbsp;acc_word)&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>,&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;hd&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(<span class="string">""</span>,&nbsp;hd,&nbsp;0))&nbsp;<span class="constructor">None</span>&nbsp;acc<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;acc_line&nbsp;(<span class="constructor">Some</span>&nbsp;(hd,&nbsp;1))&nbsp;acc)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;<span class="constructor">List</span>.mem&nbsp;hd&nbsp;allowed_break_points&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(<span class="string">""</span>,&nbsp;hd,&nbsp;0))&nbsp;<span class="constructor">None</span>&nbsp;acc<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;acc_line&nbsp;(<span class="constructor">Some</span>&nbsp;(hd,&nbsp;1))&nbsp;acc)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>,&nbsp;<span class="constructor">Some</span>&nbsp;(w,&nbsp;n)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;n&nbsp;&lt;&nbsp;line_width&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;hd&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(w,&nbsp;hd,&nbsp;n))&nbsp;<span class="constructor">None</span>&nbsp;acc<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;acc_line&nbsp;(<span class="constructor">Some</span>&nbsp;(w&nbsp;^&nbsp;hd,&nbsp;n&nbsp;+&nbsp;1))&nbsp;acc)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;<span class="constructor">List</span>.mem&nbsp;hd&nbsp;allowed_break_points&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(w,&nbsp;hd,&nbsp;n))&nbsp;<span class="constructor">None</span>&nbsp;acc<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;acc_line&nbsp;(<span class="constructor">Some</span>&nbsp;(w&nbsp;^&nbsp;hd,&nbsp;n&nbsp;+&nbsp;1))&nbsp;acc)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;hd&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(w,&nbsp;hd,&nbsp;n))&nbsp;<span class="constructor">None</span>&nbsp;acc<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;acc_line&nbsp;(<span class="constructor">Some</span>&nbsp;(w&nbsp;^&nbsp;hd,&nbsp;n&nbsp;+&nbsp;1))&nbsp;acc))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;<span class="constructor">List</span>.mem&nbsp;hd&nbsp;allowed_break_points&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(w,&nbsp;hd,&nbsp;n))&nbsp;<span class="constructor">None</span>&nbsp;acc<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;acc_line&nbsp;(<span class="constructor">Some</span>&nbsp;(w&nbsp;^&nbsp;hd,&nbsp;n&nbsp;+&nbsp;1))&nbsp;acc))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(l,&nbsp;s,&nbsp;n),&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;n&nbsp;&lt;&nbsp;line_width&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;hd&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(l&nbsp;^&nbsp;s,&nbsp;hd,&nbsp;n&nbsp;+&nbsp;1))&nbsp;acc_word&nbsp;acc<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;acc_line&nbsp;(<span class="constructor">Some</span>&nbsp;(hd,&nbsp;1))&nbsp;acc)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;<span class="constructor">List</span>.mem&nbsp;hd&nbsp;allowed_break_points&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(l&nbsp;^&nbsp;s,&nbsp;hd,&nbsp;n&nbsp;+&nbsp;1))&nbsp;acc_word&nbsp;acc<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;acc_line&nbsp;(<span class="constructor">Some</span>&nbsp;(hd,&nbsp;1))&nbsp;acc)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;hd&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;<span class="constructor">None</span>&nbsp;acc_word&nbsp;(l&nbsp;::&nbsp;acc)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;<span class="constructor">None</span>&nbsp;(<span class="constructor">Some</span>&nbsp;(hd,&nbsp;1))&nbsp;(l&nbsp;::&nbsp;acc)))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;<span class="constructor">List</span>.mem&nbsp;hd&nbsp;allowed_break_points&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(<span class="string">""</span>,&nbsp;hd,&nbsp;1))&nbsp;acc_word&nbsp;(l&nbsp;::&nbsp;acc)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;<span class="constructor">None</span>&nbsp;(<span class="constructor">Some</span>&nbsp;(hd,&nbsp;1))&nbsp;(l&nbsp;::&nbsp;acc)))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(l,&nbsp;s,&nbsp;i),&nbsp;<span class="constructor">Some</span>&nbsp;(w,&nbsp;j)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;i&nbsp;+&nbsp;j&nbsp;&lt;&nbsp;line_width&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;hd&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(l&nbsp;^&nbsp;s&nbsp;^&nbsp;w,&nbsp;hd,&nbsp;i&nbsp;+&nbsp;j&nbsp;+&nbsp;1))&nbsp;<span class="constructor">None</span>&nbsp;acc<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;acc_line&nbsp;(<span class="constructor">Some</span>&nbsp;(w&nbsp;^&nbsp;hd,&nbsp;j&nbsp;+&nbsp;1))&nbsp;acc)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;<span class="constructor">List</span>.mem&nbsp;hd&nbsp;allowed_break_points&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(l&nbsp;^&nbsp;s&nbsp;^&nbsp;w,&nbsp;hd,&nbsp;i&nbsp;+&nbsp;j&nbsp;+&nbsp;1))&nbsp;<span class="constructor">None</span>&nbsp;acc<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;acc_line&nbsp;(<span class="constructor">Some</span>&nbsp;(w&nbsp;^&nbsp;hd,&nbsp;j&nbsp;+&nbsp;1))&nbsp;acc)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;hd&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;"</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(w,&nbsp;hd,&nbsp;j))&nbsp;<span class="constructor">None</span>&nbsp;(l&nbsp;::&nbsp;acc)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;<span class="constructor">None</span>&nbsp;(<span class="constructor">Some</span>&nbsp;(w&nbsp;^&nbsp;hd,&nbsp;j&nbsp;+&nbsp;1))&nbsp;(l&nbsp;::&nbsp;acc))))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;<span class="constructor">List</span>.mem&nbsp;hd&nbsp;allowed_break_points&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;(<span class="constructor">Some</span>&nbsp;(w,&nbsp;hd,&nbsp;j))&nbsp;<span class="constructor">None</span>&nbsp;(l&nbsp;::&nbsp;acc)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;tl&nbsp;<span class="constructor">None</span>&nbsp;(<span class="constructor">Some</span>&nbsp;(w&nbsp;^&nbsp;hd,&nbsp;j&nbsp;+&nbsp;1))&nbsp;(l&nbsp;::&nbsp;acc))))<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="constructor">List</span>.rev&nbsp;(aux&nbsp;graphemes&nbsp;<span class="constructor">None</span>&nbsp;<span class="constructor">None</span>&nbsp;[])<br>
 <br>
-<span class="keyword">let</span>&nbsp;lines_of_string&nbsp;(doc_width&nbsp;:&nbsp;int)&nbsp;(indent&nbsp;:&nbsp;int)&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;list<br>
-&nbsp;&nbsp;&nbsp;&nbsp;=<br>
+<span class="keyword">let</span>&nbsp;line_break&nbsp;(line_width&nbsp;:&nbsp;int)&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
+&nbsp;&nbsp;line_break_gen&nbsp;[&nbsp;<span class="string">"&nbsp;"</span>;&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;]&nbsp;line_width&nbsp;s<br>
+<br>
+<span class="keyword">let</span>&nbsp;lines_of_string&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(indent&nbsp;:&nbsp;int)&nbsp;(s&nbsp;:&nbsp;string)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;s&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">""</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[&nbsp;<span class="string">""</span>&nbsp;]<br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;line_width&nbsp;:&nbsp;int&nbsp;=&nbsp;doc_width&nbsp;-&nbsp;indent&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;line_width&nbsp;:&nbsp;int&nbsp;=&nbsp;doc_settings.doc_width&nbsp;-&nbsp;indent&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;lines&nbsp;:&nbsp;string&nbsp;list&nbsp;=&nbsp;line_break&nbsp;line_width&nbsp;s&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;ind&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="constructor">String</span>.make&nbsp;indent&nbsp;<span class="string">'&nbsp;'</span>&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;add_ind&nbsp;(t&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=&nbsp;ind&nbsp;^&nbsp;t&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.map&nbsp;add_ind&nbsp;lines<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;doc_settings.trim_lines&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.map&nbsp;add_ind&nbsp;(<span class="constructor">List</span>.map&nbsp;<span class="constructor">String</span>.trim&nbsp;lines)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.map&nbsp;add_ind&nbsp;lines)<br>
 <br>
 <span class="comment">(*&nbsp;title&nbsp;*)</span><br>
 <br>
@@ -213,11 +217,11 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.concat<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;indent&nbsp;^&nbsp;overline&nbsp;];<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings.doc_width&nbsp;doc_settings.title_indent&nbsp;s;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings&nbsp;doc_settings.title_indent&nbsp;s;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;indent&nbsp;^&nbsp;underline;&nbsp;<span class="string">""</span>&nbsp;];<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_ts_title_opt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
+<span class="keyword">let</span>&nbsp;lines_of_ts_title_opt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(title_opt&nbsp;:&nbsp;ts_title&nbsp;option)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;title_opt&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[]<br>
@@ -230,10 +234,7 @@
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;author&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_author</span>&nbsp;(s&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.concat<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings.doc_width&nbsp;doc_settings.author_indent&nbsp;s;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="string">""</span>&nbsp;];<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;lines_of_string&nbsp;doc_settings&nbsp;doc_settings.author_indent&nbsp;s;&nbsp;[&nbsp;<span class="string">""</span>&nbsp;]&nbsp;]<br>
 <br>
 <span class="keyword">let</span>&nbsp;lines_of_ts_authors&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(authors&nbsp;:&nbsp;ts_authors)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;list&nbsp;=<br>
@@ -242,7 +243,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.concat<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="constructor">List</span>.concat&nbsp;(<span class="constructor">List</span>.map&nbsp;(lines_of_ts_author&nbsp;doc_settings)&nbsp;author_list)&nbsp;]<br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_ts_authors_opt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
+<span class="keyword">let</span>&nbsp;lines_of_ts_authors_opt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(authors_opt&nbsp;:&nbsp;ts_authors&nbsp;option)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;authors_opt&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[]<br>
@@ -255,10 +256,7 @@
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;date&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_date_custom</span>&nbsp;(s&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.concat<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings.doc_width&nbsp;doc_settings.date_indent&nbsp;s;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="string">""</span>&nbsp;];<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;lines_of_string&nbsp;doc_settings&nbsp;doc_settings.date_indent&nbsp;s;&nbsp;[&nbsp;<span class="string">""</span>&nbsp;]&nbsp;]<br>
 <br>
 <span class="keyword">let</span>&nbsp;lines_of_ts_date_auto&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(date&nbsp;:&nbsp;ts_date_auto)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
@@ -278,10 +276,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;date_string;&nbsp;time_string;&nbsp;utc_timezone&nbsp;time.timezone&nbsp;]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.concat<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings.doc_width&nbsp;doc_settings.date_indent&nbsp;s;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="string">""</span>&nbsp;];<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;lines_of_string&nbsp;doc_settings&nbsp;doc_settings.date_indent&nbsp;s;&nbsp;[&nbsp;<span class="string">""</span>&nbsp;]&nbsp;]<br>
 <br>
 <span class="keyword">let</span>&nbsp;lines_of_tu_date&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(date&nbsp;:&nbsp;tu_date)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;list&nbsp;=<br>
@@ -289,7 +284,7 @@
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_date_auto</span>&nbsp;d&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;lines_of_ts_date_auto&nbsp;doc_settings&nbsp;d<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_date_custom</span>&nbsp;d&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;lines_of_ts_date_custom&nbsp;doc_settings&nbsp;d<br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_tu_date_opt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
+<span class="keyword">let</span>&nbsp;lines_of_tu_date_opt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(date_opt&nbsp;:&nbsp;tu_date&nbsp;option)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;date_opt&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[]<br>
@@ -346,11 +341,11 @@
 &nbsp;&nbsp;&nbsp;&nbsp;(a&nbsp;:&nbsp;ts_txt_units)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;lines_of_string_function&nbsp;:&nbsp;int&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;string&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;path&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;lines_of_string&nbsp;doc_settings.doc_width<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;lines_of_string&nbsp;doc_settings<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;tl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;hd&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">DSP_LINE_NODE</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;lines_of_string_dsp<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;lines_of_string&nbsp;doc_settings.doc_width)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;lines_of_string&nbsp;doc_settings)<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;lines_of_string_function<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(indent_of_path&nbsp;doc_settings&nbsp;path)<br>
@@ -364,12 +359,12 @@
 <br>
 <span class="comment">(*&nbsp;abstract&nbsp;*)</span><br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_abstract_hdr&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
+<span class="keyword">let</span>&nbsp;lines_of_abstract_hdr&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(doc_class&nbsp;:&nbsp;t_doc_class)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;doc_settings.abstract_hdr&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[]<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(hdr,&nbsp;_)&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings.doc_width&nbsp;doc_settings.abstract_indent&nbsp;hdr<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings&nbsp;doc_settings.abstract_indent&nbsp;hdr<br>
 <br>
 <span class="comment">(*&nbsp;hdr&nbsp;*)</span><br>
 <br>
@@ -385,8 +380,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txt_lines<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;hdr_lines&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings.doc_width&nbsp;doc_settings.left_margin<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hdr_string<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings&nbsp;doc_settings.left_margin&nbsp;hdr_string<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;path_hd&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">SEC_NODE</span>&nbsp;_&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">APP_NODE</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
@@ -418,7 +412,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[])<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[])<br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_ts_hdr_opt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
+<span class="keyword">let</span>&nbsp;lines_of_ts_hdr_opt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(hdr_opt&nbsp;:&nbsp;ts_hdr&nbsp;option)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;hdr_opt&nbsp;<span class="keyword">with</span><br>
@@ -569,8 +563,8 @@
 <br>
 <span class="comment">(*&nbsp;refs_hdr&nbsp;*)</span><br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_refs_hdr&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;(doc_class&nbsp;:&nbsp;t_doc_class)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
+<span class="keyword">let</span>&nbsp;lines_of_refs_hdr&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(doc_class&nbsp;:&nbsp;t_doc_class)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;doc_settings.refs_hdr&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[]<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(hdr,&nbsp;_)&nbsp;<span class="keywordsign">-&gt;</span><br>
@@ -585,24 +579,22 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;underline_symbol<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;hdr_lines&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings.doc_width&nbsp;doc_settings.refs_indent&nbsp;hdr<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings&nbsp;doc_settings.refs_indent&nbsp;hdr<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.concat&nbsp;[&nbsp;hdr_lines;&nbsp;[&nbsp;indent&nbsp;^&nbsp;underline;&nbsp;<span class="string">""</span>&nbsp;]&nbsp;]<br>
 <br>
 <span class="comment">(*&nbsp;endnotes_hdr&nbsp;*)</span><br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_endnotes_hdr&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)&nbsp;:<br>
+<span class="keyword">let</span>&nbsp;lines_of_endnotes_hdr&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;doc_settings.endnotes_hdr&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[]<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;hdr&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings.doc_width<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(indent_of_path&nbsp;doc_settings&nbsp;path)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hdr<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_string&nbsp;doc_settings&nbsp;(indent_of_path&nbsp;doc_settings&nbsp;path)&nbsp;hdr<br>
 <br>
 <span class="comment">(*&nbsp;blk_txt&nbsp;*)</span><br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_ts_blk_txt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
+<span class="keyword">let</span>&nbsp;lines_of_ts_blk_txt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(blk_txt&nbsp;:&nbsp;ts_blk_txt)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;blk_txt&nbsp;<span class="keyword">with</span><br>
@@ -612,7 +604,7 @@
 <br>
 <span class="comment">(*&nbsp;dsp_line&nbsp;*)</span><br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_tr_dsp_line&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
+<span class="keyword">let</span>&nbsp;lines_of_tr_dsp_line&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(a&nbsp;:&nbsp;tr_dsp_line)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span><br>
@@ -678,8 +670,7 @@
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;indent&nbsp;:&nbsp;int&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(doc_settings.tab_length&nbsp;*&nbsp;lvl)&nbsp;+&nbsp;doc_settings.left_margin<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;<span class="constructor">List</span>.concat<br>
-&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">List</span>.map&nbsp;(lines_of_string&nbsp;doc_settings.doc_width&nbsp;indent)&nbsp;string_list)<br>
+&nbsp;&nbsp;<span class="constructor">List</span>.concat&nbsp;(<span class="constructor">List</span>.map&nbsp;(lines_of_string&nbsp;doc_settings&nbsp;indent)&nbsp;string_list)<br>
 <br>
 <span class="keyword">let</span>&nbsp;lines_of_ts_qtn_lines&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(qtn_lines&nbsp;:&nbsp;ts_qtn_lines)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
@@ -687,7 +678,7 @@
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_qtn_lines</span>&nbsp;qtn_line_list&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines_of_tu_qtn_line_list&nbsp;doc_settings&nbsp;path&nbsp;qtn_line_list<br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_ts_blk_qtn&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
+<span class="keyword">let</span>&nbsp;lines_of_ts_blk_qtn&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(blk_qtn&nbsp;:&nbsp;ts_blk_qtn)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;blk_qtn&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_blk_qtn</span>&nbsp;qtn_lines&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;lines_of_ts_qtn_lines&nbsp;doc_settings&nbsp;path&nbsp;qtn_lines<br>
@@ -709,7 +700,7 @@
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_vrb_lines</span>&nbsp;(vrb_line_list&nbsp;:&nbsp;ts_vrb_line&nbsp;list)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.map&nbsp;(line_of_vrb_line&nbsp;doc_settings&nbsp;path)&nbsp;vrb_line_list<br>
 <br>
-<span class="keyword">let</span>&nbsp;txt_lines_of_ts_blk_vrb&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
+<span class="keyword">let</span>&nbsp;lines_of_ts_blk_vrb&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(blk_vrb&nbsp;:&nbsp;ts_blk_vrb)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;blk_vrb&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_blk_vrb</span>&nbsp;(vrb_lines&nbsp;:&nbsp;ts_vrb_lines)&nbsp;<span class="keywordsign">-&gt;</span><br>
@@ -799,5 +790,6 @@
 &nbsp;&nbsp;&nbsp;&nbsp;expand_tag;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;auto_numbering;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;trim_lines&nbsp;=&nbsp;txt_options.trim;<br>
 &nbsp;&nbsp;}<br>
 </code></body></html>

@@ -42,6 +42,7 @@ type t_doc_settings = {
   auto_numbering : int -> int -> string;
   allow_custom_numbering : bool;
   nte_numbering : int -> string;
+  trim_lines : bool;
 }
 
 let lower_case_latin_letters : string array =
@@ -249,6 +250,7 @@ let doc_settings_default () : t_doc_settings =
     auto_numbering = auto_numbering_default;
     allow_custom_numbering = false;
     nte_numbering = nte_numbering_default;
+    trim_lines = false;
   }
 
 let doc_settings_of_ts_blks (doc_settings : t_doc_settings) (lvl : int)
@@ -1646,6 +1648,7 @@ type t_nmm_options = {
   width : int option;
   tags : string option;
   quiet : bool;
+  trim : bool;
 }
 
 type t_txt_options = {
@@ -1656,6 +1659,7 @@ type t_txt_options = {
   numbering : string option;
   allow_custom_numbering : bool option;
   tags : string option;
+  trim : bool;
 }
 
 type t_html_options = {
@@ -1705,7 +1709,7 @@ let axml_options_of_nmm_options (nmm_options : t_nmm_options) : t_axml_options =
 (* default options *)
 
 let nmm_options_default () : t_nmm_options =
-  { indent = None; width = None; tags = None; quiet = false }
+  { indent = None; width = None; tags = None; quiet = false; trim = false }
 
 let txt_options_default () : t_txt_options =
   {
@@ -1716,6 +1720,7 @@ let txt_options_default () : t_txt_options =
     numbering = None;
     allow_custom_numbering = None;
     tags = None;
+    trim = false;
   }
 
 let html_options_default () : t_html_options =

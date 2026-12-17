@@ -78,16 +78,27 @@
 <p><code class="code">nmm_of_tr_doc&nbsp;options&nbsp;doc</code> evaluates to string representing nmm
     source-code, formatted according to <code class="code">options</code>.</p>
 
-<p>Ideally,</p>
+<p>Ideally, provided that <code class="code">options.trim</code> evaluates to <code class="code"><span class="keyword">false</span></code>,</p>
 
-<p><code class="code">txt_of_tr_doc&nbsp;txt_options&nbsp;(</code><a href="Doc_of_nmm.html#VALdoc_of_nmm_string"><code class="code"><span class="constructor">Doc_of_nmm</span>.doc_of_nmm_string</code></a><code class="code">&nbsp;<span class="keyword">false</span>&nbsp;(nmm_of_tr_doc&nbsp;options&nbsp;doc))</code></p>
+<p><code class="code">txt_of_tr_doc&nbsp;txt_options&nbsp;(</code><a href="Doc_of_nmm.html#VALdoc_of_nmm_string"><code class="code"><span class="constructor">Doc_of_nmm</span>.doc_of_nmm_string</code></a>
+    <code class="code">&nbsp;&nbsp;<span class="keyword">false</span>&nbsp;(nmm_of_tr_doc&nbsp;options&nbsp;doc))</code></p>
 
-<p>should evaluate to the same thing as <code class="code">txt_of_tr_doc&nbsp;txt_options&nbsp;doc</code>.
+<p>should evaluate to <code class="code">txt_of_tr_doc&nbsp;txt_options&nbsp;doc</code>.
     Mutatis mutandis for <code class="code">exml_of_tr_doc</code>.</p>
 
-<p>However, because of line breaks, it need not be the case that
-    <a href="Doc_of_nmm.html#VALdoc_of_nmm_string"><code class="code"><span class="constructor">Doc_of_nmm</span>.doc_of_nmm_string</code></a><code class="code">&nbsp;<span class="keyword">false</span>&nbsp;(nmm_of_tr_doc&nbsp;options&nbsp;doc)</code>
-    evaluates to the same thing as <code class="code">doc</code>.</p>
+<p>However, since <a href="Doc_types.html#TYPEtr_doc"><code class="code"><span class="constructor">Doc_types</span>.tr_doc</code></a> contains information about
+    linebreaks, it need not be the case that</p>
+
+<p><a href="Doc_of_nmm.html#VALdoc_of_nmm_string"><code class="code"><span class="constructor">Doc_of_nmm</span>.doc_of_nmm_string</code></a><code class="code">&nbsp;<span class="keyword">false</span>&nbsp;(nmm_of_tr_doc&nbsp;options&nbsp;doc)</code></p>
+
+<p>evaluates to <code class="code">doc</code>.</p>
+
+<p>In any case,</p>
+
+<p><code class="code">nmm_of_tr_doc&nbsp;options&nbsp;(</code><a href="Doc_of_nmm.html#VALdoc_of_nmm_string"><code class="code"><span class="constructor">Doc_of_nmm</span>.doc_of_nmm_string</code></a>
+    <code class="code">&nbsp;&nbsp;<span class="keyword">false</span>&nbsp;(nmm_of_tr_doc&nbsp;options&nbsp;doc))</code></p>
+
+<p>should evaluate to <code class="code">nmm_of_tr_doc&nbsp;options&nbsp;doc</code>.</p>
 </div>
 </div>
 </body></html>

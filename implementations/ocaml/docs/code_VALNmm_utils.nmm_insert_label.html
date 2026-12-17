@@ -35,10 +35,4 @@
     <span class="keywordsign">|</span> <span class="constructor">Some</span> (l : string) <span class="keywordsign">-&gt;</span> l
   <span class="keyword">in</span>
   <span class="keyword">let</span> pos : int = nmm_pos_of_label doc_settings path <span class="keyword">in</span>
-  <span class="constructor">String</span>.concat <span class="string">""</span>
-    [
-      <span class="constructor">String</span>.make pos <span class="string">'\t'</span>;
-      lbl;
-      <span class="string">"\t"</span>;
-      <span class="constructor">String</span>.concat <span class="string">""</span> (<span class="constructor">String</span>.split_on_char <span class="string">'\t'</span> s);
-    ]</code></body></html>
+  nmm_insert_string lbl pos s</code></body></html>

@@ -113,4 +113,9 @@ val validate_axml_file : string -> unit
 (* nmm_of_nmm *)
 
 val nmm_of_nmm : Common_utils.t_nmm_options -> string -> string
+(** [nmm_of_nmm options path] evaluates to a string representing a
+    version of the nmm-file located at [path], formatted according to [options].
+
+    It calls {!val:Compiler_of_doc.nmm_of_tr_doc}. *)
+
 val nmm_of_axml : Common_utils.t_nmm_options -> string -> string

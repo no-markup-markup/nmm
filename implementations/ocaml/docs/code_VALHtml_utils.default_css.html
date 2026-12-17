@@ -36,6 +36,7 @@
   line-height : 150%;
   width       : 80ch;
   margin      : auto;
+  text-align  : justify;
 }
 
 /* overriding defaults for html elements &lt;em&gt;, &lt;a&gt;, and &lt;pre&gt;: */
@@ -49,7 +50,7 @@
   text-decoration : none;
 }
 
-.vrb_line {
+.vrb_line, .dsp_line_main {
   margin : 0;
 }
 
@@ -319,6 +320,10 @@
   margin-left : "</span>
   ^ tab_length
   ^ <span class="string">";
+}
+
+.blk.dsp {
+  text-align : start;
 }
 
 .dsp_line_lbl {

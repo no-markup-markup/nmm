@@ -72,6 +72,18 @@
 &nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;option&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;path&nbsp;<span class="keyword">with</span>&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;nmm_label_of_node_opt&nbsp;hd<br>
 <br>
+<span class="keyword">let</span>&nbsp;nmm_insert_string&nbsp;(label&nbsp;:&nbsp;string)&nbsp;(pos&nbsp;:&nbsp;int)&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;string_list&nbsp;:&nbsp;string&nbsp;list&nbsp;=&nbsp;<span class="constructor">String</span>.split_on_char&nbsp;<span class="string">'\t'</span>&nbsp;s&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;<span class="keyword">rec</span>&nbsp;aux&nbsp;(left&nbsp;:&nbsp;string&nbsp;list)&nbsp;(count&nbsp;:&nbsp;int)&nbsp;(right&nbsp;:&nbsp;string&nbsp;list)&nbsp;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;list&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;(right,&nbsp;pos&nbsp;=&nbsp;count)&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">""</span>&nbsp;::&nbsp;tl,&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.concat&nbsp;[&nbsp;<span class="constructor">List</span>.rev&nbsp;left;&nbsp;[&nbsp;label&nbsp;];&nbsp;tl&nbsp;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">""</span>&nbsp;::&nbsp;tl,&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;(<span class="string">""</span>&nbsp;::&nbsp;left)&nbsp;(count&nbsp;+&nbsp;1)&nbsp;tl<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;tl,&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;aux&nbsp;(hd&nbsp;::&nbsp;left)&nbsp;count&nbsp;tl<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[],&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.rev&nbsp;left<br>
+&nbsp;&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">"\t"</span>&nbsp;(aux&nbsp;[]&nbsp;0&nbsp;string_list)<br>
+<br>
 <span class="keyword">let</span>&nbsp;nmm_insert_label&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;lbl&nbsp;:&nbsp;string&nbsp;=<br>
@@ -80,30 +92,29 @@
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(l&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;l<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;pos&nbsp;:&nbsp;int&nbsp;=&nbsp;nmm_pos_of_label&nbsp;doc_settings&nbsp;path&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;[<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">String</span>.make&nbsp;pos&nbsp;<span class="string">'\t'</span>;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lbl;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"\t"</span>;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;(<span class="constructor">String</span>.split_on_char&nbsp;<span class="string">'\t'</span>&nbsp;s);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+&nbsp;&nbsp;nmm_insert_string&nbsp;lbl&nbsp;pos&nbsp;s<br>
 <br>
 <span class="comment">(*&nbsp;line&nbsp;breaks&nbsp;*)</span><br>
+<br>
+<span class="keyword">let</span>&nbsp;nmm_line_break&nbsp;(line_width&nbsp;:&nbsp;int)&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
+&nbsp;&nbsp;<span class="constructor">Txt_utils</span>.line_break_gen&nbsp;[&nbsp;<span class="string">"&nbsp;"</span>&nbsp;]&nbsp;line_width&nbsp;s<br>
 <br>
 <span class="keyword">let</span>&nbsp;nmm_lines_of_string&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(indent&nbsp;:&nbsp;int)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;s&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">""</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[&nbsp;<span class="string">""</span>&nbsp;]<br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;line_width&nbsp;:&nbsp;int&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;doc_settings.doc_width&nbsp;-&nbsp;(indent&nbsp;*&nbsp;doc_settings.tab_length)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;lines&nbsp;:&nbsp;string&nbsp;list&nbsp;=&nbsp;<span class="constructor">Txt_utils</span>.line_break&nbsp;line_width&nbsp;s&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;lines&nbsp;:&nbsp;string&nbsp;list&nbsp;=&nbsp;nmm_line_break&nbsp;line_width&nbsp;s&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;ind&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="constructor">String</span>.make&nbsp;indent&nbsp;<span class="string">'\t'</span>&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;add_ind&nbsp;(t&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=&nbsp;ind&nbsp;^&nbsp;t&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.map&nbsp;add_ind&nbsp;lines<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;doc_settings.trim_lines&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.map&nbsp;add_ind&nbsp;(<span class="constructor">List</span>.map&nbsp;<span class="constructor">String</span>.trim&nbsp;lines)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.map&nbsp;add_ind&nbsp;lines)<br>
 <br>
-<span class="comment">(*&nbsp;preamble&nbsp;TODO*)</span><br>
+<span class="comment">(*&nbsp;preamble&nbsp;*)</span><br>
 <br>
 <span class="keyword">let</span>&nbsp;nmm_line_of_ts_preamble_line&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(preamble_line&nbsp;:&nbsp;ts_preamble_line)&nbsp;:&nbsp;string&nbsp;=<br>
@@ -302,7 +313,13 @@
 <br>
 <span class="keyword">let</span>&nbsp;nmm_lines_of_tr_dsp_line&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(a&nbsp;:&nbsp;tr_dsp_line)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
-&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;string_main&nbsp;:&nbsp;string&nbsp;=&nbsp;nmm_string_of_ts_txt_units&nbsp;a.fld_dsp_line_units&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;string_main&nbsp;:&nbsp;string&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">String</span>.make&nbsp;(nmm_indent_of_path&nbsp;doc_settings&nbsp;path)&nbsp;<span class="string">'\t'</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nmm_string_of_ts_txt_units&nbsp;a.fld_dsp_line_units;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;line_main&nbsp;:&nbsp;string&nbsp;=&nbsp;nmm_insert_label&nbsp;doc_settings&nbsp;path&nbsp;string_main&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a.fld_dsp_line_id&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[&nbsp;line_main&nbsp;]<br>
@@ -446,5 +463,6 @@
 &nbsp;&nbsp;&nbsp;&nbsp;author_indent&nbsp;=&nbsp;options_tab_length;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;date_indent&nbsp;=&nbsp;options_tab_length;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;abstract_indent&nbsp;=&nbsp;options_tab_length;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;trim_lines&nbsp;=&nbsp;options.trim;<br>
 &nbsp;&nbsp;}<br>
 </code></body></html>

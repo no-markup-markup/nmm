@@ -360,6 +360,7 @@ let default_css (tab_length : string) (margin_left : string) : string =
   line-height : 150%;
   width       : 80ch;
   margin      : auto;
+  text-align  : justify;
 }
 
 /* overriding defaults for html elements <em>, <a>, and <pre>: */
@@ -373,7 +374,7 @@ let default_css (tab_length : string) (margin_left : string) : string =
   text-decoration : none;
 }
 
-.vrb_line {
+.vrb_line, .dsp_line_main {
   margin : 0;
 }
 
@@ -643,6 +644,10 @@ let default_css (tab_length : string) (margin_left : string) : string =
   margin-left : "
   ^ tab_length
   ^ ";
+}
+
+.blk.dsp {
+  text-align : start;
 }
 
 .dsp_line_lbl {

@@ -4,42 +4,42 @@ exception Error of string
 
 let usage_msg_of_command (command : string) : string =
   match command with
-  | "txt-of-nmm" -> "[OPTIONS] {PATH-TO-NMM-FILE | -}"
-  | "html-of-nmm" -> "[OPTIONS] {PATH-TO-NMM-FILE | -}"
-  | "exml-of-nmm" -> "[OPTIONS] {PATH-TO-NMM-FILE | -}"
-  | "axml-of-nmm" -> "[OPTIONS] {PATH-TO-NMM-FILE | -}"
-  | "nmm-of-nmm" -> "[OPTIONS] {PATH-TO-NMM-FILE | -}"
-  | "txt-of-axml" -> "[OPTIONS] {PATH-TO-AXML-FILE | -}"
-  | "html-of-axml" -> "[OPTIONS] {PATH-TO-AXML-FILE | -}"
-  | "exml-of-axml" -> "[OPTIONS] {PATH-TO-AXML-FILE | -}"
+  | "txt-of-nmm" -> "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
+  | "html-of-nmm" -> "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
+  | "exml-of-nmm" -> "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
+  | "axml-of-nmm" -> "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
+  | "nmm-of-nmm" -> "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
+  | "txt-of-axml" -> "[ OPTIONS ] { PATH-TO-AXML-FILE | - }"
+  | "html-of-axml" -> "[ OPTIONS ] { PATH-TO-AXML-FILE | - }"
+  | "exml-of-axml" -> "[ OPTIONS ] { PATH-TO-AXML-FILE | - }"
   | "nmm-of-axml" -> "[OPTIONS] {PATH-TO-AXML-FILE | -}"
   | "check-xml-schema" -> "PATH-TO-DTD-FILE"
-  | "validate-xml" -> "PATH-TO-DTD-FILE {PATH-TO-XML-FILE | -}"
-  | "normalize-axml" -> "{PATH-TO-AXML-FILE | -}"
-  | "test-with-nmm" -> "[OPTIONS] PATH-TO-NMM-FILE"
-  | "test-with-axml" -> "[OPTIONS] PATH-TO-AXML-FILE"
-  | "validate-axml" -> "{PATH-TO-AXML-FILE | -}"
-  | "validate-exml" -> "{PATH-TO-EXML-FILE | -}"
+  | "validate-xml" -> "PATH-TO-DTD-FILE { PATH-TO-XML-FILE | - }"
+  | "normalize-axml" -> "{ PATH-TO-AXML-FILE | - }"
+  | "test-with-nmm" -> "[ OPTIONS ] PATH-TO-NMM-FILE"
+  | "test-with-axml" -> "[ OPTIONS ] PATH-TO-AXML-FILE"
+  | "validate-axml" -> "{ PATH-TO-AXML-FILE | - }"
+  | "validate-exml" -> "{ PATH-TO-EXML-FILE | - }"
   | _ -> ""
 
 let usage_msg : string =
   "  nmm-ocaml [
-    | txt-of-nmm        [TXT-OPTIONS ]    {PATH-TO-NMM-FILE  | -}
-    | html-of-nmm       [HTML-OPTIONS]    {PATH-TO-NMM-FILE  | -}
-    | exml-of-nmm       [EXML-OPTIONS]    {PATH-TO-NMM-FILE  | -}
-    | nmm-of-nmm        [NMM-OPTIONS ]    {PATH-TO-NMM-FILE  | -}
-    | axml-of-nmm       [AXML-OPTIONS]    {PATH-TO-NMM-FILE  | -} 
+    | txt-of-nmm        [ TXT-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
+    | html-of-nmm       [ HTML-OPTIONS ]    { PATH-TO-NMM-FILE  | - }
+    | exml-of-nmm       [ EXML-OPTIONS ]    { PATH-TO-NMM-FILE  | - }
+    | nmm-of-nmm        [ NMM-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
+    | axml-of-nmm       [ AXML-OPTIONS ]    { PATH-TO-NMM-FILE  | - } 
 
-    | txt-of-axml       [TXT-OPTIONS ]    {PATH-TO-AXML-FILE | -}
-    | html-of-axml      [HTML-OPTIONS]    {PATH-TO-AXML-FILE | -}
-    | exml-of-axml      [EXML-OPTIONS]    {PATH-TO-AXML-FILE | -}
-    | nmm-of-axml       [NMM-OPTIONS ]    {PATH-TO-AXML-FILE | -}
+    | txt-of-axml       [ TXT-OPTIONS  ]    { PATH-TO-AXML-FILE | - }
+    | html-of-axml      [ HTML-OPTIONS ]    { PATH-TO-AXML-FILE | - }
+    | exml-of-axml      [ EXML-OPTIONS ]    { PATH-TO-AXML-FILE | - }
+    | nmm-of-axml       [ NMM-OPTIONS  ]    { PATH-TO-AXML-FILE | - }
 
-    | normalize-axml                      {PATH-TO-AXML-FILE | -}
+    | normalize-axml                        { PATH-TO-AXML-FILE | - }
 
-    | validate-xml      PATH-TO-DTD-FILE  {PATH-TO-XML-FILE  | -}
-    | validate-axml                       {PATH-TO-AXML-FILE | -}
-    | validate-exml                       {PATH-TO-EXML-FILE | -}
+    | validate-xml      PATH-TO-DTD-FILE    { PATH-TO-XML-FILE  | - }
+    | validate-axml                         { PATH-TO-AXML-FILE | - }
+    | validate-exml                         { PATH-TO-EXML-FILE | - }
     | check-xml-schema  PATH-TO-DTD-FILE
 
     | show-axml-schema
@@ -53,7 +53,7 @@ let stdin_msg : string =
   "  In cases where '-' may be provided instead of a path, the program
   reads from standard input."
 
-let axml_options : string list = [ "--tags TSV-FILE" ]
+let axml_options : string list = [ "--tags PATH-TO-TSV-FILE" ]
 
 let nmm_options : string list =
   List.concat
@@ -63,6 +63,7 @@ let nmm_options : string list =
         "--indent NON-NEGATIVE-INTEGER";
         "--width NON-NEGATIVE-INTEGER";
         "--quiet";
+        "--trim";
       ];
     ]
 
@@ -71,7 +72,7 @@ let exml_options : string list =
     [
       axml_options;
       [
-        "--numbering {a1i | ai1 | 1ai | 1ia | ia1 | i1a}";
+        "--numbering { a1i | ai1 | 1ai | 1ia | ia1 | i1a }";
         "--allow-custom-numbering";
         "--quiet";
       ];
@@ -85,6 +86,7 @@ let txt_options : string list =
         "--margin NON-NEGATIVE-INTEGER";
         "--indent NON-NEGATIVE-INTEGER";
         "--width NON-NEGATIVE-INTEGER";
+        "--trim";
       ];
     ]
 
@@ -119,9 +121,9 @@ let options_msg_of_command (command : string) : string =
   | options ->
       String.concat ""
         [
-          "  OPTIONS:\n";
-          "  ";
-          String.concat "\n  " (options_of_command command);
+          "\n  OPTIONS:\n";
+          "    ";
+          String.concat "\n    " (options_of_command command);
         ]
 
 let help_msg : string =
@@ -153,7 +155,7 @@ let help_msg : string =
 
 let help_msg_of_command (command : string) : string =
   match command with
-  | "" -> "Usage:\n" ^ usage_msg
+  | "" -> "Usage:\n  " ^ usage_msg
   | _ -> (
       let usage_msg : string =
         match usage_msg_of_command command with
@@ -161,8 +163,8 @@ let help_msg_of_command (command : string) : string =
         | s -> String.concat " " [ "nmm-ocaml"; command; s ]
       in
       match options_msg_of_command command with
-      | "" -> String.concat "\n" [ "USAGE:"; usage_msg ]
-      | s -> String.concat "\n" [ "USAGE:"; usage_msg; s ])
+      | "" -> String.concat "\n  " [ "Usage:"; usage_msg ]
+      | s -> String.concat "\n  " [ "Usage:"; usage_msg; s ])
 
 type t_keyspecdoc = Arg.key * Arg.spec * Arg.doc
 
@@ -185,6 +187,7 @@ let tags : string option ref = ref None
 let help : bool ref = ref false
 let only_body : bool ref = ref false
 let only_css : bool ref = ref false
+let trim : bool ref = ref false
 let keyspecdoc_help1 : t_keyspecdoc = ("-help", Arg.Set help, "")
 let keyspecdoc_help2 : t_keyspecdoc = ("--help", Arg.Set help, "")
 let keyspecdoc_help3 : t_keyspecdoc = ("-h", Arg.Set help, "")
@@ -253,6 +256,7 @@ let keyspecdoc_only_body : t_keyspecdoc =
 let keyspecdoc_only_css : t_keyspecdoc =
   ("--print-only-css", Arg.Set only_css, "")
 
+let keyspecdoc_trim : t_keyspecdoc = ("--trim", Arg.Set trim, "")
 let normalize_axml_list : t_keyspecdoc list = keyspecdoc_stdin :: help_list
 
 let axml_of_nmm_list : t_keyspecdoc list =
@@ -262,7 +266,7 @@ let nmm_of_nmm_list : t_keyspecdoc list =
   List.concat
     [
       axml_of_nmm_list;
-      [ keyspecdoc_width; keyspecdoc_indent; keyspecdoc_quiet ];
+      [ keyspecdoc_width; keyspecdoc_indent; keyspecdoc_quiet; keyspecdoc_trim ];
     ]
 
 let nmm_of_axml_list : t_keyspecdoc list = nmm_of_nmm_list
@@ -282,7 +286,9 @@ let txt_of_nmm_list : t_keyspecdoc list =
   List.concat
     [
       exml_of_nmm_list;
-      [ keyspecdoc_margin; keyspecdoc_indent; keyspecdoc_width ];
+      [
+        keyspecdoc_margin; keyspecdoc_indent; keyspecdoc_width; keyspecdoc_trim;
+      ];
     ]
 
 let txt_of_axml_list : t_keyspecdoc list = txt_of_nmm_list
@@ -384,6 +390,7 @@ let _ : unit =
             width = width.contents;
             tags = tags.contents;
             quiet = quiet.contents;
+            trim = trim.contents;
           }
         in
         match read_from_stdin.contents with
@@ -399,6 +406,7 @@ let _ : unit =
             width = width.contents;
             tags = tags.contents;
             quiet = quiet.contents;
+            trim = trim.contents;
           }
         in
         match read_from_stdin.contents with
@@ -417,6 +425,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            trim = trim.contents;
           }
         in
         match read_from_stdin.contents with
@@ -472,6 +481,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            trim = trim.contents;
           }
         in
         match read_from_stdin.contents with

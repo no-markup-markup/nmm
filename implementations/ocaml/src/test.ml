@@ -32,6 +32,16 @@ let xml_right_test_fmt (format : string) (xml : Xml.xml) : unit =
                 ")";
               ]))
 
+let test_line_break_with_file (width : int) (path : string) : unit =
+  let s =
+    String.concat " " (String.split_on_char '\n' (IO.string_of_file path))
+  in
+  let lines : string list = Txt_utils.line_break_gen [ " " ] width s in
+  match String.concat " " lines = s with
+  | true -> ()
+  | false ->
+      raise (Error (String.concat " " [ path; "->"; "line_break test failed" ]))
+
 let test_with_nmm_file (options : Common_utils.t_exml_options) (path : string) :
     unit =
   try
@@ -52,6 +62,7 @@ let test_with_nmm_file (options : Common_utils.t_exml_options) (path : string) :
     let _ : unit = xml_right_test_fmt "exml" exml in
     let _ : unit = Main.validate_axml axml in
     let _ : unit = Main.validate_exml exml in
+    let _ : unit = test_line_break_with_file 80 path in
     print_endline (path ^ " -> All tests PASSED")
   with
   | Error e -> raise (Error (String.concat " " [ path; "->"; "Error:"; e ]))

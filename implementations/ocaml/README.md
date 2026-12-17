@@ -15,24 +15,23 @@ and the XML-validation relies on [Xml-light](https://github.com/ncannasse/xml-li
 ## Command-line interface
 
 ```
-Usage:
   nmm-ocaml [
-    | txt-of-nmm        [TXT-OPTIONS ]    {PATH-TO-NMM-FILE  | -}
-    | html-of-nmm       [HTML-OPTIONS]    {PATH-TO-NMM-FILE  | -}
-    | exml-of-nmm       [EXML-OPTIONS]    {PATH-TO-NMM-FILE  | -}
-    | nmm-of-nmm        [NMM-OPTIONS ]    {PATH-TO-NMM-FILE  | -}
-    | axml-of-nmm       [AXML-OPTIONS]    {PATH-TO-NMM-FILE  | -} 
+    | txt-of-nmm        [ TXT-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
+    | html-of-nmm       [ HTML-OPTIONS ]    { PATH-TO-NMM-FILE  | - }
+    | exml-of-nmm       [ EXML-OPTIONS ]    { PATH-TO-NMM-FILE  | - }
+    | nmm-of-nmm        [ NMM-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
+    | axml-of-nmm       [ AXML-OPTIONS ]    { PATH-TO-NMM-FILE  | - } 
 
-    | txt-of-axml       [TXT-OPTIONS ]    {PATH-TO-AXML-FILE | -}
-    | html-of-axml      [HTML-OPTIONS]    {PATH-TO-AXML-FILE | -}
-    | exml-of-axml      [EXML-OPTIONS]    {PATH-TO-AXML-FILE | -}
-    | nmm-of-axml       [NMM-OPTIONS ]    {PATH-TO-AXML-FILE | -}
+    | txt-of-axml       [ TXT-OPTIONS  ]    { PATH-TO-AXML-FILE | - }
+    | html-of-axml      [ HTML-OPTIONS ]    { PATH-TO-AXML-FILE | - }
+    | exml-of-axml      [ EXML-OPTIONS ]    { PATH-TO-AXML-FILE | - }
+    | nmm-of-axml       [ NMM-OPTIONS  ]    { PATH-TO-AXML-FILE | - }
 
-    | normalize-axml                      {PATH-TO-AXML-FILE | -}
+    | normalize-axml                        { PATH-TO-AXML-FILE | - }
 
-    | validate-xml      PATH-TO-DTD-FILE  {PATH-TO-XML-FILE  | -}
-    | validate-axml                       {PATH-TO-AXML-FILE | -}
-    | validate-exml                       {PATH-TO-EXML-FILE | -}
+    | validate-xml      PATH-TO-DTD-FILE    { PATH-TO-XML-FILE  | - }
+    | validate-axml                         { PATH-TO-AXML-FILE | - }
+    | validate-exml                         { PATH-TO-EXML-FILE | - }
     | check-xml-schema  PATH-TO-DTD-FILE
 
     | show-axml-schema
@@ -46,17 +45,18 @@ Usage:
   reads from standard input.
 
   TXT-OPTIONS:
-    --tags TSV-FILE
-    --numbering {a1i | ai1 | 1ai | 1ia | ia1 | i1a}
+    --tags PATH-TO-TSV-FILE
+    --numbering { a1i | ai1 | 1ai | 1ia | ia1 | i1a }
     --allow-custom-numbering
     --quiet
     --margin NON-NEGATIVE-INTEGER
     --indent NON-NEGATIVE-INTEGER
     --width NON-NEGATIVE-INTEGER
+    --trim
 
   HTML-OPTIONS:
-    --tags TSV-FILE
-    --numbering {a1i | ai1 | 1ai | 1ia | ia1 | i1a}
+    --tags PATH-TO-TSV-FILE
+    --numbering { a1i | ai1 | 1ai | 1ia | ia1 | i1a }
     --allow-custom-numbering
     --quiet
     --margin NON-NEGATIVE-INTEGER
@@ -68,19 +68,20 @@ Usage:
     --print-only-css
 
   EXML-OPTIONS:
-    --tags TSV-FILE
-    --numbering {a1i | ai1 | 1ai | 1ia | ia1 | i1a}
+    --tags PATH-TO-TSV-FILE
+    --numbering { a1i | ai1 | 1ai | 1ia | ia1 | i1a }
     --allow-custom-numbering
     --quiet
 
   AXML-OPTIONS:
-    --tags TSV-FILE
+    --tags PATH-TO-TSV-FILE
 
   NMM-OPTIONS:
-    --tags TSV-FILE
+    --tags PATH-TO-TSV-FILE
     --indent NON-NEGATIVE-INTEGER
     --width NON-NEGATIVE-INTEGER
     --quiet
+    --trim
 ```
 
 ## Install pre-built binary on debian-based linux with apt

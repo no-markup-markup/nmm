@@ -92,7 +92,7 @@ let rec doc_of_nmm_file (print_tokens : bool) (filename : string) :
     Doc_types.tr_doc =
   let _ : unit = reset_lexer_env () in
   match Sys.file_exists filename && not (Sys.is_directory filename) with
-  | false -> raise (Error ("cannot read from " ^ filename ^ ": No such file"))
+  | false -> raise (Error ("Cannot read from " ^ filename ^ ": No such file"))
   | true -> (
       let ic = open_in filename in
       let sedlexbuf : Sedlexing.lexbuf = Sedlexing.Utf8.from_channel ic in
@@ -114,7 +114,7 @@ let rec doc_of_nmm_file (print_tokens : bool) (filename : string) :
             let _ : unit =
               IO.print_to_stderr
                 (String.concat "\n"
-                   [ "Read the the following tokens from " ^ filename ^ ":" ])
+                   [ "Read the following tokens from " ^ filename ^ ":" ])
             in
             doc_of_nmm_file true filename
         | true -> raise (Error "Parsing failed")))
@@ -140,7 +140,7 @@ let rec doc_of_nmm_string (print_tokens : bool) (s : string) : Doc_types.tr_doc
         let _ : unit =
           IO.print_to_stderr
             (String.concat "\n"
-               [ "Read the the following tokens from \'" ^ s ^ "\':" ])
+               [ "Read the following tokens from \'" ^ s ^ "\':" ])
         in
         doc_of_nmm_string true s
     | true -> raise (Error "Parsing failed"))
@@ -165,7 +165,7 @@ let rec doc_of_nmm_stdin (print_tokens : bool) : Doc_types.tr_doc =
     | false ->
         let _ : unit =
           IO.print_to_stderr
-            (String.concat "\n" [ "Read the the following tokens from stdin:" ])
+            (String.concat "\n" [ "Read the following tokens from stdin:" ])
         in
         doc_of_nmm_string true input
     | true -> raise (Error "Parsing failed"))

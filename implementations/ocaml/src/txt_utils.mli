@@ -6,42 +6,74 @@
 (* line breaks *)
 
 val utf_8_length : string -> int
-val line_break : int -> string -> string list
 
+val line_break_gen : string list -> int -> string -> string list
+(**
+
+Ideally, if [String.concat " " (String.split_on_char '\n' s)] evaluates to [t],
+then [String.concat " " (line_break_gen [ " " ] line_length t)]
+should also evaluate to [t].
+
+*)
+
+val line_break : int -> string -> string list
+(**
+
+[line_break line_length s] evaluates to
+[line_break_gen [ " "; " \u{0332}" ] line_length s]
+
+*)
 (* indentation and labels *)
 
-val indent_of_path : Common_utils.t_doc_settings -> Common_utils.t_path -> int
-val insert_string : string -> int -> string -> string
-val pos_of_label : Common_utils.t_doc_settings -> Common_utils.t_path -> int
+val indent_of_path :
+  Common_utils.t_doc_settings ->
+  Common_utils.t_path ->
+  int
+
+val pos_of_label :
+  Common_utils.t_doc_settings ->
+  Common_utils.t_path ->
+  int
 
 val insert_label :
-  Common_utils.t_doc_settings -> Common_utils.t_path -> string -> string
+  Common_utils.t_doc_settings ->
+  Common_utils.t_path ->
+  string ->
+  string
 
 (* title *)
 
 val make_string : int -> string -> string
 
-val txt_lines_of_ts_title_opt :
-  Common_utils.t_doc_settings -> Doc_types.ts_title option -> string list
+val lines_of_ts_title_opt :
+  Common_utils.t_doc_settings ->
+  Doc_types.ts_title option ->
+  string list
 
 (* authors *)
 
-val txt_lines_of_ts_authors_opt :
-  Common_utils.t_doc_settings -> Doc_types.ts_authors option -> string list
+val lines_of_ts_authors_opt :
+  Common_utils.t_doc_settings ->
+  Doc_types.ts_authors option ->
+  string list
 
 (* date *)
 
-val txt_lines_of_tu_date_opt :
-  Common_utils.t_doc_settings -> Doc_types.tu_date option -> string list
+val lines_of_tu_date_opt :
+  Common_utils.t_doc_settings ->
+  Doc_types.tu_date option ->
+  string list
 
 (* abstract *)
 
-val txt_lines_of_abstract_hdr :
-  Common_utils.t_doc_settings -> Common_utils.t_doc_class -> string list
+val lines_of_abstract_hdr :
+  Common_utils.t_doc_settings ->
+  Common_utils.t_doc_class ->
+  string list
 
 (* hdr *)
 
-val txt_lines_of_ts_hdr_opt :
+val lines_of_ts_hdr_opt :
   Common_utils.t_doc_settings ->
   Common_utils.t_cref_table ->
   Common_utils.t_nte_table ->
@@ -52,21 +84,27 @@ val txt_lines_of_ts_hdr_opt :
 (* par_hdr *)
 
 val copy_hdr_to_main :
-  Common_utils.t_doc_settings -> Doc_types.tr_par_std -> Doc_types.tr_par_std
+  Common_utils.t_doc_settings ->
+  Doc_types.tr_par_std ->
+  Doc_types.tr_par_std
 
 (* refs_hdr *)
 
-val txt_lines_of_refs_hdr :
-  Common_utils.t_doc_settings -> Common_utils.t_doc_class -> string list
+val lines_of_refs_hdr :
+  Common_utils.t_doc_settings ->
+  Common_utils.t_doc_class ->
+  string list
 
 (* endnotes_hdr *)
 
-val txt_lines_of_endnotes_hdr :
-  Common_utils.t_doc_settings -> Common_utils.t_path -> string list
+val lines_of_endnotes_hdr :
+  Common_utils.t_doc_settings ->
+  Common_utils.t_path ->
+  string list
 
 (* blk_txt *)
 
-val txt_lines_of_ts_blk_txt :
+val lines_of_ts_blk_txt :
   Common_utils.t_doc_settings ->
   Common_utils.t_cref_table ->
   Common_utils.t_nte_table ->
@@ -76,7 +114,7 @@ val txt_lines_of_ts_blk_txt :
 
 (* dsp_line *)
 
-val txt_lines_of_tr_dsp_line :
+val lines_of_tr_dsp_line :
   Common_utils.t_doc_settings ->
   Common_utils.t_cref_table ->
   Common_utils.t_nte_table ->
@@ -86,7 +124,7 @@ val txt_lines_of_tr_dsp_line :
 
 (* blk_qtn *)
 
-val txt_lines_of_ts_blk_qtn :
+val lines_of_ts_blk_qtn :
   Common_utils.t_doc_settings ->
   Common_utils.t_path ->
   Doc_types.ts_blk_qtn ->
@@ -94,7 +132,7 @@ val txt_lines_of_ts_blk_qtn :
 
 (* blk_vrb *)
 
-val txt_lines_of_ts_blk_vrb :
+val lines_of_ts_blk_vrb :
   Common_utils.t_doc_settings ->
   Common_utils.t_path ->
   Doc_types.ts_blk_vrb ->

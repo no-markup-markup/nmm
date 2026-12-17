@@ -47,6 +47,7 @@
     <span class="keyword">let</span> _ : unit = xml_right_test_fmt <span class="string">"exml"</span> exml <span class="keyword">in</span>
     <span class="keyword">let</span> _ : unit = <span class="constructor">Main</span>.validate_axml axml <span class="keyword">in</span>
     <span class="keyword">let</span> _ : unit = <span class="constructor">Main</span>.validate_exml exml <span class="keyword">in</span>
+    <span class="keyword">let</span> _ : unit = test_line_break_with_file 80 path <span class="keyword">in</span>
     print_endline (path ^ <span class="string">" -&gt; All tests PASSED"</span>)
   <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">Error</span> e <span class="keywordsign">-&gt;</span> raise (<span class="constructor">Error</span> (<span class="constructor">String</span>.concat <span class="string">" "</span> [ path; <span class="string">"-&gt;"</span>; <span class="string">"Error:"</span>; e ]))

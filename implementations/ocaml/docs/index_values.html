@@ -226,8 +226,6 @@ If <code class="code">axml</code> is an object of the
 <td></td></tr>
 <tr><td><a href="Txt_utils.html#VALinsert_label">insert_label</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
 <td></td></tr>
-<tr><td><a href="Txt_utils.html#VALinsert_string">insert_string</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
 <tr><td><a href="Main.html#VALinternal_css_of_axml">internal_css_of_axml</a> [<a href="Main.html">Main</a>]</td>
 <td></td></tr>
 <tr><td><a href="Html_utils.html#VALinternal_css_of_file">internal_css_of_file</a> [<a href="Html_utils.html">Html_utils</a>]</td>
@@ -244,10 +242,43 @@ If <code class="code">axml</code> is an object of the
 <tr><td><a href="Nmm_lexer.html#VALlexer_env">lexer_env</a> [<a href="Nmm_lexer.html">Nmm_lexer</a>]</td>
 <td></td></tr>
 <tr><td><a href="Txt_utils.html#VALline_break">line_break</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
+<td><div class="info">
+<code class="code">line_break&nbsp;line_length&nbsp;s</code> evaluates to
+<code class="code">line_break_gen&nbsp;[&nbsp;<span class="string">"&nbsp;"</span>;&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;]&nbsp;line_length&nbsp;s</code>
+</div>
+</td></tr>
+<tr><td><a href="Txt_utils.html#VALline_break_gen">line_break_gen</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td><div class="info">
+Ideally, if <code class="code"><span class="constructor">String</span>.concat&nbsp;<span class="string">"&nbsp;"</span>&nbsp;(<span class="constructor">String</span>.split_on_char&nbsp;<span class="string">'\n'</span>&nbsp;s)</code> evaluates to <code class="code">t</code>,
+then <code class="code"><span class="constructor">String</span>.concat&nbsp;<span class="string">"&nbsp;"</span>&nbsp;(line_break_gen&nbsp;[&nbsp;<span class="string">"&nbsp;"</span>&nbsp;]&nbsp;line_length&nbsp;t)</code>
+should also evaluate to <code class="code">t</code>.
+</div>
+</td></tr>
 <tr><td><a href="Nmm_lexer.html#VALline_of_lexbuf">line_of_lexbuf</a> [<a href="Nmm_lexer.html">Nmm_lexer</a>]</td>
 <td></td></tr>
 <tr><td><a href="Xml_right_lexer.html#VALline_of_lexbuf">line_of_lexbuf</a> [<a href="Xml_right_lexer.html">Xml_right_lexer</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_abstract_hdr">lines_of_abstract_hdr</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_endnotes_hdr">lines_of_endnotes_hdr</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_refs_hdr">lines_of_refs_hdr</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_tr_dsp_line">lines_of_tr_dsp_line</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_ts_authors_opt">lines_of_ts_authors_opt</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_ts_blk_qtn">lines_of_ts_blk_qtn</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_ts_blk_txt">lines_of_ts_blk_txt</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_ts_blk_vrb">lines_of_ts_blk_vrb</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_ts_hdr_opt">lines_of_ts_hdr_opt</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_ts_title_opt">lines_of_ts_title_opt</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALlines_of_tu_date_opt">lines_of_tu_date_opt</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
 <td></td></tr>
 <tr><td><a href="Common_utils.html#VALlvl_of_path">lvl_of_path</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td></td></tr>
@@ -293,7 +324,11 @@ For determining the size of the left margin.
 <tr><td><a href="Main.html#VALnmm_of_axml">nmm_of_axml</a> [<a href="Main.html">Main</a>]</td>
 <td></td></tr>
 <tr><td><a href="Main.html#VALnmm_of_nmm">nmm_of_nmm</a> [<a href="Main.html">Main</a>]</td>
-<td></td></tr>
+<td><div class="info">
+<code class="code">nmm_of_nmm&nbsp;options&nbsp;path</code> evaluates to a string representing a
+    version of the nmm-file located at <code class="code">path</code>, formatted according to <code class="code">options</code>.
+</div>
+</td></tr>
 <tr><td><a href="Compiler_of_doc.html#VALnmm_of_tr_doc">nmm_of_tr_doc</a> [<a href="Compiler_of_doc.html">Compiler_of_doc</a>]</td>
 <td><div class="info">
 <code class="code">nmm_of_tr_doc&nbsp;options&nbsp;doc</code> evaluates to string representing nmm
@@ -428,28 +463,6 @@ Replaces substitutes in a string with forbidden pcdata-characters.
 <tr><td><a href="Nmm_lexer.html#VALtoken">token</a> [<a href="Nmm_lexer.html">Nmm_lexer</a>]</td>
 <td></td></tr>
 <tr><td><a href="Xml_right_lexer.html#VALtoken">token</a> [<a href="Xml_right_lexer.html">Xml_right_lexer</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_abstract_hdr">txt_lines_of_abstract_hdr</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_endnotes_hdr">txt_lines_of_endnotes_hdr</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_refs_hdr">txt_lines_of_refs_hdr</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_tr_dsp_line">txt_lines_of_tr_dsp_line</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_ts_authors_opt">txt_lines_of_ts_authors_opt</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_ts_blk_qtn">txt_lines_of_ts_blk_qtn</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_ts_blk_txt">txt_lines_of_ts_blk_txt</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_ts_blk_vrb">txt_lines_of_ts_blk_vrb</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_ts_hdr_opt">txt_lines_of_ts_hdr_opt</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_ts_title_opt">txt_lines_of_ts_title_opt</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
-<tr><td><a href="Txt_utils.html#VALtxt_lines_of_tu_date_opt">txt_lines_of_tu_date_opt</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
 <td></td></tr>
 <tr><td><a href="Main.html#VALtxt_of_axml">txt_of_axml</a> [<a href="Main.html">Main</a>]</td>
 <td><div class="info">

@@ -93,7 +93,7 @@ and acc_of_ts_blk_qtn (doc_settings : t_doc_settings) (path : t_path)
   | MARGIN_LABELS _ | CREF_TABLE _ | NTE_TABLE _ -> acc
   | TXT_LINES acc_lines ->
       let lines : string list =
-        Txt_utils.txt_lines_of_ts_blk_qtn doc_settings path blk_qtn
+        Txt_utils.lines_of_ts_blk_qtn doc_settings path blk_qtn
       in
       TXT_LINES (List.concat [ acc_lines; lines ])
   | EXML_LIST acc_list ->
@@ -114,7 +114,7 @@ and acc_of_ts_blk_txt (doc_settings : t_doc_settings)
   | MARGIN_LABELS _ | CREF_TABLE _ -> acc
   | TXT_LINES acc_lines ->
       let lines : string list =
-        Txt_utils.txt_lines_of_ts_blk_txt doc_settings cref_table nte_table path
+        Txt_utils.lines_of_ts_blk_txt doc_settings cref_table nte_table path
           blk_txt
       in
       TXT_LINES (List.concat [ acc_lines; lines ])
@@ -194,8 +194,8 @@ and acc_of_tr_dsp_line (doc_settings : t_doc_settings)
       | None -> acc)
   | TXT_LINES acc_lines ->
       let lines : string list =
-        Txt_utils.txt_lines_of_tr_dsp_line doc_settings cref_table nte_table
-          path dsp_line
+        Txt_utils.lines_of_tr_dsp_line doc_settings cref_table nte_table path
+          dsp_line
       in
       TXT_LINES (List.concat [ acc_lines; lines ])
   | EXML_LIST acc_list ->
@@ -224,7 +224,7 @@ and acc_of_ts_blk_vrb (doc_settings : t_doc_settings) (path : t_path)
   | NTE_TABLE _ | MARGIN_LABELS _ | CREF_TABLE _ -> acc
   | TXT_LINES acc_lines ->
       let lines : string list =
-        Txt_utils.txt_lines_of_ts_blk_vrb doc_settings path blk_vrb
+        Txt_utils.lines_of_ts_blk_vrb doc_settings path blk_vrb
       in
       TXT_LINES (List.concat [ acc_lines; lines ])
   | EXML_LIST acc_list ->
@@ -286,9 +286,12 @@ and acc_of_tr_blk_nte (doc_settings : t_doc_settings)
 
 and nmm_lines_of_tr_blk_nte (doc_settings : t_doc_settings) (path : t_path)
     (blk_nte : tr_blk_nte) : string list =
+  let tabs : string =
+    String.make (Nmm_utils.nmm_indent_of_path doc_settings path) '\t'
+  in
   let line_head : string =
     Nmm_utils.nmm_insert_label doc_settings path
-      (string_of_tr_id blk_nte.fld_blk_nte_id)
+      (tabs ^ string_of_tr_id blk_nte.fld_blk_nte_id)
   in
   match
     acc_of_ts_blks doc_settings [] [] path (NMM_LINES [])
@@ -352,7 +355,7 @@ and txt_lines_of_nte_table (doc_settings : t_doc_settings)
   in
   let endnotes : string list = aux2 endnote_list [] in
   let hdr_lines : string list =
-    Txt_utils.txt_lines_of_endnotes_hdr doc_settings path
+    Txt_utils.lines_of_endnotes_hdr doc_settings path
   in
   match endnotes with
   | [] -> []
@@ -611,9 +614,12 @@ and acc_of_tr_blk_itm (doc_settings : t_doc_settings)
             | hd :: tl -> (hd, tl)
             | [] -> raise (Error "empty blk_itm"))
         | Some tag_or_id -> (
+            let tabs : string =
+              String.make (Nmm_utils.nmm_indent_of_path doc_settings path) '\t'
+            in
             match tag_or_id with
-            | Cu_tag_or_id_id id -> (string_of_tr_id id, main)
-            | Cu_tag_or_id_tag tag -> (string_of_ts_tag tag, "" :: main))
+            | Cu_tag_or_id_id id -> (tabs ^ string_of_tr_id id, main)
+            | Cu_tag_or_id_tag tag -> (tabs ^ string_of_ts_tag tag, "" :: main))
       in
       let newhead : string =
         Nmm_utils.nmm_insert_label doc_settings path head
@@ -787,8 +793,8 @@ let acc_of_tr_par_std (doc_settings : t_doc_settings)
       in
       let lines_main : string list =
         match
-          acc_of_par_main doc_settings [] [] path_origin (NMM_LINES [])
-            par_std.fld_par_main
+          acc_of_par_main doc_settings cref_table nte_table path_origin
+            (NMM_LINES []) par_std.fld_par_main
         with
         | NMM_LINES lines -> lines
         | _ -> raise (Error "accumulator type")
@@ -908,8 +914,8 @@ let acc_of_tr_sec (doc_settings : t_doc_settings) (cref_table : t_cref_table)
             | _ -> raise (Error "accumulator type"))
         | _, _ -> (
             let lines_hdr : string list =
-              Txt_utils.txt_lines_of_ts_hdr_opt doc_settings cref_table
-                nte_table path sec.fld_sec_hdr
+              Txt_utils.lines_of_ts_hdr_opt doc_settings cref_table nte_table
+                path sec.fld_sec_hdr
             in
             match
               acc_of_sec_main doc_settings cref_table nte_table path
@@ -994,7 +1000,7 @@ let acc_of_tr_sec (doc_settings : t_doc_settings) (cref_table : t_cref_table)
       in
       let lines_main : string list =
         match
-          acc_of_sec_main doc_settings [] [] path (NMM_LINES [])
+          acc_of_sec_main doc_settings cref_table nte_table path (NMM_LINES [])
             sec.fld_sec_main
         with
         | NMM_LINES lines -> lines
@@ -1087,7 +1093,7 @@ let acc_of_tr_ch (doc_settings : t_doc_settings) (cref_table : t_cref_table)
         ch.fld_ch_main
   | TXT_LINES acc_lines ->
       let lines_hdr : string list =
-        Txt_utils.txt_lines_of_ts_hdr_opt doc_settings cref_table nte_table path
+        Txt_utils.lines_of_ts_hdr_opt doc_settings cref_table nte_table path
           ch.fld_ch_hdr
       in
       let lines_main : string list =
@@ -1165,7 +1171,8 @@ let acc_of_tr_ch (doc_settings : t_doc_settings) (cref_table : t_cref_table)
       in
       let lines_main : string list =
         match
-          acc_of_ch_main doc_settings [] [] path (NMM_LINES []) ch.fld_ch_main
+          acc_of_ch_main doc_settings cref_table nte_table path (NMM_LINES [])
+            ch.fld_ch_main
         with
         | NMM_LINES lines -> lines
         | _ -> raise (Error "accumulator type")
@@ -1214,7 +1221,7 @@ let acc_of_ts_abstract (doc_settings : t_doc_settings)
             | _ -> [ ""; "" ]
           in
           let hdr : string list =
-            Txt_utils.txt_lines_of_abstract_hdr doc_settings doc_class
+            Txt_utils.lines_of_abstract_hdr doc_settings doc_class
           in
           let endnotes : string list =
             match doc_class with
@@ -1263,7 +1270,9 @@ let acc_of_ts_abstract (doc_settings : t_doc_settings)
             | DOC_SECS -> [ ""; ""; "" ]
             | DOC_CHS -> [ ""; ""; ""; "" ]
           in
-          match acc_of_ts_blks doc_settings [] [] path acc blks with
+          match
+            acc_of_ts_blks doc_settings cref_table nte_table path acc blks
+          with
           | NMM_LINES lines ->
               NMM_LINES
                 (List.concat [ acc_lines; [ "ABSTRACT:" ]; lines; padding ])
@@ -1283,7 +1292,7 @@ let acc_of_ts_refs (doc_settings : t_doc_settings) (cref_table : t_cref_table)
             | _ -> [ ""; "" ]
           in
           let hdr : string list =
-            Txt_utils.txt_lines_of_refs_hdr doc_settings doc_class
+            Txt_utils.lines_of_refs_hdr doc_settings doc_class
           in
           let endnotes : string list =
             match doc_class with
@@ -1332,7 +1341,9 @@ let acc_of_ts_refs (doc_settings : t_doc_settings) (cref_table : t_cref_table)
             | DOC_SECS -> [ ""; ""; "" ]
             | DOC_CHS -> [ ""; ""; ""; "" ]
           in
-          match acc_of_ts_blks doc_settings [] [] path acc blks with
+          match
+            acc_of_ts_blks doc_settings cref_table nte_table path acc blks
+          with
           | NMM_LINES lines ->
               NMM_LINES
                 (List.concat [ acc_lines; padding; [ "§ REFS"; "" ]; lines ])
@@ -1434,13 +1445,13 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
       CREF_TABLE (List.concat [ table_abstract; table_main; table_refs ])
   | TXT_LINES _ ->
       let lines_title : string list =
-        Txt_utils.txt_lines_of_ts_title_opt doc_settings doc.fld_doc_title
+        Txt_utils.lines_of_ts_title_opt doc_settings doc.fld_doc_title
       in
       let lines_authors : string list =
-        Txt_utils.txt_lines_of_ts_authors_opt doc_settings doc.fld_doc_authors
+        Txt_utils.lines_of_ts_authors_opt doc_settings doc.fld_doc_authors
       in
       let lines_date : string list =
-        Txt_utils.txt_lines_of_tu_date_opt doc_settings doc.fld_doc_date
+        Txt_utils.lines_of_tu_date_opt doc_settings doc.fld_doc_date
       in
       let lines_abstract : string list =
         match doc.fld_doc_abstract with
@@ -1576,7 +1587,7 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
         | None -> []
         | Some (abstract : ts_abstract) -> (
             match
-              acc_of_ts_abstract doc_settings [] [] doc_class
+              acc_of_ts_abstract doc_settings cref_table nte_table doc_class
                 (ABSTRACT_NODE :: path) acc abstract
             with
             | NMM_LINES lines -> lines
@@ -1587,15 +1598,16 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
         | None -> []
         | Some (refs : ts_refs) -> (
             match
-              acc_of_ts_refs doc_settings [] [] doc_class (REFS_NODE :: path)
-                acc refs
+              acc_of_ts_refs doc_settings cref_table nte_table doc_class
+                (REFS_NODE :: path) acc refs
             with
             | NMM_LINES lines -> lines
             | _ -> raise (Error "accumulator type"))
       in
       let lines_main : string list =
         match
-          acc_of_tu_doc_main doc_settings [] [] path acc doc.fld_doc_main
+          acc_of_tu_doc_main doc_settings cref_table nte_table path acc
+            doc.fld_doc_main
         with
         | NMM_LINES lines -> lines
         | _ -> raise (Error "accumulator type")
