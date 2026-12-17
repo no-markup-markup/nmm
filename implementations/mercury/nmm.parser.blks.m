@@ -159,7 +159,7 @@ r_blk(ALLOWED_TAGS,LVL,BLK) --> (
 
 %% R_BLK_TXT
 
-:- pragma memo(r_blk_txt/5,[fast_loose]).
+:- pragma memo(r_blk_txt/5,[specified([promise_implied,value,output,addr,output])]).
 r_blk_txt(ALLOWED_TAGS,LVL,cs_blk_txt(LINES)) --> (
   (
     if {LVL = 0u} then
@@ -176,14 +176,14 @@ r_blk_txt(ALLOWED_TAGS,LVL,cs_blk_txt(LINES)) --> (
 
 %% R_BLK_BLT
 
-:- pragma memo(r_blk_blt/5,[fast_loose]).
+:- pragma memo(r_blk_blt/5,[specified([promise_implied,value,output,addr,output])]).
 r_blk_blt(ALLOWED_TAGS,LVL,cs_blk_blt(BLKS)) -->
   r_str("-"), r_tab, r_blks(ALLOWED_TAGS,LVL+1u,BLKS).
 
 
 %% R_BLK_ITM, TR_BLK_ITM
 
-:- pragma memo(r_blk_itm/5,[fast_loose]).
+:- pragma memo(r_blk_itm/5,[specified([promise_implied,value,output,addr,output])]).
 r_blk_itm(ALLOWED_TAGS,LVL,cr_blk_itm(LBL,MAYBE_TAG_OR_ID,BLKS)) --> (
   r_str("["), r_lbl(LBL), r_str("]"),
   r_tab,
@@ -198,14 +198,14 @@ r_blk_itm(ALLOWED_TAGS,LVL,cr_blk_itm(LBL,MAYBE_TAG_OR_ID,BLKS)) --> (
 
 %% R_BLK_DSP
 
-:- pragma memo(r_blk_dsp/5,[fast_loose]).
+:- pragma memo(r_blk_dsp/5,[specified([promise_implied,value,output,addr,output])]).
 r_blk_dsp(ALLOWED_TAGS,LVL,cs_blk_dsp(DSP_LINES)) -->
   r_dsp_lines(ALLOWED_TAGS,LVL,DSP_LINES).
 
 
 %% R_BLK_VRB
 
-:- pragma memo(r_blk_vrb/4,[fast_loose]).
+:- pragma memo(r_blk_vrb/4,[specified([value,output,addr,output])]).
 r_blk_vrb(LVL,cs_blk_vrb(cs_vrb_lines(LINES))) --> (
   r_str("START"), r_tab, r_str("VERBATIM"), r_lb,
   +([],r_vrb_line,LVL,LINES,[]),
@@ -216,7 +216,7 @@ r_blk_vrb(LVL,cs_blk_vrb(cs_vrb_lines(LINES))) --> (
 
 %% R_BLK_QTN
 
-:- pragma memo(r_blk_qtn/4,[fast_loose]).
+:- pragma memo(r_blk_qtn/4,[specified([value,output,addr,output])]).
 r_blk_qtn(LVL,cs_blk_qtn(LINES)) --> (
   r_str("START"), r_tab, r_str("QUOTATION"), r_lb,
   r_tabs(LVL),
@@ -228,7 +228,7 @@ r_blk_qtn(LVL,cs_blk_qtn(LINES)) --> (
 
 %% R_BLK_NTE
 
-:- pragma memo(r_blk_nte/5,[fast_loose]).
+:- pragma memo(r_blk_nte/5,[specified([promise_implied,value,output,addr,output])]).
 r_blk_nte(ALLOWED_TAGS,LVL,cr_blk_nte(ID,BLKS)) -->
   r_str("*"), r_tab, r_id(cs_allowed_tags([]),cu_tag_type_nte,ID),
   +([r_lb]),

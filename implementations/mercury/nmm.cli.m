@@ -29,6 +29,7 @@
 
 :- use_module dir.
 :- use_module exception.
+:- use_module string.
 :- use_module term_to_xml.
 
 :- use_module nmm.lexer.
@@ -76,8 +77,9 @@ p_lex_file(        FILE_PATH, RES,             !IO) :-
       RES  = cu_lex_file_res_err(io.error_message(ERR_CODE))
     );
     (
+      % not str2chrs below because str2chrs is memoized
       RES_         = io.ok(FILE_AS_STR),
-      TKNS_OR_ERRS = nmm.lexer.f_tknize(str2chrs(FILE_AS_STR)),
+      TKNS_OR_ERRS = nmm.lexer.f_tknize(string.to_char_list(FILE_AS_STR)),
       (
         (
           TKNS_OR_ERRS = nmm.lexer.cu_tknize_res_err(ERR_MSG),
