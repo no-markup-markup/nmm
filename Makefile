@@ -5,7 +5,7 @@ SHELL := bash
 MAKEFLAGS += --warn-undefined-variables
 MAKEFLAGS += --no-builtin-rules
 
-.PHONY: default clean test test-nmm2xml test-nmm2txt check-flake.lock bin preview-readme
+.PHONY: default clean test test-nmm2xml test-nmm2txt test-ill-formed check-flake.lock bin preview-readme
 
 default:
 	@echo 'no default target'
@@ -31,7 +31,7 @@ readme:
 preview-readme:
 	gh-markdown-preview --markdown-mode
 
-test: check-flake.lock test-nmm2xml test-nmm2txt
+test: check-flake.lock test-nmm2xml test-nmm2txt test-ill-formed
 	cd specification
 	make test
 	cd -
@@ -50,6 +50,9 @@ test-nmm2xml: bin
 
 test-nmm2txt: bin
 	./test/test-nmm2txt.sh
+
+test-ill-formed: bin
+	./test/test-ill-formed.sh
 
 check-flake.lock:
 	auto-follow --check

@@ -4,10 +4,13 @@
 |--------------------------------------------------|--------------------------------------------------|
 | [`test-nmm2xml.sh`](test-nmm2xml.sh)             | runs the well-formed feature tests for `nmm2xml` |
 | [`test-nmm2txt.sh`](test-nmm2txt.sh)             | runs the well-formed feature tests for `nmm2txt` |
+| [`test-ill-formed.sh`](test-ill-formed.sh)       | runs the ill-formed feature tests                |
 | [`features/well-formed/`](features/well-formed/) | well-formed feature tests                        |
+| [`features/ill-formed/`](features/ill-formed/)   | ill-formed feature tests                         |
 
-Run the tests from the root of the repository with `make test-nmm2xml`
-and `make test-nmm2txt`. Both are part of `make test`.
+Run the tests from the root of the repository with `make test-nmm2xml`,
+`make test-nmm2txt` and `make test-ill-formed`. All three are part of
+`make test`.
 
 ## Well-formed feature tests
 
@@ -27,6 +30,51 @@ respectively. `test-nmm2xml.sh` also checks that the outputs of the two
 backends normalize to the same XML. The scripts only look for `*.nmm`
 files, so other files there are not treated as tests.
 
+## Ill-formed feature tests
+
+Each test in `features/ill-formed/` is an nmm document `X.nmm` that
+must not parse, together with the lines that the parser backends
+report for it:
+
+| File      | Contents                                                       |
+|-----------|----------------------------------------------------------------|
+| `X.nmm`   | the ill-formed nmm document                                    |
+| `X.lines` | the line each backend reports, as `Mercury: N` and `OCaml: N`  |
+
+The test script `test-ill-formed.sh` runs `nmm nmm2xml` on every
+`*.nmm` file in `features/ill-formed/` with both parser backends. A
+test fails if a backend parses the document, or reports another line
+than the one pinned in `X.lines`. A line is `none` when a backend
+reports no line.
+
+The backends report different things:
+
+- The Mercury backend reports the first line of the block that could
+  not be parsed. For a mistake deep inside a long block, that can be far
+  above the mistake. For a mistake on a block's first line, and for a
+  block that is never closed, it is exact. A mistake before the block,
+  such as a missing or moved empty line or a broken first chapter
+  heading, can also make the reported block fail, so the reported line
+  can also be below the mistake. If the lexer rejects a character, it
+  reports the line of that character instead. If not even the first
+  block of the main part parses, it reports no line.
+- The OCaml backend prints the tokens it read before it got stuck. The
+  pinned line is the line of the last of them.
+
+The script prints a warning when the two backends report lines more
+than 5 lines apart. Such a warning doesn't affect the exit status of the
+script.
+
+To add a test, or after a change to the error reporting, run this in
+the root of the repository:
+
+```sh
+test/test-ill-formed.sh --update
+```
+
+It writes the lines that the backends report now to the `X.lines`
+files. Check the changes with `git diff` before committing them.
+
 ## Excluding a test from a parser backend
 
 A test can be excluded from one or both parser backends by adding a
@@ -45,8 +93,11 @@ Things to keep in mind:
   `exclude-ocaml_X.txt`.
 - The prefix must match exactly, including the underscore:
   `exclude-mercuryX.nmm` is not excluded from anything.
-- The prefixes apply to both test scripts. A test can't be excluded
-  from a backend for only one of the output formats.
+- The prefixes work the same way for ill-formed tests, whose files are
+  `X.nmm` and `X.lines`.
+- The prefixes of well-formed tests apply to both `test-nmm2xml.sh` and
+  `test-nmm2txt.sh`. A test can't be excluded from a backend for only
+  one of the output formats.
 - Each skipped test prints a warning on stderr. Skipped tests are not
   failures: they don't affect the exit status of the scripts.
 
@@ -58,6 +109,12 @@ backend, run this in `features/well-formed/`:
 
 ```sh
 for ext in nmm xml txt; do git mv "X.$ext" "exclude-ocaml_X.$ext"; done
+```
+
+For an ill-formed test, run this in `features/ill-formed/`:
+
+```sh
+for ext in nmm lines; do git mv "X.$ext" "exclude-ocaml_X.$ext"; done
 ```
 
 To include the test again, rename the files back. An `exclude-all_`
