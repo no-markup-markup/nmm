@@ -1,15 +1,15 @@
 #! /usr/bin/env bash
 
-# Test files named test-data/exclude-mercury_*, exclude-ocaml_* or
-# exclude-all_* are skipped for one or both parser backends; see
-# test-data/README.md.
+# Test files in test/features/well-formed/ named exclude-mercury_*,
+# exclude-ocaml_* or exclude-all_* are skipped for one or both parser
+# backends; see test/README.md.
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 exit_code=0
-for nmm_file in ./test-data/*.nmm; do
+for nmm_file in ./test/features/well-formed/*.nmm; do
 
     # Mercury backend
-    if ! [[ $nmm_file == ./test-data/exclude-mercury_* || $nmm_file == ./test-data/exclude-all_* ]]; then
+    if ! [[ $nmm_file == ./test/features/well-formed/exclude-mercury_* || $nmm_file == ./test/features/well-formed/exclude-all_* ]]; then
       nmm_output_file="$(mktemp)"
       expected_output_file="${nmm_file%.nmm}.txt"
       ./bin/nmm nmm2txt --margin 0 "$nmm_file" > "$nmm_output_file"
@@ -27,7 +27,7 @@ for nmm_file in ./test-data/*.nmm; do
     fi
 
     # OCaml backend
-    if ! [[ $nmm_file == ./test-data/exclude-ocaml_* || $nmm_file == ./test-data/exclude-all_* ]]; then
+    if ! [[ $nmm_file == ./test/features/well-formed/exclude-ocaml_* || $nmm_file == ./test/features/well-formed/exclude-all_* ]]; then
       nmm_output_file="$(mktemp)"
       expected_output_file="${nmm_file%.nmm}.txt"
       ./bin/nmm nmm2txt --parser-backend 'OCaml' --margin 0 "$nmm_file" > "$nmm_output_file"

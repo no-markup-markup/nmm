@@ -45,11 +45,11 @@ bin:
 	make
 	cd -
 
-test-nmm2xml: bin test-data
-	./test-nmm2xml.sh
+test-nmm2xml: bin
+	./test/test-nmm2xml.sh
 
-test-nmm2txt: bin test-data
-	./test-nmm2txt.sh
+test-nmm2txt: bin
+	./test/test-nmm2txt.sh
 
 check-flake.lock:
 	auto-follow --check
