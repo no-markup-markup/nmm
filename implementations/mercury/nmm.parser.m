@@ -71,6 +71,18 @@
 :- mode r_doc(in,              out,                    in,      out) is semidet.
 
 
+%% R_DOC_UPTO_EOF
+
+% r_doc without reading end of file token, for error reporting
+% see nmm.parser.main.r_doc_upto_eof
+:- pred r_doc_upto_eof(
+  ts_allowed_tags, nmm.parser.main.tr_doc, ts_tkns, ts_tkns
+).
+:- mode r_doc_upto_eof(
+  in,              out,                    in,      out
+) is semidet.
+
+
 % IMPLEMENTATION
 
 %% IMPLEMENTATION DECLARATION
@@ -81,3 +93,9 @@
 %% R_DOC
 
 r_doc(ALLOWED_TAGS,DOC) --> nmm.parser.main.r_doc(ALLOWED_TAGS,DOC).
+
+
+%% R_DOC_UPTO_EOF
+
+r_doc_upto_eof(ALLOWED_TAGS,DOC) -->
+  nmm.parser.main.r_doc_upto_eof(ALLOWED_TAGS,DOC).

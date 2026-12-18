@@ -167,32 +167,16 @@ p_parse_tags_file(        TAGS,                       !IO) :- (
   )
 ).
 
-%%% HELPER P_PARSE_AS_FAR_AS_POSSIBLE
-
-:- pred p_parse_as_far_as_possible(
-  nmm.parser.ts_allowed_tags :: in,
-  ts_tkns                    :: in,
-  nmm.lexer.ta_line_no       :: out,
-  nmm.parser.main.tr_doc     :: out
-) is semidet.
-p_parse_as_far_as_possible(TAGS,TKNS,LINE_NO_BEFORE_FAIL,DOC) :- (
-  % remove one token at a time from end of source, until parsing succeeds
-  % this is very inefficient
-  % a binary search for longest possible parsing ought to be performed instead
-  list.last(TKNS,LAST_TKN),
-  (
-    if nmm.parser.r_doc(TAGS,DOC_,TKNS++[nmm.lexer.cu_tkn_eof],[]) then (
-      DOC = DOC_,
-      nmm.lexer.p_tkn_line_no(LAST_TKN,LINE_NO_BEFORE_FAIL)
-    ) else (
-      list.remove_suffix(TKNS,[LAST_TKN],TKNS_),
-      p_parse_as_far_as_possible(TAGS,TKNS_,LINE_NO_BEFORE_FAIL,DOC)
-    )
-  )
-).
-
 %%% HELPER P_HANDLE_PARSE_FAILURE
 
+% report where parsing failed; called only after r_doc has failed on TKNS
+% - parse again with r_doc_upto_eof, which is r_doc without parsing end of file
+%   (this second parse reuses the memo tables filled by the first)
+% - if it succeeds, the remaining tokens start with the first block that could
+%   not be parsed: report the first line of that block
+% - the mistake is most likely in that block, possibly far below its first line,
+%   but a mistake before it (such as a missing or moved empty line) can also
+%   make an otherwise correct block fail
 :- pred p_handle_parse_failure(
   ts_tkns, nmm.parser.ts_allowed_tags, io.io, io.io
 ).
@@ -203,27 +187,50 @@ p_handle_parse_failure(
   TKNS,    TAGS,                       !IO
 ) :-
   io.set_exit_status(1,!IO),
-  io.write_string(
-    io.stderr_stream,
-    (
-      "Parsing failed.\n"
-      ++
-      "Trying to parse as far as possible.\n"
-      ++
-      "This may take a while (slow implementation because of lazy developer).\n"
-    ),
-    !IO
-  ),
   (
-    if p_parse_as_far_as_possible(TAGS,TKNS,LINE_NO_BEFORE_FAIL,DOC) then (
-      io.write_string(io.stderr_stream,"\n",                            !IO),
-      term_to_xml.write_xml_doc(io.stderr_stream,DOC,                   !IO),
-      io.write_string(io.stderr_stream,"\n",                            !IO),
-      io.write_string(io.stderr_stream,"Parsing succeeded up to line ", !IO),
-      io.write_uint(  io.stderr_stream,LINE_NO_BEFORE_FAIL,             !IO),
-      io.write_string(io.stderr_stream,".\n",                           !IO)
+    if
+      nmm.parser.r_doc_upto_eof(TAGS,_,TKNS,REST),
+      REST = [TKN|_],
+      nmm.lexer.p_tkn_line_no(TKN,LINE_NO)
+    then (
+      LINE_NO_STR = uint2str(LINE_NO),
+      % the tokens of line LINE_NO, without its line break (or the end of file,
+      % if the file does not end with a line break)
+      LINE_TKNS   = list.take_while(
+        (pred(LINE_TKN::in) is semidet :-
+          LINE_TKN \= nmm.lexer.cu_tkn_lb(_),
+          LINE_TKN \= nmm.lexer.cu_tkn_eof
+        ),
+        REST
+      ),
+      io.write_string(
+        io.stderr_stream,
+        string.append_list([
+          "Parsing failed: the block starting at line",
+          " ",
+          LINE_NO_STR,
+          " could not be parsed.",
+          "\n",
+          "  line ",LINE_NO_STR,": ",nmm.lexer.f_tkns2str(LINE_TKNS),
+          "\n",
+          "The mistake is most likely in this block, or in how it ends.",
+          "\n"
+        ]),
+        !IO
+      )
     ) else (
-      io.write_string(io.stderr_stream,"Parsing failed completely :(\n",!IO)
+      io.write_string(
+        io.stderr_stream,
+        string.append_list([
+          "Parsing failed: no block of the main part",
+          " ",
+          "(after any preamble, title, authors, date and abstract)",
+          " ",
+          "could be parsed.",
+          "\n"
+        ]),
+        !IO
+      )
     )
   ).
 

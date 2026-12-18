@@ -16,7 +16,7 @@
 :- import_module nmm.parser.misc.
 
 
-%% R_DOC, TR_DOC, TR_DOC XMLABLE
+%% R_DOC, R_DOC_UPTO_EOF, TR_DOC, TR_DOC XMLABLE
 
 :- type tr_doc ---> cr_doc(
   fld_doc_preamble :: maybe(ts_preamble),
@@ -30,6 +30,12 @@
 
 :- pred r_doc(ts_allowed_tags, tr_doc, ts_tkns, ts_tkns).
 :- mode r_doc(in,              out,    in,      out) is semidet.
+
+% r_doc without the end of file
+% - used for error reporting: if r_doc fails but r_doc_upto_eof succeeds, then
+%   the remaining tokens start with the first block that could not be parsed
+:- pred r_doc_upto_eof(ts_allowed_tags, tr_doc, ts_tkns, ts_tkns).
+:- mode r_doc_upto_eof(in,              out,    in,      out) is semidet.
 
 :- instance term_to_xml.xmlable(tr_doc).
 
@@ -288,11 +294,19 @@
 :- import_module nmm.parser.operators.star.
 
 
-%% R_DOC, TR_DOC XMLABLE
+%% R_DOC, R_DOC_UPTO_EOF, TR_DOC XMLABLE
 
 %%% R_DOC
 
-r_doc(
+r_doc(ALLOWED_TAGS,DOC) --> (
+  % qualified, since nmm.parser exports a wrapper of the same name
+  nmm.parser.main.r_doc_upto_eof(ALLOWED_TAGS,DOC),
+  r_eof
+).
+
+%%% R_DOC_UPTO_EOF
+
+r_doc_upto_eof(
   ALLOWED_TAGS,
   cr_doc(
     MAYBE_PREAMBLE,
@@ -311,8 +325,7 @@ r_doc(
   ?([],         r_abstract,ALLOWED_TAGS,MAYBE_ABSTRACT,[*([r_lb])]),
   r_doc_main(ALLOWED_TAGS,MAIN),
   ?([+([r_lb])],r_refs,    ALLOWED_TAGS,MAYBE_REFS,    []),
-  *([r_lb]),
-  r_eof
+  *([r_lb])
 ).
 
 %%% XMLABLE
