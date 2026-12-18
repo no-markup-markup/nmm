@@ -64,27 +64,48 @@ f_args_to_xml(ARGS) = list.condense(list.map(f_arg_to_xml,ARGS)).
 :- func f_arg_to_xml(univ.univ) = list(term_to_xml.xml).
 f_arg_to_xml(ARG) = XMLS :-
   VALUE = univ.univ_value(ARG),
+  TYPE  = univ.univ_type(ARG),
   (
-    if      univ.univ_to_type(ARG,STR)         then
+    if      univ.univ_to_type(ARG,STR)   then
       XMLS = [term_to_xml.data(STR)]
-    else if p_transparent(univ.univ_type(ARG)) then
+    else if p_type(TYPE,"list","list")   then
+      p_list_to_xml(ARG,[],XMLS)
+    else if p_type(TYPE,"maybe","maybe") then
+      % deconstruct gives [X] for yes(X), and [] for no
       deconstruct.deconstruct(VALUE,deconstruct.do_not_allow,_,_,ARGS),
       XMLS = f_args_to_xml(ARGS)
     else
       XMLS = [f_to_xml(VALUE)]
   ).
 
-%%% HELPER P_TRANSPARENT
+%%% HELPER P_LIST_TO_XML
 
-% Types that contribute their contents but no element of their own. For a
-% list, deconstruct gives [HEAD,TAIL] (or []), so recursing on the arguments
-% flattens the whole list; for a maybe it gives [X] (or []).
-
-:- pred p_transparent(type_desc.type_desc::in) is semidet.
-p_transparent(TYPE) :-
-  type_desc.type_ctor_name_and_arity(type_desc.type_ctor(TYPE),MOD,NAME,_),
+% the children contributed by the elements of the list in LIST, in order
+% - for a list cell, deconstruct gives [HEAD,TAIL], and for [] it gives []
+% - the cells are walked with a tail call, so that a long list (such as the
+%   blocks of a large document) does not need a stack frame per element
+:- pred p_list_to_xml(
+  univ.univ, list(list(term_to_xml.xml)), list(term_to_xml.xml)
+).
+:- mode p_list_to_xml(
+  in,        in,                          out
+) is det.
+p_list_to_xml(LIST,XMLSS_REV,XMLS) :-
+  deconstruct.deconstruct(
+    univ.univ_value(LIST),deconstruct.do_not_allow,_,_,ARGS
+  ),
   (
-    MOD = "list",  NAME = "list"
-    ;
-    MOD = "maybe", NAME = "maybe"
+    if ARGS = [HEAD,TAIL] then
+      p_list_to_xml(TAIL,[f_arg_to_xml(HEAD)|XMLSS_REV],XMLS)
+    else
+      XMLS = list.condense(list.reverse(XMLSS_REV))
   ).
+
+%%% HELPER P_TYPE
+
+% whether TYPE is the type MOD.NAME (for any type arguments)
+:- pred p_type(type_desc.type_desc::in, str::in, str::in) is semidet.
+p_type(TYPE,MOD,NAME) :-
+  type_desc.type_ctor_name_and_arity(type_desc.type_ctor(TYPE),MOD_,NAME_,_),
+  MOD_  = MOD,
+  NAME_ = NAME.
