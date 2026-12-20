@@ -33,6 +33,7 @@ type t_doc_settings = {
   auto_numbering : int -> int -> string;
   allow_custom_numbering : bool;
   nte_numbering : int -> string;
+  trim_lines : bool;
 }
 
 (** {3 Default settings} *)
@@ -66,21 +67,20 @@ type t_preamble_options = {
 }
 
 val preamble_options_default : unit -> t_preamble_options
-
 val auto_numbering_of_string : string -> int -> int -> string
 
 val doc_settings_of_ts_blks :
   t_doc_settings -> int -> Doc_types.ts_blks -> t_doc_settings
 
-val preamble_options_of_tr_doc :
-  Doc_types.tr_doc ->
-  t_preamble_options
+val preamble_options_of_tr_doc : Doc_types.tr_doc -> t_preamble_options
 (** [preamble_options_of_tr_doc doc] checks if [doc] has a preamble. If so, it
     attempts to parse that preamble and return updated preamble options.
 
-    Prints a warning to [stderr] if parsing fails, and keeps the default setting.
+    Prints a warning to [stderr] if parsing fails, and keeps the default
+    setting.
 
-    [Cs_preamble (Cs_preamble_lines [Cs_preamble_line line_1;...; Cs_preamble_line line_n])] is valid for parsing just in case
+    [Cs_preamble (Cs_preamble_lines [Cs_preamble_line
+     line_1;...;Cs_preamble_line line_n])] is valid for parsing just in case
     each string [line_1],...,[line_n] has the following format:
 
     {v
@@ -113,8 +113,6 @@ val preamble_options_of_tr_doc :
     v} *)
 
 val doc_settings_of_preamble_options : t_preamble_options -> t_doc_settings
-
-
 
 (** {2 Cross-references} *)
 
@@ -165,7 +163,10 @@ val path_to_sec_node : t_path -> t_path
 val path_to_app_node : t_path -> t_path
 val path_to_par_node : t_path -> t_path
 val lvl_of_path : t_path -> int
+val string_of_ts_tag : Doc_types.ts_tag -> string
 val string_of_tr_id : Doc_types.tr_id -> string
+val string_of_tr_id_opt : Doc_types.tr_id option -> string
+val string_of_tu_tag_or_id : Doc_types.tu_tag_or_id -> string
 val string_of_path : t_doc_settings -> t_path -> string
 
 val string_of_ts_c_ref :
@@ -188,10 +189,10 @@ val label_of_path : t_doc_settings -> t_path -> string
 
 val node_of_tu_par : t_doc_settings -> int -> Doc_types.tu_par -> t_node
 
-val node_of_blk_itm :
+val node_of_tr_blk_itm :
   t_doc_settings -> t_path -> int -> Doc_types.tr_blk_itm -> t_node
 
-val node_of_dsp_line :
+val node_of_tr_dsp_line :
   t_doc_settings -> t_path -> int -> Doc_types.tr_dsp_line -> t_node
 
 (** {2 Repeat} *)
@@ -268,6 +269,14 @@ val reference_of_ts_nte_ref :
 
 (** {2 Options} *)
 
+type t_nmm_options = {
+  indent : int option;
+  width : int option;
+  tags : string option;
+  quiet : bool;
+  trim : bool;
+}
+
 type t_txt_options = {
   margin : int option;
   indent : int option;
@@ -276,6 +285,7 @@ type t_txt_options = {
   numbering : string option;
   allow_custom_numbering : bool option;
   tags : string option;
+  trim : bool;
 }
 
 type t_html_options = {
@@ -303,9 +313,11 @@ val exml_options_of_html_options : t_html_options -> t_exml_options
 val axml_options_of_html_options : t_html_options -> t_axml_options
 val axml_options_of_txt_options : t_txt_options -> t_axml_options
 val axml_options_of_exml_options : t_exml_options -> t_axml_options
+val axml_options_of_nmm_options : t_nmm_options -> t_axml_options
 
 (* for debugging *)
 
+val nmm_options_default : unit -> t_nmm_options
 val txt_options_default : unit -> t_txt_options
 val html_options_default : unit -> t_html_options
 val exml_options_default : unit -> t_exml_options
@@ -313,5 +325,5 @@ val axml_options_default : unit -> t_axml_options
 
 (* txt_lines *)
 
-val txt_units_of_txt_lines :
+val txt_units_of_ts_txt_lines :
   Doc_types.ts_txt_lines -> Doc_types.tu_txt_unit list

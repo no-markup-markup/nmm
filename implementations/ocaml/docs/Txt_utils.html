@@ -23,6 +23,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -39,15 +40,34 @@
 
 <pre><span id="MODULETxt_utils"><span class="keyword">module</span> Txt_utils</span>: <code class="code"><span class="keyword">sig</span></code> <a href="Txt_utils.html">..</a> <code class="code"><span class="keyword">end</span></code></pre><div class="info module top">
 <div class="info-desc">
-<p>A toolkit used by <a href="Compiler_of_doc.html"><code class="code"><span class="constructor">Compiler_of_doc</span></code></a> when compiling raw text, for
-    handling headers, text-decoration and line breaks. Relies on
+<p>A toolkit used by <a href="Compiler_of_doc.html#VALtxt_of_tr_doc"><code class="code"><span class="constructor">Compiler_of_doc</span>.txt_of_tr_doc</code></a> when compiling raw
+    text, for handling headers, text-decoration and line breaks. Relies on
     <a href="https://ocaml.org/p/uuseg/15.0.0/doc/uuseg/Uuseg/index.html">Uuseg</a> for
     utf8-segmentation.</p>
 </div>
 </div>
 <hr width="100%">
 
+<pre><span id="VALutf_8_length"><span class="keyword">val</span> <a href="code_VALTxt_utils.utf_8_length.html">utf_8_length</a></span> : <code class="type">string -&gt; int</code></pre>
+<pre><span id="VALline_break_gen"><span class="keyword">val</span> <a href="code_VALTxt_utils.line_break_gen.html">line_break_gen</a></span> : <code class="type">string list -&gt; int -&gt; string -&gt; string list</code></pre><div class="info ">
+<div class="info-desc">
+<p>Ideally, if <code class="code"><span class="constructor">String</span>.concat&nbsp;<span class="string">"&nbsp;"</span>&nbsp;(<span class="constructor">String</span>.split_on_char&nbsp;<span class="string">'\n'</span>&nbsp;s)</code> evaluates to <code class="code">t</code>,
+then <code class="code"><span class="constructor">String</span>.concat&nbsp;<span class="string">"&nbsp;"</span>&nbsp;(line_break_gen&nbsp;[&nbsp;<span class="string">"&nbsp;"</span>&nbsp;]&nbsp;line_length&nbsp;t)</code>
+should also evaluate to <code class="code">t</code>.</p>
+
+<p>Test of this property is included in <a href="Test.html#VALtest_with_nmm_file"><code class="code"><span class="constructor">Test</span>.test_with_nmm_file</code></a>.</p>
+</div>
+</div>
+
+<pre><span id="VALline_break"><span class="keyword">val</span> <a href="code_VALTxt_utils.line_break.html">line_break</a></span> : <code class="type">int -&gt; string -&gt; string list</code></pre><div class="info ">
+<div class="info-desc">
+<p><code class="code">line_break&nbsp;line_length&nbsp;s</code> evaluates to
+<code class="code">line_break_gen&nbsp;[&nbsp;<span class="string">"&nbsp;"</span>;&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;]&nbsp;line_length&nbsp;s</code></p>
+</div>
+</div>
+
 <pre><span id="VALindent_of_path"><span class="keyword">val</span> <a href="code_VALTxt_utils.indent_of_path.html">indent_of_path</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">Common_utils.t_doc_settings</a> -&gt; <a href="Common_utils.html#TYPEt_path">Common_utils.t_path</a> -&gt; int</code></pre>
+<pre><span id="VALpos_of_label"><span class="keyword">val</span> <a href="code_VALTxt_utils.pos_of_label.html">pos_of_label</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">Common_utils.t_doc_settings</a> -&gt; <a href="Common_utils.html#TYPEt_path">Common_utils.t_path</a> -&gt; int</code></pre>
 <pre><span id="VALinsert_label"><span class="keyword">val</span> <a href="code_VALTxt_utils.insert_label.html">insert_label</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">Common_utils.t_doc_settings</a> -&gt; <a href="Common_utils.html#TYPEt_path">Common_utils.t_path</a> -&gt; string -&gt; string</code></pre>
 <pre><span id="VALmake_string"><span class="keyword">val</span> <a href="code_VALTxt_utils.make_string.html">make_string</a></span> : <code class="type">int -&gt; string -&gt; string</code></pre>
 <pre><span id="VALlines_of_ts_title_opt"><span class="keyword">val</span> <a href="code_VALTxt_utils.lines_of_ts_title_opt.html">lines_of_ts_title_opt</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_doc_settings">Common_utils.t_doc_settings</a> -&gt; <a href="Doc_types.html#TYPEts_title">Doc_types.ts_title</a> option -&gt; string list</code></pre>

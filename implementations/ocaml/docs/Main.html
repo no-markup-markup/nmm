@@ -23,6 +23,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -103,8 +104,8 @@
 <pre><span id="VALdoc_of_axml"><span class="keyword">val</span> <a href="code_VALMain.doc_of_axml.html">doc_of_axml</a></span> : <code class="type">string -&gt; <a href="Doc_types.html#TYPEtr_doc">Doc_types.tr_doc</a></code></pre><div class="info ">
 <div class="info-desc">
 <p><code class="code">doc_of_axml&nbsp;<span class="string">"path/to/file"</span></code> evaluates to
-    <a href="Doc_of_axml.html#VALf_tr_doc_of_axml"><code class="code"><span class="constructor">Doc_of_axml</span>.f_tr_doc_of_axml</code></a><code class="code">&nbsp;(</code><a href="Xml_right.html#VALparse_file"><code class="code"><span class="constructor">Xml_right</span>.parse_file</code></a><code class="code">&nbsp;<span class="keyword">false</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"path/to/file"</span>)</code>.</p>
+    <a href="Doc_of_axml.html#VALf_tr_doc_of_axml"><code class="code"><span class="constructor">Doc_of_axml</span>.f_tr_doc_of_axml</code></a><code class="code">&nbsp;(</code><a href="Xml_right.html#VALparse_file"><code class="code"><span class="constructor">Xml_right</span>.parse_file</code></a>
+    <code class="code">&nbsp;<span class="keyword">false</span>&nbsp;<span class="string">"path/to/file"</span>)</code>.</p>
 
 <p><code class="code">doc_of_axml&nbsp;<span class="string">"-"</span></code> evaluates to
     <a href="Doc_of_axml.html#VALf_tr_doc_of_axml"><code class="code"><span class="constructor">Doc_of_axml</span>.f_tr_doc_of_axml</code></a><code class="code">&nbsp;(</code><a href="Xml_right.html#VALparse_stdin"><code class="code"><span class="constructor">Xml_right</span>.parse_stdin</code></a><code class="code">&nbsp;<span class="keyword">false</span>)</code>.</p>
@@ -180,4 +181,28 @@
 <pre><span id="VALvalidate_exml"><span class="keyword">val</span> <a href="code_VALMain.validate_exml.html">validate_exml</a></span> : <code class="type">Xml.xml -&gt; unit</code></pre>
 <pre><span id="VALvalidate_axml"><span class="keyword">val</span> <a href="code_VALMain.validate_axml.html">validate_axml</a></span> : <code class="type">Xml.xml -&gt; unit</code></pre>
 <pre><span id="VALvalidate_exml_file"><span class="keyword">val</span> <a href="code_VALMain.validate_exml_file.html">validate_exml_file</a></span> : <code class="type">string -&gt; unit</code></pre>
-<pre><span id="VALvalidate_axml_file"><span class="keyword">val</span> <a href="code_VALMain.validate_axml_file.html">validate_axml_file</a></span> : <code class="type">string -&gt; unit</code></pre></body></html>
+<pre><span id="VALvalidate_axml_file"><span class="keyword">val</span> <a href="code_VALMain.validate_axml_file.html">validate_axml_file</a></span> : <code class="type">string -&gt; unit</code></pre>
+<pre><span id="VALnmm_of_nmm"><span class="keyword">val</span> <a href="code_VALMain.nmm_of_nmm.html">nmm_of_nmm</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_nmm_options">Common_utils.t_nmm_options</a> -&gt; string -&gt; string</code></pre><div class="info ">
+<div class="info-desc">
+<p><code class="code">nmm_of_nmm&nbsp;options&nbsp;path</code> evaluates to a string representing a
+    version of the nmm-file located at <code class="code">path</code>, formatted according to <code class="code">options</code>.</p>
+
+<p>It calls <a href="Compiler_of_doc.html#VALnmm_of_tr_doc"><code class="code"><span class="constructor">Compiler_of_doc</span>.nmm_of_tr_doc</code></a>.</p>
+</div>
+</div>
+
+<pre><span id="VALnmm_of_axml"><span class="keyword">val</span> <a href="code_VALMain.nmm_of_axml.html">nmm_of_axml</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_nmm_options">Common_utils.t_nmm_options</a> -&gt; string -&gt; string</code></pre>
+<pre><span id="VALlegacy_axml_schema_string"><span class="keyword">val</span> <a href="code_VALMain.legacy_axml_schema_string.html">legacy_axml_schema_string</a></span> : <code class="type">unit -&gt; string</code></pre><div class="info ">
+<div class="info-desc">
+<p><code class="code">axml_schema_string&nbsp;()</code> evaluates to <a href="Axml_of_doc.html#VALlegacy_axml_schema"><code class="code"><span class="constructor">Axml_of_doc</span>.legacy_axml_schema</code></a><code class="code">&nbsp;()</code>.</p>
+</div>
+</div>
+
+<pre><span id="VALvalidate_legacy_axml"><span class="keyword">val</span> <a href="code_VALMain.validate_legacy_axml.html">validate_legacy_axml</a></span> : <code class="type">Xml.xml -&gt; unit</code></pre>
+<pre><span id="VALvalidate_legacy_axml_file"><span class="keyword">val</span> <a href="code_VALMain.validate_legacy_axml_file.html">validate_legacy_axml_file</a></span> : <code class="type">string -&gt; unit</code></pre>
+<pre><span id="VALlegacy_axml_of_nmm"><span class="keyword">val</span> <a href="code_VALMain.legacy_axml_of_nmm.html">legacy_axml_of_nmm</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_axml_options">Common_utils.t_axml_options</a> -&gt; string -&gt; string</code></pre>
+<pre><span id="VALtxt_of_legacy_axml"><span class="keyword">val</span> <a href="code_VALMain.txt_of_legacy_axml.html">txt_of_legacy_axml</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_txt_options">Common_utils.t_txt_options</a> -&gt; string -&gt; string</code></pre>
+<pre><span id="VALhtml_of_legacy_axml"><span class="keyword">val</span> <a href="code_VALMain.html_of_legacy_axml.html">html_of_legacy_axml</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_html_options">Common_utils.t_html_options</a> -&gt; string -&gt; string</code></pre>
+<pre><span id="VALinternal_css_of_legacy_axml"><span class="keyword">val</span> <a href="code_VALMain.internal_css_of_legacy_axml.html">internal_css_of_legacy_axml</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_html_options">Common_utils.t_html_options</a> -&gt; string -&gt; string</code></pre>
+<pre><span id="VALhtml_body_of_legacy_axml"><span class="keyword">val</span> <a href="code_VALMain.html_body_of_legacy_axml.html">html_body_of_legacy_axml</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_html_options">Common_utils.t_html_options</a> -&gt; string -&gt; string</code></pre>
+<pre><span id="VALexml_of_legacy_axml"><span class="keyword">val</span> <a href="code_VALMain.exml_of_legacy_axml.html">exml_of_legacy_axml</a></span> : <code class="type"><a href="Common_utils.html#TYPEt_exml_options">Common_utils.t_exml_options</a> -&gt; string -&gt; string</code></pre></body></html>

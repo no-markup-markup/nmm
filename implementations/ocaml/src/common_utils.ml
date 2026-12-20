@@ -42,6 +42,7 @@ type t_doc_settings = {
   auto_numbering : int -> int -> string;
   allow_custom_numbering : bool;
   nte_numbering : int -> string;
+  trim_lines : bool;
 }
 
 let lower_case_latin_letters : string array =
@@ -249,6 +250,7 @@ let doc_settings_default () : t_doc_settings =
     auto_numbering = auto_numbering_default;
     allow_custom_numbering = false;
     nte_numbering = nte_numbering_default;
+    trim_lines = false;
   }
 
 let doc_settings_of_ts_blks (doc_settings : t_doc_settings) (lvl : int)
@@ -314,27 +316,28 @@ type t_preamble_options = {
   nte_numbering : (int -> string) option;
 }
 
-let preamble_options_default () : t_preamble_options = {
-  doc_width = None;
-  left_margin = None;
-  title_indent = None;
-  author_indent = None;
-  date_indent = None;
-  abstract_indent = None;
-  refs_indent = None;
-  tab_length = None;
-  abstract_hdr = None;
-  refs_hdr = None;
-  endnotes_hdr = None;
-  ch_prefix = None;
-  sec_prefix = None;
-  app_prefix = None;
-  par_prefix = None;
-  expand_tag = None;
-  auto_numbering = None;
-  allow_custom_numbering = None;
-  nte_numbering = None;
-}
+let preamble_options_default () : t_preamble_options =
+  {
+    doc_width = None;
+    left_margin = None;
+    title_indent = None;
+    author_indent = None;
+    date_indent = None;
+    abstract_indent = None;
+    refs_indent = None;
+    tab_length = None;
+    abstract_hdr = None;
+    refs_hdr = None;
+    endnotes_hdr = None;
+    ch_prefix = None;
+    sec_prefix = None;
+    app_prefix = None;
+    par_prefix = None;
+    expand_tag = None;
+    auto_numbering = None;
+    allow_custom_numbering = None;
+    nte_numbering = None;
+  }
 
 let tag_value_of_string
     (expand_tag_old : Doc_types.ts_tag -> (string * string) option) (v : string)
@@ -561,7 +564,7 @@ let set_expand_tag (v : string) (options : t_preamble_options) :
     let old_expander =
       match options.expand_tag with
       | Some expander -> expander
-      | None -> (fun (tag : Doc_types.ts_tag) -> None)
+      | None -> fun (tag : Doc_types.ts_tag) -> None
     in
     { options with expand_tag = Some (tag_value_of_string old_expander v) }
   with _ ->
@@ -574,8 +577,7 @@ let set_expand_tag (v : string) (options : t_preamble_options) :
 
 let set_nte_numbering (v : string) (options : t_preamble_options) :
     t_preamble_options =
-  try
-    { options with nte_numbering = Some (nte_numbering_of_string v) }
+  try { options with nte_numbering = Some (nte_numbering_of_string v) }
   with _ ->
     let _ : unit =
       IO.print_warning
@@ -586,38 +588,38 @@ let set_nte_numbering (v : string) (options : t_preamble_options) :
 
 let set_auto_numbering (v : string) (options : t_preamble_options) :
     t_preamble_options =
-  try
-    { options with auto_numbering = Some (auto_numbering_of_string v) }
+  try { options with auto_numbering = Some (auto_numbering_of_string v) }
   with _ ->
     let _ : unit =
       IO.print_warning
         (String.concat ""
-           [ "WARNING: invalid auto-numbering value: ";
-              v; "; "; "ignoring it." ])
+           [
+             "WARNING: invalid auto-numbering value: "; v; "; "; "ignoring it.";
+           ])
     in
     options
 
 let set_allow_custom_numbering (v : string) (options : t_preamble_options) :
     t_preamble_options =
-  try
-    { options with allow_custom_numbering = Some (bool_of_string v) }
+  try { options with allow_custom_numbering = Some (bool_of_string v) }
   with _ ->
     let _ : unit =
       IO.print_warning
         (String.concat ""
-           [ "WARNING: invalid allow-custom-numbering value: ";
-             v; "; "; "ignoring it." ])
+           [
+             "WARNING: invalid allow-custom-numbering value: ";
+             v;
+             "; ";
+             "ignoring it.";
+           ])
     in
     options
 
-let string_list_of_ts_preamble (preamble : ts_preamble) : string list=
+let string_list_of_ts_preamble (preamble : ts_preamble) : string list =
   let map (preamble_line : ts_preamble_line) : string =
-    match preamble_line with
-    | Cs_preamble_line s -> s
+    match preamble_line with Cs_preamble_line s -> s
   in
-  match preamble with
-  | Cs_preamble (Cs_preamble_lines lst) -> List.map map lst
-
+  match preamble with Cs_preamble (Cs_preamble_lines lst) -> List.map map lst
 
 let preamble_options_of_ts_preamble (options : t_preamble_options)
     (preamble : Doc_types.ts_preamble) : t_preamble_options =
@@ -625,45 +627,48 @@ let preamble_options_of_ts_preamble (options : t_preamble_options)
       t_preamble_options =
     match str_list with
     | hd :: tl ->
-        if hd = "" then aux tl options else
-        let new_preamble_options : t_preamble_options =
-          match key_value_pair_of_string_opt hd with
-          | Some ("doc-width", v) -> set_doc_width v options
-          | Some ("left-margin", v) -> set_left_margin v options
-          | Some ("title-indent", v) -> set_title_indent v options
-          | Some ("author-indent", v) -> set_author_indent v options
-          | Some ("date-indent", v) -> set_date_indent v options
-          | Some ("abstract-indent", v) -> set_abstract_indent v options
-          | Some ("refs-indent", v) -> set_refs_indent v options
-          | Some ("tab-length", v) -> set_tab_length v options
-          | Some ("ch-prefix", v) -> set_ch_prefix v options
-          | Some ("sec-prefix", v) -> set_sec_prefix v options
-          | Some ("par-prefix", v) -> set_par_prefix v options
-          | Some ("abstract-hdr", v) -> set_abstract_hdr v options
-          | Some ("refs-hdr", v) -> set_refs_hdr v options
-          | Some ("endnotes-hdr", v) -> set_endnotes_hdr v options
-          | Some ("tag", v) -> set_expand_tag v options
-          | Some ("notes", v) -> set_nte_numbering v options
-          | Some ("auto-numbering", v) -> set_auto_numbering v options
-          | Some ("allow-custom-numbering", v) ->
-              set_allow_custom_numbering v options
-          | Some (_,_) | None ->
-              let _ : unit =
-                IO.print_warning
-                  (String.concat ""
-                     [ "WARNING: invalid preamble attribute: \'";
-                       hd; "\'; "; "ignoring it" ])
-              in
-              options
-        in
-        aux tl new_preamble_options
+        if hd = "" then aux tl options
+        else
+          let new_preamble_options : t_preamble_options =
+            match key_value_pair_of_string_opt hd with
+            | Some ("doc-width", v) -> set_doc_width v options
+            | Some ("left-margin", v) -> set_left_margin v options
+            | Some ("title-indent", v) -> set_title_indent v options
+            | Some ("author-indent", v) -> set_author_indent v options
+            | Some ("date-indent", v) -> set_date_indent v options
+            | Some ("abstract-indent", v) -> set_abstract_indent v options
+            | Some ("refs-indent", v) -> set_refs_indent v options
+            | Some ("tab-length", v) -> set_tab_length v options
+            | Some ("ch-prefix", v) -> set_ch_prefix v options
+            | Some ("sec-prefix", v) -> set_sec_prefix v options
+            | Some ("par-prefix", v) -> set_par_prefix v options
+            | Some ("abstract-hdr", v) -> set_abstract_hdr v options
+            | Some ("refs-hdr", v) -> set_refs_hdr v options
+            | Some ("endnotes-hdr", v) -> set_endnotes_hdr v options
+            | Some ("tag", v) -> set_expand_tag v options
+            | Some ("notes", v) -> set_nte_numbering v options
+            | Some ("auto-numbering", v) -> set_auto_numbering v options
+            | Some ("allow-custom-numbering", v) ->
+                set_allow_custom_numbering v options
+            | Some (_, _) | None ->
+                let _ : unit =
+                  IO.print_warning
+                    (String.concat ""
+                       [
+                         "WARNING: invalid preamble attribute: \'";
+                         hd;
+                         "\'; ";
+                         "ignoring it";
+                       ])
+                in
+                options
+          in
+          aux tl new_preamble_options
     | [] -> options
   in
   aux (string_list_of_ts_preamble preamble) options
 
-
-let preamble_options_of_tr_doc (doc : Doc_types.tr_doc)
-    : t_preamble_options =
+let preamble_options_of_tr_doc (doc : Doc_types.tr_doc) : t_preamble_options =
   match doc.fld_doc_preamble with
   | None -> preamble_options_default ()
   | Some preamble ->
@@ -672,69 +677,57 @@ let preamble_options_of_tr_doc (doc : Doc_types.tr_doc)
 let doc_settings_of_preamble_options (options : t_preamble_options) :
     t_doc_settings =
   let default = doc_settings_default () in
-  { default with
-    tab_length = (
-      match options.tab_length with
+  {
+    default with
+    tab_length =
+      (match options.tab_length with
       | Some value -> value
-      | None -> default.tab_length
-    );
-    abstract_hdr = (
-      match options.abstract_hdr with
+      | None -> default.tab_length);
+    abstract_hdr =
+      (match options.abstract_hdr with
       | Some value -> value
-      | None -> default.abstract_hdr
-    );
-    refs_hdr = (
-      match options.refs_hdr with
+      | None -> default.abstract_hdr);
+    refs_hdr =
+      (match options.refs_hdr with
       | Some value -> value
-      | None -> default.refs_hdr
-    );
-    endnotes_hdr = (
-      match options.endnotes_hdr with
+      | None -> default.refs_hdr);
+    endnotes_hdr =
+      (match options.endnotes_hdr with
       | Some value -> value
-      | None -> default.endnotes_hdr
-    );
-    ch_prefix = (
-      match options.ch_prefix with
+      | None -> default.endnotes_hdr);
+    ch_prefix =
+      (match options.ch_prefix with
       | Some value -> value
-      | None -> default.ch_prefix
-    );
-    sec_prefix = (
-      match options.sec_prefix with
+      | None -> default.ch_prefix);
+    sec_prefix =
+      (match options.sec_prefix with
       | Some value -> value
-      | None -> default.sec_prefix
-    );
-    app_prefix = (
-      match options.app_prefix with
+      | None -> default.sec_prefix);
+    app_prefix =
+      (match options.app_prefix with
       | Some value -> value
-      | None -> default.app_prefix
-    );
-    par_prefix = (
-      match options.par_prefix with
+      | None -> default.app_prefix);
+    par_prefix =
+      (match options.par_prefix with
       | Some value -> value
-      | None -> default.par_prefix
-    );
-    expand_tag = (
-      match options.expand_tag with
+      | None -> default.par_prefix);
+    expand_tag =
+      (match options.expand_tag with
       | Some value -> value
-      | None -> default.expand_tag
-    );
-    nte_numbering = (
-      match options.nte_numbering with
+      | None -> default.expand_tag);
+    nte_numbering =
+      (match options.nte_numbering with
       | Some value -> value
-      | None -> default.nte_numbering
-    );
-    auto_numbering = (
-      match options.auto_numbering with
+      | None -> default.nte_numbering);
+    auto_numbering =
+      (match options.auto_numbering with
       | Some value -> value
-      | None -> default.auto_numbering
-    );
-    allow_custom_numbering = (
-      match options.allow_custom_numbering with
+      | None -> default.auto_numbering);
+    allow_custom_numbering =
+      (match options.allow_custom_numbering with
       | Some value -> value
-      | None -> default.allow_custom_numbering
-    );
+      | None -> default.allow_custom_numbering);
   }
-
 
 (* cross-references *)
 
@@ -849,10 +842,9 @@ let path_from_common_ancestor (c_ref_loc : t_path) (id_loc : t_path) : t_path =
         | false -> List.rev rev_id_loc)
     | _, [] -> (
         match id_loc with
-        | hd :: _ -> [hd]
+        | hd :: _ -> [ hd ]
         | [] -> raise (Error "id_loc not expected to be an empty path"))
-    | [], _ ->
-        List.rev rev_id_loc
+    | [], _ -> List.rev rev_id_loc
   in
   aux rev_c_ref_loc rev_id_loc
 
@@ -1103,6 +1095,16 @@ let string_of_tr_id (id : Doc_types.tr_id) : string =
       String.concat ":" [ tag; name; string_of_tu_scope scope ]
   | Cs_tag tag, Cs_name name, None -> String.concat ":" [ tag; name ]
 
+let string_of_tr_id_opt (id_opt : Doc_types.tr_id option) : string =
+  match id_opt with None -> "" | Some id -> string_of_tr_id id
+
+let string_of_ts_tag (tag : ts_tag) : string = match tag with Cs_tag s -> s
+
+let string_of_tu_tag_or_id (tag_or_id : tu_tag_or_id) : string =
+  match tag_or_id with
+  | Cu_tag_or_id_id id -> string_of_tr_id id
+  | Cu_tag_or_id_tag tag -> string_of_ts_tag tag
+
 let rec string_of_ts_c_ref (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (c_ref_loc : t_path)
     (c_ref : Doc_types.ts_c_ref) : string =
@@ -1247,7 +1249,7 @@ let node_of_tu_par (doc_settings : t_doc_settings) (auto_nr : int) (p : tu_par)
   | Cu_par_rpt (Cs_par_rpt (id : tr_id)) -> PAR_NODE (PAR_AUTO auto_nr)
   | Cu_par_std (par : tr_par_std) -> node_of_tr_par_std doc_settings auto_nr par
 
-let node_of_blk_itm (doc_settings : t_doc_settings) (path : t_path)
+let node_of_tr_blk_itm (doc_settings : t_doc_settings) (path : t_path)
     (auto_nr : int) (a : Doc_types.tr_blk_itm) : t_node =
   match a.fld_blk_itm_lbl with
   | Cu_lbl_auto Cs_lbl_auto -> (
@@ -1281,8 +1283,8 @@ let node_of_blk_itm (doc_settings : t_doc_settings) (path : t_path)
               | None -> (
                   match tag with
                   | Cs_tag "BIB" -> ITM_NODE (ITM_BIB_CUSTOM s)
-                  | _ -> ITM_NODE (ITM_AUTO s))
-              | Some (_, tag) -> ITM_NODE (ITM_TAG_AUTO (tag, s)))
+                  | _ -> ITM_NODE (ITM_CUSTOM s))
+              | Some (_, tag) -> ITM_NODE (ITM_TAG_CUSTOM (tag, s)))
           | Cu_tag_or_id_id (id : tr_id) -> (
               match doc_settings.expand_tag id.fld_id_tag with
               | None -> (
@@ -1291,7 +1293,7 @@ let node_of_blk_itm (doc_settings : t_doc_settings) (path : t_path)
                   | _ -> ITM_NODE (ITM_CUSTOM s))
               | Some (_, tag) -> ITM_NODE (ITM_TAG_CUSTOM (tag, s)))))
 
-let node_of_dsp_line (doc_settings : t_doc_settings) (path : t_path)
+let node_of_tr_dsp_line (doc_settings : t_doc_settings) (path : t_path)
     (auto_nr : int) (a : Doc_types.tr_dsp_line) : t_node =
   match a.fld_dsp_line_lbl with
   | Some (Cu_lbl_auto Cs_lbl_auto) -> (
@@ -1314,20 +1316,20 @@ let node_of_dsp_line (doc_settings : t_doc_settings) (path : t_path)
 
 (* Repeat *)
 
-let txt_units_of_txt_line (txt_line : ts_txt_line) : tu_txt_unit list =
+let txt_units_of_ts_txt_line (txt_line : ts_txt_line) : tu_txt_unit list =
   match txt_line with
   | Cs_txt_line (Cs_txt_units txt_unit_list) -> txt_unit_list
 
-let txt_units_of_txt_lines (txt_lines : ts_txt_lines) : tu_txt_unit list =
+let txt_units_of_ts_txt_lines (txt_lines : ts_txt_lines) : tu_txt_unit list =
   let space : tu_txt_unit = Cu_txt_unit_wysiwyg (Cs_txt_unit_wysiwyg " ") in
   match txt_lines with
   | Cs_txt_lines txt_line_list ->
       let rec aux (lines : ts_txt_line list) (acc : tu_txt_unit list) =
         match (lines, acc) with
         | [], _ -> acc
-        | hd :: tl, [] -> aux tl (txt_units_of_txt_line hd)
+        | hd :: tl, [] -> aux tl (txt_units_of_ts_txt_line hd)
         | hd :: tl, _ ->
-            aux tl (List.concat [ acc; [ space ]; txt_units_of_txt_line hd ])
+            aux tl (List.concat [ acc; [ space ]; txt_units_of_ts_txt_line hd ])
       in
       aux txt_line_list []
 
@@ -1367,7 +1369,7 @@ let par_restated_of_tr_par (par : Doc_types.tr_par_std) : Doc_types.tr_par_std =
                                (List.concat
                                   [
                                     [ txt_unit; space; lpar ];
-                                    txt_units_of_txt_lines txt_lines;
+                                    txt_units_of_ts_txt_lines txt_lines;
                                     [ rpar; space; restated ];
                                   ]));
                         ]))))
@@ -1562,7 +1564,7 @@ let nte_table_of_ts_txt_lines (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (path : t_path) (nte_table : t_nte_table)
     (txt_lines : ts_txt_lines) : t_nte_table =
   nte_table_of_ts_txt_units doc_settings cref_table path nte_table
-    (Cs_txt_units (txt_units_of_txt_lines txt_lines))
+    (Cs_txt_units (txt_units_of_ts_txt_lines txt_lines))
 
 let nte_table_of_ts_blk_txt (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (path : t_path) (nte_table : t_nte_table)
@@ -1644,6 +1646,14 @@ let nte_table_of_ts_hdr_opt (doc_settings : t_doc_settings)
 
 (* options *)
 
+type t_nmm_options = {
+  indent : int option;
+  width : int option;
+  tags : string option;
+  quiet : bool;
+  trim : bool;
+}
+
 type t_txt_options = {
   margin : int option;
   indent : int option;
@@ -1652,6 +1662,7 @@ type t_txt_options = {
   numbering : string option;
   allow_custom_numbering : bool option;
   tags : string option;
+  trim : bool;
 }
 
 type t_html_options = {
@@ -1695,6 +1706,14 @@ let axml_options_of_exml_options (exml_options : t_exml_options) :
     t_axml_options =
   { tags = exml_options.tags }
 
+let axml_options_of_nmm_options (nmm_options : t_nmm_options) : t_axml_options =
+  { tags = nmm_options.tags }
+
+(* default options *)
+
+let nmm_options_default () : t_nmm_options =
+  { indent = None; width = None; tags = None; quiet = false; trim = false }
+
 let txt_options_default () : t_txt_options =
   {
     margin = None;
@@ -1704,6 +1723,7 @@ let txt_options_default () : t_txt_options =
     numbering = None;
     allow_custom_numbering = None;
     tags = None;
+    trim = false;
   }
 
 let html_options_default () : t_html_options =

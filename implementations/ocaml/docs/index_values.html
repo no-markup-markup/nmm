@@ -19,6 +19,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -46,6 +47,8 @@
     is an instance of <a href="specs/axml.dtd.txt">axml.dtd</a>.
 </div>
 </td></tr>
+<tr><td><a href="Axml_of_doc.html#VALaxml_of_legacy_axml">axml_of_legacy_axml</a> [<a href="Axml_of_doc.html">Axml_of_doc</a>]</td>
+<td></td></tr>
 <tr><td><a href="Main.html#VALaxml_of_nmm">axml_of_nmm</a> [<a href="Main.html">Main</a>]</td>
 <td><div class="info">
 <code class="code">axml_of_nmm&nbsp;path</code> evaluates to <code class="code">axml_of_doc&nbsp;(doc_of_nmm&nbsp;path)</code>.
@@ -64,11 +67,13 @@
 <td></td></tr>
 <tr><td><a href="Common_utils.html#VALaxml_options_of_html_options">axml_options_of_html_options</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td></td></tr>
+<tr><td><a href="Common_utils.html#VALaxml_options_of_nmm_options">axml_options_of_nmm_options</a> [<a href="Common_utils.html">Common_utils</a>]</td>
+<td></td></tr>
 <tr><td><a href="Common_utils.html#VALaxml_options_of_txt_options">axml_options_of_txt_options</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td></td></tr>
 <tr><td><a href="Axml_of_doc.html#VALaxml_schema">axml_schema</a> [<a href="Axml_of_doc.html">Axml_of_doc</a>]</td>
 <td><div class="info">
-<code class="code">axml_schema&nbsp;()</code> evaluates to a string-representation of
+<code class="code">axml_schema&nbsp;()</code> evaluates to a string representing
     <a href="specs/axml.dtd.txt">axml.dtd</a>.
 </div>
 </td></tr>
@@ -111,8 +116,8 @@
 <tr><td><a href="Main.html#VALdoc_of_axml">doc_of_axml</a> [<a href="Main.html">Main</a>]</td>
 <td><div class="info">
 <code class="code">doc_of_axml&nbsp;<span class="string">"path/to/file"</span></code> evaluates to
-    <a href="Doc_of_axml.html#VALf_tr_doc_of_axml"><code class="code"><span class="constructor">Doc_of_axml</span>.f_tr_doc_of_axml</code></a><code class="code">&nbsp;(</code><a href="Xml_right.html#VALparse_file"><code class="code"><span class="constructor">Xml_right</span>.parse_file</code></a><code class="code">&nbsp;<span class="keyword">false</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"path/to/file"</span>)</code>.
+    <a href="Doc_of_axml.html#VALf_tr_doc_of_axml"><code class="code"><span class="constructor">Doc_of_axml</span>.f_tr_doc_of_axml</code></a><code class="code">&nbsp;(</code><a href="Xml_right.html#VALparse_file"><code class="code"><span class="constructor">Xml_right</span>.parse_file</code></a>
+    <code class="code">&nbsp;<span class="keyword">false</span>&nbsp;<span class="string">"path/to/file"</span>)</code>.
 </div>
 </td></tr>
 <tr><td><a href="Main.html#VALdoc_of_nmm">doc_of_nmm</a> [<a href="Main.html">Main</a>]</td>
@@ -142,6 +147,8 @@ Same as <code class="code">doc_of_nmm_file</code>, except that it reads from the
 <td></td></tr>
 <tr><td><a href="Exml_utils.html#VALdoc_settings_of_exml_options">doc_settings_of_exml_options</a> [<a href="Exml_utils.html">Exml_utils</a>]</td>
 <td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALdoc_settings_of_nmm_options">doc_settings_of_nmm_options</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
 <tr><td><a href="Txt_utils.html#VALdoc_settings_of_options">doc_settings_of_options</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
 <td></td></tr>
 <tr><td><a href="Common_utils.html#VALdoc_settings_of_preamble_options">doc_settings_of_preamble_options</a> [<a href="Common_utils.html">Common_utils</a>]</td>
@@ -150,6 +157,8 @@ Same as <code class="code">doc_of_nmm_file</code>, except that it reads from the
 <td></td></tr>
 <tr><td align="left"><div>E</div></td></tr>
 <tr><td><a href="Main.html#VALexml_of_axml">exml_of_axml</a> [<a href="Main.html">Main</a>]</td>
+<td></td></tr>
+<tr><td><a href="Main.html#VALexml_of_legacy_axml">exml_of_legacy_axml</a> [<a href="Main.html">Main</a>]</td>
 <td></td></tr>
 <tr><td><a href="Main.html#VALexml_of_nmm">exml_of_nmm</a> [<a href="Main.html">Main</a>]</td>
 <td></td></tr>
@@ -192,6 +201,8 @@ If <code class="code">axml</code> is an object of the
 <tr><td align="left"><div>H</div></td></tr>
 <tr><td><a href="Main.html#VALhtml_body_of_axml">html_body_of_axml</a> [<a href="Main.html">Main</a>]</td>
 <td></td></tr>
+<tr><td><a href="Main.html#VALhtml_body_of_legacy_axml">html_body_of_legacy_axml</a> [<a href="Main.html">Main</a>]</td>
+<td></td></tr>
 <tr><td><a href="Main.html#VALhtml_body_of_nmm">html_body_of_nmm</a> [<a href="Main.html">Main</a>]</td>
 <td></td></tr>
 <tr><td><a href="Main.html#VALhtml_of_axml">html_of_axml</a> [<a href="Main.html">Main</a>]</td>
@@ -207,6 +218,8 @@ If <code class="code">axml</code> is an object of the
 </div>
 </td></tr>
 <tr><td><a href="Html_utils.html#VALhtml_of_exml">html_of_exml</a> [<a href="Html_utils.html">Html_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Main.html#VALhtml_of_legacy_axml">html_of_legacy_axml</a> [<a href="Main.html">Main</a>]</td>
 <td></td></tr>
 <tr><td><a href="Main.html#VALhtml_of_nmm">html_of_nmm</a> [<a href="Main.html">Main</a>]</td>
 <td><div class="info">
@@ -225,6 +238,8 @@ If <code class="code">axml</code> is an object of the
 <td></td></tr>
 <tr><td><a href="Html_utils.html#VALinternal_css_of_file">internal_css_of_file</a> [<a href="Html_utils.html">Html_utils</a>]</td>
 <td></td></tr>
+<tr><td><a href="Main.html#VALinternal_css_of_legacy_axml">internal_css_of_legacy_axml</a> [<a href="Main.html">Main</a>]</td>
+<td></td></tr>
 <tr><td><a href="Main.html#VALinternal_css_of_nmm">internal_css_of_nmm</a> [<a href="Main.html">Main</a>]</td>
 <td></td></tr>
 <tr><td align="left"><div>L</div></td></tr>
@@ -234,8 +249,36 @@ If <code class="code">axml</code> is an object of the
 <td></td></tr>
 <tr><td><a href="Txt_utils.html#VALleft_margin_of_margin_labels">left_margin_of_margin_labels</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
 <td></td></tr>
+<tr><td><a href="Axml_of_doc.html#VALlegacy_axml_of_axml">legacy_axml_of_axml</a> [<a href="Axml_of_doc.html">Axml_of_doc</a>]</td>
+<td></td></tr>
+<tr><td><a href="Main.html#VALlegacy_axml_of_nmm">legacy_axml_of_nmm</a> [<a href="Main.html">Main</a>]</td>
+<td></td></tr>
+<tr><td><a href="Axml_of_doc.html#VALlegacy_axml_schema">legacy_axml_schema</a> [<a href="Axml_of_doc.html">Axml_of_doc</a>]</td>
+<td><div class="info">
+<code class="code">legacy_axml_schema&nbsp;()</code> evaluates to a string representing
+    <a href="specs/legacy_axml.dtd.txt">legacy_axml.dtd</a>.
+</div>
+</td></tr>
+<tr><td><a href="Main.html#VALlegacy_axml_schema_string">legacy_axml_schema_string</a> [<a href="Main.html">Main</a>]</td>
+<td><div class="info">
+<code class="code">axml_schema_string&nbsp;()</code> evaluates to <a href="Axml_of_doc.html#VALlegacy_axml_schema"><code class="code"><span class="constructor">Axml_of_doc</span>.legacy_axml_schema</code></a><code class="code">&nbsp;()</code>.
+</div>
+</td></tr>
 <tr><td><a href="Nmm_lexer.html#VALlexer_env">lexer_env</a> [<a href="Nmm_lexer.html">Nmm_lexer</a>]</td>
 <td></td></tr>
+<tr><td><a href="Txt_utils.html#VALline_break">line_break</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td><div class="info">
+<code class="code">line_break&nbsp;line_length&nbsp;s</code> evaluates to
+<code class="code">line_break_gen&nbsp;[&nbsp;<span class="string">"&nbsp;"</span>;&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;]&nbsp;line_length&nbsp;s</code>
+</div>
+</td></tr>
+<tr><td><a href="Txt_utils.html#VALline_break_gen">line_break_gen</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td><div class="info">
+Ideally, if <code class="code"><span class="constructor">String</span>.concat&nbsp;<span class="string">"&nbsp;"</span>&nbsp;(<span class="constructor">String</span>.split_on_char&nbsp;<span class="string">'\n'</span>&nbsp;s)</code> evaluates to <code class="code">t</code>,
+then <code class="code"><span class="constructor">String</span>.concat&nbsp;<span class="string">"&nbsp;"</span>&nbsp;(line_break_gen&nbsp;[&nbsp;<span class="string">"&nbsp;"</span>&nbsp;]&nbsp;line_length&nbsp;t)</code>
+should also evaluate to <code class="code">t</code>.
+</div>
+</td></tr>
 <tr><td><a href="Nmm_lexer.html#VALline_of_lexbuf">line_of_lexbuf</a> [<a href="Nmm_lexer.html">Nmm_lexer</a>]</td>
 <td></td></tr>
 <tr><td><a href="Xml_right_lexer.html#VALline_of_lexbuf">line_of_lexbuf</a> [<a href="Xml_right_lexer.html">Xml_right_lexer</a>]</td>
@@ -281,9 +324,49 @@ For determining the size of the left margin.
 <tr><td><a href="Txt_utils.html#VALmax_length_of_margin_labels">max_length_of_margin_labels</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
 <td></td></tr>
 <tr><td align="left"><div>N</div></td></tr>
-<tr><td><a href="Common_utils.html#VALnode_of_blk_itm">node_of_blk_itm</a> [<a href="Common_utils.html">Common_utils</a>]</td>
+<tr><td><a href="Nmm_utils.html#VALnmm_indent_of_path">nmm_indent_of_path</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
 <td></td></tr>
-<tr><td><a href="Common_utils.html#VALnode_of_dsp_line">node_of_dsp_line</a> [<a href="Common_utils.html">Common_utils</a>]</td>
+<tr><td><a href="Nmm_utils.html#VALnmm_insert_label">nmm_insert_label</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALnmm_lines_of_tr_dsp_line">nmm_lines_of_tr_dsp_line</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALnmm_lines_of_ts_authors_opt">nmm_lines_of_ts_authors_opt</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALnmm_lines_of_ts_blk_qtn">nmm_lines_of_ts_blk_qtn</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALnmm_lines_of_ts_blk_txt">nmm_lines_of_ts_blk_txt</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALnmm_lines_of_ts_blk_vrb">nmm_lines_of_ts_blk_vrb</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALnmm_lines_of_ts_hdr_opt">nmm_lines_of_ts_hdr_opt</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALnmm_lines_of_ts_preamble_opt">nmm_lines_of_ts_preamble_opt</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALnmm_lines_of_ts_title_opt">nmm_lines_of_ts_title_opt</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALnmm_lines_of_tu_date_opt">nmm_lines_of_tu_date_opt</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Main.html#VALnmm_of_axml">nmm_of_axml</a> [<a href="Main.html">Main</a>]</td>
+<td></td></tr>
+<tr><td><a href="Main.html#VALnmm_of_nmm">nmm_of_nmm</a> [<a href="Main.html">Main</a>]</td>
+<td><div class="info">
+<code class="code">nmm_of_nmm&nbsp;options&nbsp;path</code> evaluates to a string representing a
+    version of the nmm-file located at <code class="code">path</code>, formatted according to <code class="code">options</code>.
+</div>
+</td></tr>
+<tr><td><a href="Compiler_of_doc.html#VALnmm_of_tr_doc">nmm_of_tr_doc</a> [<a href="Compiler_of_doc.html">Compiler_of_doc</a>]</td>
+<td><div class="info">
+<code class="code">nmm_of_tr_doc&nbsp;options&nbsp;doc</code> evaluates to string representing nmm
+    source-code, formatted according to <code class="code">options</code>.
+</div>
+</td></tr>
+<tr><td><a href="Common_utils.html#VALnmm_options_default">nmm_options_default</a> [<a href="Common_utils.html">Common_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Nmm_utils.html#VALnmm_pos_of_label">nmm_pos_of_label</a> [<a href="Nmm_utils.html">Nmm_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Common_utils.html#VALnode_of_tr_blk_itm">node_of_tr_blk_itm</a> [<a href="Common_utils.html">Common_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Common_utils.html#VALnode_of_tr_dsp_line">node_of_tr_dsp_line</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td></td></tr>
 <tr><td><a href="Common_utils.html#VALnode_of_tu_par">node_of_tu_par</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td></td></tr>
@@ -341,6 +424,8 @@ Replaces forbidden pcdata-characters (<code class="code"><span class="string">"&
     with subsitutes (<code class="code"><span class="string">"&amp;amp;"</span>&nbsp;<span class="string">"&amp;lt;"</span>&nbsp;<span class="string">"&amp;gt;"</span>&nbsp;<span class="string">"&amp;apos;"</span>&nbsp;<span class="string">"&amp;quot;"</span></code>).
 </div>
 </td></tr>
+<tr><td><a href="Txt_utils.html#VALpos_of_label">pos_of_label</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
+<td></td></tr>
 <tr><td><a href="Common_utils.html#VALpreamble_options_default">preamble_options_default</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td></td></tr>
 <tr><td><a href="Common_utils.html#VALpreamble_options_of_tr_doc">preamble_options_of_tr_doc</a> [<a href="Common_utils.html">Common_utils</a>]</td>
@@ -363,6 +448,8 @@ Replaces substitutes in a string with forbidden pcdata-characters.
 <td></td></tr>
 <tr><td><a href="Common_utils.html#VALstring_of_tr_id">string_of_tr_id</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td></td></tr>
+<tr><td><a href="Common_utils.html#VALstring_of_tr_id_opt">string_of_tr_id_opt</a> [<a href="Common_utils.html">Common_utils</a>]</td>
+<td></td></tr>
 <tr><td><a href="Common_utils.html#VALstring_of_ts_c_ref">string_of_ts_c_ref</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td><div class="info">
 <code class="code">string_of_ts_c_ref&nbsp;doc_settings&nbsp;cref_table&nbsp;path&nbsp;c_ref</code> attempts to match
@@ -375,10 +462,16 @@ Replaces substitutes in a string with forbidden pcdata-characters.
 <td></td></tr>
 <tr><td><a href="Common_utils.html#VALstring_of_ts_nte_ref">string_of_ts_nte_ref</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td></td></tr>
+<tr><td><a href="Common_utils.html#VALstring_of_ts_tag">string_of_ts_tag</a> [<a href="Common_utils.html">Common_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Common_utils.html#VALstring_of_tu_tag_or_id">string_of_tu_tag_or_id</a> [<a href="Common_utils.html">Common_utils</a>]</td>
+<td></td></tr>
 <tr><td align="left"><div>T</div></td></tr>
 <tr><td><a href="Tags.html#VALtag_blk_itm_of_path_opt">tag_blk_itm_of_path_opt</a> [<a href="Tags.html">Tags</a>]</td>
 <td></td></tr>
 <tr><td><a href="Test.html#VALtest_with_axml_file">test_with_axml_file</a> [<a href="Test.html">Test</a>]</td>
+<td></td></tr>
+<tr><td><a href="Test.html#VALtest_with_legacy_axml_file">test_with_legacy_axml_file</a> [<a href="Test.html">Test</a>]</td>
 <td></td></tr>
 <tr><td><a href="Test.html#VALtest_with_nmm_file">test_with_nmm_file</a> [<a href="Test.html">Test</a>]</td>
 <td></td></tr>
@@ -411,6 +504,8 @@ Replaces substitutes in a string with forbidden pcdata-characters.
 <code class="code">txt_of_doc&nbsp;doc</code> evaluates to <a href="Compiler_of_doc.html#VALtxt_of_tr_doc"><code class="code"><span class="constructor">Compiler_of_doc</span>.txt_of_tr_doc</code></a><code class="code">&nbsp;doc</code>.
 </div>
 </td></tr>
+<tr><td><a href="Main.html#VALtxt_of_legacy_axml">txt_of_legacy_axml</a> [<a href="Main.html">Main</a>]</td>
+<td></td></tr>
 <tr><td><a href="Main.html#VALtxt_of_nmm">txt_of_nmm</a> [<a href="Main.html">Main</a>]</td>
 <td><div class="info">
 <code class="code">txt_of_nmm&nbsp;options&nbsp;path</code> evaluate to
@@ -424,10 +519,12 @@ Implements the raw text semantics for no-markup-markup.
 </td></tr>
 <tr><td><a href="Common_utils.html#VALtxt_options_default">txt_options_default</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td></td></tr>
-<tr><td><a href="Common_utils.html#VALtxt_units_of_txt_lines">txt_units_of_txt_lines</a> [<a href="Common_utils.html">Common_utils</a>]</td>
+<tr><td><a href="Common_utils.html#VALtxt_units_of_ts_txt_lines">txt_units_of_ts_txt_lines</a> [<a href="Common_utils.html">Common_utils</a>]</td>
 <td></td></tr>
 <tr><td align="left"><div>U</div></td></tr>
 <tr><td><a href="Common_utils.html#VALutc_timezone">utc_timezone</a> [<a href="Common_utils.html">Common_utils</a>]</td>
+<td></td></tr>
+<tr><td><a href="Txt_utils.html#VALutf_8_length">utf_8_length</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
 <td></td></tr>
 <tr><td align="left"><div>V</div></td></tr>
 <tr><td><a href="Main.html#VALvalidate_axml">validate_axml</a> [<a href="Main.html">Main</a>]</td>
@@ -437,6 +534,10 @@ Implements the raw text semantics for no-markup-markup.
 <tr><td><a href="Main.html#VALvalidate_exml">validate_exml</a> [<a href="Main.html">Main</a>]</td>
 <td></td></tr>
 <tr><td><a href="Main.html#VALvalidate_exml_file">validate_exml_file</a> [<a href="Main.html">Main</a>]</td>
+<td></td></tr>
+<tr><td><a href="Main.html#VALvalidate_legacy_axml">validate_legacy_axml</a> [<a href="Main.html">Main</a>]</td>
+<td></td></tr>
+<tr><td><a href="Main.html#VALvalidate_legacy_axml_file">validate_legacy_axml_file</a> [<a href="Main.html">Main</a>]</td>
 <td></td></tr>
 <tr><td><a href="Main.html#VALvalidate_xml">validate_xml</a> [<a href="Main.html">Main</a>]</td>
 <td><div class="info">

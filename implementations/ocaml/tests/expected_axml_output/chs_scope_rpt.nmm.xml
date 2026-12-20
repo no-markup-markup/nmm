@@ -23,7 +23,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This section is called ‘SEC:one’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This section is called ‘SEC</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -46,7 +52,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This paragraph is called ‘PAR:one’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This paragraph is called ‘PAR</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -71,36 +83,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This item is called ‘ITM:one’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This item is called ‘ITM</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
-</cs_txt_units>
-</cs_txt_line>
-</cs_txt_lines>
-</cs_blk_txt>
-</cu_blk_txt>
-</cs_blks>
-</cr_blk_itm>
-</cu_blk_itm>
-<cu_blk_itm>
-<cr_blk_itm>
-<cu_lbl_auto>
-<cs_lbl_auto/>
-</cu_lbl_auto>
-<cu_tag_or_id_id>
-<cr_id>
-<cs_tag>ITM</cs_tag>
-<cs_name>one</cs_name>
-<cu_scope_par/>
-</cr_id>
-</cu_tag_or_id_id>
-<cs_blks>
-<cu_blk_txt>
-<cs_blk_txt>
-<cs_txt_lines>
-<cs_txt_line>
-<cs_txt_units>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This item is called ‘ITM:one:PAR’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -129,7 +118,48 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This item is also called ‘ITM:one:PAR’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This item is called ‘ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:PAR’</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+</cs_txt_units>
+</cs_txt_line>
+</cs_txt_lines>
+</cs_blk_txt>
+</cu_blk_txt>
+</cs_blks>
+</cr_blk_itm>
+</cu_blk_itm>
+<cu_blk_itm>
+<cr_blk_itm>
+<cu_lbl_auto>
+<cs_lbl_auto/>
+</cu_lbl_auto>
+<cu_tag_or_id_id>
+<cr_id>
+<cs_tag>ITM</cs_tag>
+<cs_name>one</cs_name>
+<cu_scope_par/>
+</cr_id>
+</cu_tag_or_id_id>
+<cs_blks>
+<cu_blk_txt>
+<cs_blk_txt>
+<cs_txt_lines>
+<cs_txt_line>
+<cs_txt_units>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This item is also called ‘ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:PAR’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -158,7 +188,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This item is called ‘ITM:one:SEC’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This item is called ‘ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -177,7 +213,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -209,7 +251,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one:PAR]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:PAR]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -242,7 +290,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -285,7 +339,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This paragraph is called ‘PAR:one:SEC’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This paragraph is called ‘PAR</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -311,7 +371,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This paragraph is called ‘DEF:one:SEC’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This paragraph is called ‘DEF</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -347,7 +413,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -382,7 +454,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one:PAR]’ ↦ </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:PAR]’ ↦ </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -415,7 +493,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one:SEC]’ ↦ </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC]’ ↦ </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -448,7 +532,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[PAR:one]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[PAR</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -483,7 +573,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[PAR:one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[PAR</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -519,7 +615,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[DEF:one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[DEF</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -561,7 +663,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This section is called ‘SEC:two’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This section is called ‘SEC</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>two’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -584,7 +692,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This paragraph is called ‘PAR:one’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This paragraph is called ‘PAR</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -609,7 +723,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This item is called ‘ITM:one’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This item is called ‘ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -638,7 +758,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This item is called ‘ITM:one:PAR’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This item is called ‘ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:PAR’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -667,7 +793,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This item is called ‘ITM:one:SEC’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This item is called ‘ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -686,7 +818,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -718,7 +856,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one:PAR]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:PAR]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -751,7 +895,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -794,7 +944,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This paragraph is called ‘PAR:one:SEC’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This paragraph is called ‘PAR</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -820,7 +976,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>This paragraph is called ‘DEF:one:SEC’</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>This paragraph is called ‘DEF</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC’</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -856,7 +1018,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -891,7 +1059,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one:PAR]’ ↦ </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:PAR]’ ↦ </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -924,7 +1098,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[ITM:one:SEC]’ ↦ </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC]’ ↦ </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -957,7 +1137,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[PAR:one]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[PAR</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -992,7 +1178,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[PAR:one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[PAR</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -1028,7 +1220,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘[DEF:one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘[DEF</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>one:SEC]’ ↦ ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>

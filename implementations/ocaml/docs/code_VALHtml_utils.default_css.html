@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -35,6 +36,7 @@
   line-height : 150%;
   width       : 80ch;
   margin      : auto;
+  text-align  : justify;
 }
 
 /* overriding defaults for html elements &lt;em&gt;, &lt;a&gt;, and &lt;pre&gt;: */
@@ -48,7 +50,7 @@
   text-decoration : none;
 }
 
-.vrb_line {
+.vrb_line, .dsp_line_main {
   margin : 0;
 }
 
@@ -64,11 +66,13 @@
 }
 
 .doc.pars .title {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span>
+  ^ margin_left ^ <span class="string">";
 }
 
 .doc.secs .title {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span> ^ margin_left
+  ^ <span class="string">";
 }
 
 .doc.chs .title {
@@ -91,22 +95,26 @@
 }
 
 .doc.pars .authors {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span>
+  ^ margin_left ^ <span class="string">";
 }
 
 .doc.secs .authors {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span> ^ margin_left
+  ^ <span class="string">";
 }
 
 /************ DATE ******************/
 
 
 .doc.pars .date {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span>
+  ^ margin_left ^ <span class="string">";
 }
 
 .doc.secs .date {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span> ^ margin_left
+  ^ <span class="string">";
 }
 
 /************ ABSTRACT ******************/
@@ -120,11 +128,13 @@
 }
 
 .doc.pars .abstract {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span>
+  ^ margin_left ^ <span class="string">";
 }
 
 .doc.secs .abstract {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span> ^ margin_left
+  ^ <span class="string">";
 }
 
 .abstract_hdr {
@@ -142,11 +152,13 @@
 }
 
 .doc.pars .refs {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span>
+  ^ margin_left ^ <span class="string">";
 }
 
 .doc.secs .refs {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span> ^ margin_left
+  ^ <span class="string">";
 }
 
 .doc.chs .refs {
@@ -217,7 +229,9 @@
 
 .sec_hdr {
   margin-top     : 0;
-  margin-left    : "</span> ^ margin_left ^ <span class="string">";
+  margin-left    : "</span>
+  ^ margin_left
+  ^ <span class="string">";
   font-size      : 150%;
   line-height    : 130%;
   bookmark-label : attr(bookmark) \"  \" content();
@@ -253,7 +267,9 @@
 }
 
 .par_main {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span>
+  ^ margin_left
+  ^ <span class="string">";
 }
 
 
@@ -276,7 +292,9 @@
 }
 
 .sec_main &gt; .blk {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span>
+  ^ margin_left
+  ^ <span class="string">";
 }
 
 .blk.txt {
@@ -289,7 +307,9 @@
 }
 
 .blk_blt_main {
-  margin-left : "</span> ^ tab_length ^ <span class="string">";
+  margin-left : "</span>
+  ^ tab_length
+  ^ <span class="string">";
 }
 
 .blk_itm_lbl {
@@ -297,7 +317,13 @@
 }
 
 .blk_itm_main {
-  margin-left : "</span> ^ tab_length ^ <span class="string">";
+  margin-left : "</span>
+  ^ tab_length
+  ^ <span class="string">";
+}
+
+.blk.dsp {
+  text-align : start;
 }
 
 .dsp_line_lbl {
@@ -305,14 +331,18 @@
 }
 
 .dsp_line_main {
-  margin-left : "</span> ^ tab_length ^ <span class="string">";
+  margin-left : "</span>
+  ^ tab_length
+  ^ <span class="string">";
   white-space : pre;
 }
 
 .blk.qtn {
   hyphens     : auto;
   white-space : pre-wrap;
-  margin-left : "</span> ^ tab_length ^ <span class="string">";
+  margin-left : "</span>
+  ^ tab_length
+  ^ <span class="string">";
 }
 
 /******** ENDNOTES/FOOTNOTES ************/
@@ -330,7 +360,9 @@
 }
 
 .sec_endnotes, .par_endnotes {
-  margin-left : "</span> ^ margin_left ^ <span class="string">";
+  margin-left : "</span>
+  ^ margin_left
+  ^ <span class="string">";
 }
 
 .blk_nte_lbl {
@@ -338,7 +370,9 @@
 }
 
 .blk_nte_main {
-  margin-left : "</span> ^ tab_length ^ <span class="string">";
+  margin-left : "</span>
+  ^ tab_length
+  ^ <span class="string">";
 }
 
 /*************** BIB ********************/

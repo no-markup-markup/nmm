@@ -20,5 +20,3 @@ val doc_of_nmm_string : bool -> string -> Doc_types.tr_doc
 
 val doc_of_nmm_stdin : bool -> Doc_types.tr_doc
 (** Same as [doc_of_nmm_file], except that it reads from standard input. *)
-
-

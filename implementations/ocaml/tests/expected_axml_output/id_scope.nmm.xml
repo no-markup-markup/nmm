@@ -118,7 +118,13 @@
 <cs_txt_unit_wysiwyg>This means that the ID has </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>paragraph scope</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>paragraph scope</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>: one may only</cs_txt_unit_wysiwyg>
@@ -175,7 +181,13 @@
 </cs_txt_unit_c_ref>
 </cu_txt_unit_c_ref>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg> is ‘[PAR:intro]’ and thus has no scope-defining</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg> is ‘</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>[</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>PAR:intro]’ and thus has no scope-defining</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -198,7 +210,13 @@
 <cs_txt_unit_wysiwyg> has </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>global scope</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>global scope</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>: it may be</cs_txt_unit_wysiwyg>
@@ -335,7 +353,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>global scope</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>global scope</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>---the default</cs_txt_unit_wysiwyg>
@@ -374,7 +398,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>chapter scope</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>chapter scope</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>---suffix ‘:CH’;</cs_txt_unit_wysiwyg>
@@ -399,13 +429,31 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>section scope</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>section scope</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>---suffix ‘:SEC’; equivalently </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>appendix scope</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>appendix</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>scope</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>---suffix ‘:APP’;</cs_txt_unit_wysiwyg>
@@ -430,7 +478,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>paragraph scope</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>paragraph scope</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>---suffix ‘:PAR’.</cs_txt_unit_wysiwyg>

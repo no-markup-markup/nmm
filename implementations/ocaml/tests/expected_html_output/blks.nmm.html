@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="nmm-ocaml v.17">
 <title>untitled</title>
 
 <style>
@@ -14,6 +15,7 @@
   line-height : 150%;
   width       : 80ch;
   margin      : auto;
+  text-align  : justify;
 }
 
 /* overriding defaults for html elements <em>, <a>, and <pre>: */
@@ -27,7 +29,7 @@
   text-decoration : none;
 }
 
-.vrb_line {
+.vrb_line, .dsp_line_main {
   margin : 0;
 }
 
@@ -279,6 +281,10 @@
   margin-left : 6ch;
 }
 
+.blk.dsp {
+  text-align : start;
+}
+
 .dsp_line_lbl {
   float : left;
 }
@@ -465,15 +471,15 @@
 <div class="DSP dsp_line" id="DSP_one">
 <div class="dsp_line_lbl">(1)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">automatically labeled (and named),</div>
+<pre class="dsp_line_main">automatically labeled (and named),</pre>
 </div>
 <div class="DSP dsp_line" id="DSP_two">
 <div class="dsp_line_lbl">(+)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">custom labeled (and named), or,</div>
+<pre class="dsp_line_main">custom labeled (and named), or,</pre>
 </div>
 <div class="dsp_line">
-<div class="dsp_line_main">unlike <a class="txt_unit_c_ref" href="#DSP_one">(1)</a> above, unlabeled.</div>
+<pre class="dsp_line_main">unlike <a class="txt_unit_c_ref" href="#DSP_one">(1)</a> above, unlabeled.</pre>
 </div>
 </div>
 </div>

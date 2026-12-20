@@ -1,0 +1,11 @@
+Notes without ID:s can be used as comments.
+
+It can also be used for commenting out an item block or a displayed
+line, and adding a versions such as (a) and (b) below.
+
+(a)   New item.
+
+(b)   New displayed line.
+
+In the case of the latter, however, the ID must be removed to yield
+a syntactically valid note.

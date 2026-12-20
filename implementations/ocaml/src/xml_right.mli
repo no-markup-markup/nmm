@@ -33,7 +33,11 @@ val to_string_fmt : Xml.xml -> string
 
 (** Ideally, if [xml] is an object of type [Xml.xml], both
     [parse_string print_tokens (to_string xml)] and
-    [parse_string print_tokens (to_string_fmt xml)] should evaluate to [xml]. *)
+    [parse_string print_tokens (to_string_fmt xml)] should evaluate to [xml].
+
+    Test of this property is included in {!val:Test.test_with_nmm_file},
+    {!val:Test.test_with_axml_file}, and {!val:Test.test_with_legacy_axml_file}.
+*)
 
 (** {2 PCDATA} *)
 

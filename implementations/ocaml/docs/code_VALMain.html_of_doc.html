@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -26,8 +27,8 @@
 <link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Main.html_of_doc</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> html_of_doc (options : <span class="constructor">Common_utils</span>.t_html_options)
-    (doc : <span class="constructor">Doc_types</span>.tr_doc) : string =
+<code class="code"><span class="keyword">let</span> html_of_doc (options : <span class="constructor">Common_utils</span>.t_html_options) (doc : <span class="constructor">Doc_types</span>.tr_doc)
+    : string =
   <span class="keyword">try</span>
     <span class="keyword">let</span> body : string = html_body_of_doc options doc <span class="keyword">in</span>
     <span class="keyword">let</span> title : string =
@@ -48,17 +49,12 @@
           <span class="constructor">String</span>.concat <span class="string">"\n"</span> (<span class="constructor">List</span>.map map author_list)
     <span class="keyword">in</span>
     <span class="keyword">let</span> lang_code : string =
-      <span class="keyword">match</span> options.lang <span class="keyword">with</span>
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> <span class="string">"en"</span>
-      <span class="keywordsign">|</span> <span class="constructor">Some</span> s <span class="keywordsign">-&gt;</span> s
+      <span class="keyword">match</span> options.lang <span class="keyword">with</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> <span class="string">"en"</span> <span class="keywordsign">|</span> <span class="constructor">Some</span> s <span class="keywordsign">-&gt;</span> s
     <span class="keyword">in</span>
     <span class="keyword">let</span> lang_attr : string = <span class="string">" lang=\""</span> ^ lang_code ^ <span class="string">"\""</span> <span class="keyword">in</span>
     <span class="keyword">let</span> internal_css : string =
-      <span class="constructor">String</span>.concat <span class="string">"\n"</span> [
-        <span class="string">"&lt;style&gt;"</span>;
-        internal_css_of_doc options doc;
-        <span class="string">"&lt;/style&gt;"</span>;
-      ]
+      <span class="constructor">String</span>.concat <span class="string">"\n"</span>
+        [ <span class="string">"&lt;style&gt;"</span>; internal_css_of_doc options doc; <span class="string">"&lt;/style&gt;"</span> ]
     <span class="keyword">in</span>
     <span class="keyword">let</span> external_css : string =
       <span class="keyword">let</span> map (uri : string) : string =
@@ -66,12 +62,14 @@
       <span class="keyword">in</span>
       <span class="constructor">String</span>.concat <span class="string">"\n"</span> (<span class="constructor">List</span>.map map options.external_css)
     <span class="keyword">in</span>
-    <span class="constructor">String</span>.concat <span class="string">"\n"</span> [
-      <span class="string">"&lt;!DOCTYPE html&gt;"</span>; 
-      <span class="string">"&lt;html"</span> ^ lang_attr ^ <span class="string">"&gt;"</span>;
+    <span class="constructor">String</span>.concat <span class="string">"\n"</span>
+      [
+        <span class="string">"&lt;!DOCTYPE html&gt;"</span>;
+        <span class="string">"&lt;html"</span> ^ lang_attr ^ <span class="string">"&gt;"</span>;
         <span class="string">"&lt;head&gt;"</span>;
         <span class="string">"&lt;meta charset=\"UTF-8\"&gt;"</span>;
         <span class="string">"&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;"</span>;
+        <span class="string">"&lt;meta name=\"generator\" content=\"nmm-ocaml v."</span> ^ version () ^ <span class="string">"\"&gt;"</span>;
         title;
         authors;
         internal_css;
@@ -80,8 +78,8 @@
         <span class="string">"&lt;body&gt;"</span>;
         body;
         <span class="string">"&lt;/body&gt;"</span>;
-      <span class="string">"&lt;/html&gt;"</span>;
-    ]
+        <span class="string">"&lt;/html&gt;"</span>;
+      ]
   <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">Common_utils</span>.<span class="constructor">Error</span> e <span class="keywordsign">-&gt;</span>
       raise (<span class="constructor">Error</span> (<span class="constructor">String</span>.concat <span class="string">" "</span> [ <span class="string">"Common_utils.Error:"</span>; e ]))

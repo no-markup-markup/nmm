@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -29,16 +30,14 @@
 <code class="code"><span class="keyword">let</span> <span class="keyword">rec</span> indent_of_path (doc_settings : t_doc_settings) (path : t_path) : int =
   <span class="keyword">match</span> path <span class="keyword">with</span>
   <span class="keywordsign">|</span> [] <span class="keywordsign">-&gt;</span> doc_settings.left_margin
-  <span class="keywordsign">|</span> hd :: tl <span class="keywordsign">-&gt;</span>
+  <span class="keywordsign">|</span> hd :: tl <span class="keywordsign">-&gt;</span> (
       <span class="keyword">match</span> hd <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">REFS_NODE</span> <span class="keywordsign">-&gt;</span> doc_settings.refs_indent
       <span class="keywordsign">|</span> <span class="constructor">ABSTRACT_NODE</span> <span class="keywordsign">-&gt;</span> doc_settings.abstract_indent
-      <span class="keywordsign">|</span> <span class="constructor">CH_NODE</span> _
-      <span class="keywordsign">|</span> <span class="constructor">SEC_NODE</span> _
-      <span class="keywordsign">|</span> <span class="constructor">APP_NODE</span> _
-      <span class="keywordsign">|</span> <span class="constructor">PAR_NODE</span> _ <span class="keywordsign">-&gt;</span> doc_settings.left_margin
+      <span class="keywordsign">|</span> <span class="constructor">CH_NODE</span> _ <span class="keywordsign">|</span> <span class="constructor">SEC_NODE</span> _ <span class="keywordsign">|</span> <span class="constructor">APP_NODE</span> _ <span class="keywordsign">|</span> <span class="constructor">PAR_NODE</span> _ <span class="keywordsign">-&gt;</span>
+          doc_settings.left_margin
       <span class="keywordsign">|</span> <span class="constructor">ITM_NODE</span> _ <span class="keywordsign">-&gt;</span> indent_of_path doc_settings tl + doc_settings.tab_length
       <span class="keywordsign">|</span> <span class="constructor">BLT_NODE</span> <span class="keywordsign">-&gt;</span> indent_of_path doc_settings tl + doc_settings.tab_length
       <span class="keywordsign">|</span> <span class="constructor">DSP_NODE</span> <span class="keywordsign">-&gt;</span> indent_of_path doc_settings tl + doc_settings.tab_length
       <span class="keywordsign">|</span> <span class="constructor">NTE_NODE</span> _ <span class="keywordsign">-&gt;</span> indent_of_path doc_settings tl + doc_settings.tab_length
-      <span class="keywordsign">|</span> <span class="constructor">DSP_LINE_NODE</span> _ <span class="keywordsign">-&gt;</span> indent_of_path doc_settings tl</code></body></html>
+      <span class="keywordsign">|</span> <span class="constructor">DSP_LINE_NODE</span> _ <span class="keywordsign">-&gt;</span> indent_of_path doc_settings tl)</code></body></html>

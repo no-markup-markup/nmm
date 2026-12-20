@@ -146,7 +146,7 @@
 
 
 ¶ 3.2   It can easily be verified that M is also a model of what we may call
-        m̲i̲n̲i̲m̲a̲l̲ ̲a̲r̲i̲t̲h̲m̲e̲t̲i̲c̲, which is the theory you get by adding
+         m̲i̲n̲i̲m̲a̲l̲ ̲a̲r̲i̲t̲h̲m̲e̲t̲i̲c̲, which is the theory you get by adding
         commutativity, associativity and distribution laws for addition and
         multiplication to the axioms of Robinson arithmetic.
 

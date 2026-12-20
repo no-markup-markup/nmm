@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -29,65 +30,54 @@
 <code class="code"><span class="keyword">let</span> doc_settings_of_preamble_options (options : t_preamble_options) :
     t_doc_settings =
   <span class="keyword">let</span> default = doc_settings_default () <span class="keyword">in</span>
-  { default <span class="keyword">with</span>
-    tab_length = (
-      <span class="keyword">match</span> options.tab_length <span class="keyword">with</span>
+  {
+    default <span class="keyword">with</span>
+    tab_length =
+      (<span class="keyword">match</span> options.tab_length <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.tab_length
-    );
-    abstract_hdr = (
-      <span class="keyword">match</span> options.abstract_hdr <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.tab_length);
+    abstract_hdr =
+      (<span class="keyword">match</span> options.abstract_hdr <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.abstract_hdr
-    );
-    refs_hdr = (
-      <span class="keyword">match</span> options.refs_hdr <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.abstract_hdr);
+    refs_hdr =
+      (<span class="keyword">match</span> options.refs_hdr <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.refs_hdr
-    );
-    endnotes_hdr = (
-      <span class="keyword">match</span> options.endnotes_hdr <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.refs_hdr);
+    endnotes_hdr =
+      (<span class="keyword">match</span> options.endnotes_hdr <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.endnotes_hdr
-    );
-    ch_prefix = (
-      <span class="keyword">match</span> options.ch_prefix <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.endnotes_hdr);
+    ch_prefix =
+      (<span class="keyword">match</span> options.ch_prefix <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.ch_prefix
-    );
-    sec_prefix = (
-      <span class="keyword">match</span> options.sec_prefix <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.ch_prefix);
+    sec_prefix =
+      (<span class="keyword">match</span> options.sec_prefix <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.sec_prefix
-    );
-    app_prefix = (
-      <span class="keyword">match</span> options.app_prefix <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.sec_prefix);
+    app_prefix =
+      (<span class="keyword">match</span> options.app_prefix <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.app_prefix
-    );
-    par_prefix = (
-      <span class="keyword">match</span> options.par_prefix <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.app_prefix);
+    par_prefix =
+      (<span class="keyword">match</span> options.par_prefix <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.par_prefix
-    );
-    expand_tag = (
-      <span class="keyword">match</span> options.expand_tag <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.par_prefix);
+    expand_tag =
+      (<span class="keyword">match</span> options.expand_tag <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.expand_tag
-    );
-    nte_numbering = (
-      <span class="keyword">match</span> options.nte_numbering <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.expand_tag);
+    nte_numbering =
+      (<span class="keyword">match</span> options.nte_numbering <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.nte_numbering
-    );
-    auto_numbering = (
-      <span class="keyword">match</span> options.auto_numbering <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.nte_numbering);
+    auto_numbering =
+      (<span class="keyword">match</span> options.auto_numbering <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.auto_numbering
-    );
-    allow_custom_numbering = (
-      <span class="keyword">match</span> options.allow_custom_numbering <span class="keyword">with</span>
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.auto_numbering);
+    allow_custom_numbering =
+      (<span class="keyword">match</span> options.allow_custom_numbering <span class="keyword">with</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
-      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.allow_custom_numbering
-    );
+      <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.allow_custom_numbering);
   }</code></body></html>

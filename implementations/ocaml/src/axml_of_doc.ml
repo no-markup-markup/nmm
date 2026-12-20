@@ -49,17 +49,21 @@ and xml_list_of_ts_preamble_opt (preamble_opt : ts_preamble option) :
 and xml_of_ts_preamble (preamble : ts_preamble) : Xml.xml =
   match preamble with
   | Cs_preamble (preamble_lines : ts_preamble_lines) ->
-      Xml.Element ("cs_preamble", [], [ xml_of_ts_preamble_lines preamble_lines ])
+      Xml.Element
+        ("cs_preamble", [], [ xml_of_ts_preamble_lines preamble_lines ])
 
 and xml_of_ts_preamble_lines (preamble_lines : ts_preamble_lines) : Xml.xml =
   match preamble_lines with
   | Cs_preamble_lines (preamble_line_list : ts_preamble_line list) ->
-      Xml.Element ("cs_preamble_lines", [], List.map xml_of_ts_preamble_line preamble_line_list)
+      Xml.Element
+        ( "cs_preamble_lines",
+          [],
+          List.map xml_of_ts_preamble_line preamble_line_list )
 
 and xml_of_ts_preamble_line (preamble_line : ts_preamble_line) : Xml.xml =
   match preamble_line with
   | Cs_preamble_line (s : string) ->
-      Xml.Element ("cs_preamble_line",  [], [ xml_of_string s ])
+      Xml.Element ("cs_preamble_line", [], [ xml_of_string s ])
 
 (* title *)
 
@@ -288,6 +292,8 @@ and xml_of_tu_txt_unit (a : tu_txt_unit) : Xml.xml =
   | Cu_txt_unit_nte_inline (b : ts_txt_unit_nte_inline) ->
       Xml.Element
         ("cu_txt_unit_nte_inline", [], [ xml_of_ts_txt_unit_nte_inline b ])
+  | Cu_txt_unit_esc (b : ts_txt_unit_esc) ->
+      Xml.Element ("cu_txt_unit_esc", [], [ xml_of_ts_txt_unit_esc b ])
 
 and xml_of_ts_txt_unit_wysiwyg (a : ts_txt_unit_wysiwyg) : Xml.xml =
   match a with
@@ -296,8 +302,8 @@ and xml_of_ts_txt_unit_wysiwyg (a : ts_txt_unit_wysiwyg) : Xml.xml =
 
 and xml_of_ts_txt_unit_emph (a : ts_txt_unit_emph) : Xml.xml =
   match a with
-  | Cs_txt_unit_emph (b : string) ->
-      Xml.Element ("cs_txt_unit_emph", [], [ xml_of_string b ])
+  | Cs_txt_unit_emph (emph_units : ts_emph_units) ->
+      Xml.Element ("cs_txt_unit_emph", [], [ xml_of_ts_emph_units emph_units ])
 
 and xml_of_ts_txt_unit_c_ref (a : ts_txt_unit_c_ref) : Xml.xml =
   match a with
@@ -313,6 +319,36 @@ and xml_of_ts_txt_unit_nte_inline (a : ts_txt_unit_nte_inline) : Xml.xml =
   match a with
   | Cs_txt_unit_nte_inline (b : ts_nte_inline) ->
       Xml.Element ("cs_txt_unit_nte_inline", [], [ xml_of_ts_nte_inline b ])
+
+and xml_of_ts_txt_unit_esc (a : ts_txt_unit_esc) : Xml.xml =
+  match a with
+  | Cs_txt_unit_esc (b : string) ->
+      Xml.Element ("cs_txt_unit_esc", [], [ xml_of_string b ])
+
+and xml_of_ts_emph_units (emph_units : ts_emph_units) : Xml.xml =
+  match emph_units with
+  | Cs_emph_units emph_unit_list ->
+      Xml.Element
+        ("cs_emph_units", [], List.map xml_of_tu_emph_unit emph_unit_list)
+
+and xml_of_tu_emph_unit (emph_unit : tu_emph_unit) : Xml.xml =
+  match emph_unit with
+  | Cu_emph_unit_std emph_unit_std ->
+      Xml.Element
+        ("cu_emph_unit_std", [], [ xml_of_ts_emph_unit_std emph_unit_std ])
+  | Cu_emph_unit_esc emph_unit_esc ->
+      Xml.Element
+        ("cu_emph_unit_esc", [], [ xml_of_ts_emph_unit_esc emph_unit_esc ])
+
+and xml_of_ts_emph_unit_std (std : ts_emph_unit_std) : Xml.xml =
+  match std with
+  | Cs_emph_unit_std s ->
+      Xml.Element ("cs_emph_unit_std", [], [ xml_of_string s ])
+
+and xml_of_ts_emph_unit_esc (esc : ts_emph_unit_esc) : Xml.xml =
+  match esc with
+  | Cs_emph_unit_esc s ->
+      Xml.Element ("cs_emph_unit_esc", [], [ xml_of_string s ])
 
 (* blk_qtn *)
 
@@ -355,6 +391,8 @@ and xml_of_tu_qtn_unit (a : tu_qtn_unit) : Xml.xml =
       Xml.Element ("cu_qtn_unit_wysiwyg", [], [ xml_of_ts_qtn_unit_wysiwyg b ])
   | Cu_qtn_unit_emph (b : ts_qtn_unit_emph) ->
       Xml.Element ("cu_qtn_unit_emph", [], [ xml_of_ts_qtn_unit_emph b ])
+  | Cu_qtn_unit_esc (b : ts_qtn_unit_esc) ->
+      Xml.Element ("cu_qtn_unit_esc", [], [ xml_of_ts_qtn_unit_esc b ])
 
 and xml_of_ts_qtn_unit_wysiwyg (a : ts_qtn_unit_wysiwyg) : Xml.xml =
   match a with
@@ -363,8 +401,13 @@ and xml_of_ts_qtn_unit_wysiwyg (a : ts_qtn_unit_wysiwyg) : Xml.xml =
 
 and xml_of_ts_qtn_unit_emph (a : ts_qtn_unit_emph) : Xml.xml =
   match a with
-  | Cs_qtn_unit_emph (b : string) ->
-      Xml.Element ("cs_qtn_unit_emph", [], [ xml_of_string b ])
+  | Cs_qtn_unit_emph (emph_units : ts_emph_units) ->
+      Xml.Element ("cs_qtn_unit_emph", [], [ xml_of_ts_emph_units emph_units ])
+
+and xml_of_ts_qtn_unit_esc (a : ts_qtn_unit_esc) : Xml.xml =
+  match a with
+  | Cs_qtn_unit_esc (b : string) ->
+      Xml.Element ("cs_qtn_unit_esc", [], [ xml_of_string b ])
 
 (* blk_blt *)
 
@@ -388,13 +431,14 @@ and xml_of_tr_blk_itm (blk_itm : tr_blk_itm) : Xml.xml =
 (* blk_nte *)
 
 and xml_of_tr_blk_nte (blk_nte : tr_blk_nte) : Xml.xml =
-  Xml.Element
-    ( "cr_blk_nte",
-      [],
-      [
-        xml_of_tr_id blk_nte.fld_blk_nte_id;
-        xml_of_ts_blks blk_nte.fld_blk_nte_main;
-      ] )
+  match blk_nte.fld_blk_nte_id with
+  | Some id ->
+      Xml.Element
+        ( "cr_blk_nte",
+          [],
+          [ xml_of_tr_id id; xml_of_ts_blks blk_nte.fld_blk_nte_main ] )
+  | None ->
+      Xml.Element ("cr_blk_nte", [], [ xml_of_ts_blks blk_nte.fld_blk_nte_main ])
 
 (* blk_dsp *)
 
@@ -629,6 +673,238 @@ let rec normalize_axml (xml : Xml.xml) : Xml.xml =
 (* axml.dtd *)
 
 let axml_schema () : string =
+  "
+<!ELEMENT cr_doc (cs_preamble?, cs_title?, cs_authors?, (cu_date_auto | cu_date_custom)?, cs_abstract?, (cu_doc_main_chs | cu_doc_main_secs | cu_doc_main_pars | cu_doc_main_blks), cs_refs?)>
+<!ELEMENT cs_preamble (cs_preamble_lines)>
+<!ELEMENT cs_preamble_lines (cs_preamble_line*)>
+<!ELEMENT cs_preamble_line (#PCDATA)>
+<!ELEMENT cs_title (#PCDATA)>
+<!ELEMENT cs_authors (cs_author+)>
+<!ELEMENT cs_author (#PCDATA)>
+<!ELEMENT cu_date_auto (cs_date_auto)>
+<!ELEMENT cu_date_custom (cs_date_custom)>
+<!ELEMENT cs_abstract (cs_blks)>
+
+<!ELEMENT cu_doc_main_chs (cs_chs)>
+<!ELEMENT cu_doc_main_secs (cs_secs)>
+<!ELEMENT cu_doc_main_pars (cs_pars)>
+<!ELEMENT cu_doc_main_blks (cs_blks)>
+
+<!ELEMENT cs_refs (cs_blks)>
+
+<!ELEMENT cs_chs (cr_ch+)>
+<!ELEMENT cs_secs (cr_sec+)>
+<!ELEMENT cs_pars ((cu_par_std | cu_par_rpt)+)>
+<!ELEMENT cs_blks (cu_blk_txt | cu_blk_blt | cu_blk_itm | cu_blk_dsp | cu_blk_vrb | cu_blk_nte | cu_blk_qtn)+>
+
+<!ELEMENT cr_ch ((cu_tag_or_id_tag | cu_tag_or_id_id)?, cs_hdr?, (cu_secs_pars_or_blks_secs | cu_secs_pars_or_blks_pars | cu_secs_pars_or_blks_blks))>
+<!ELEMENT cr_sec ((cu_tag_or_id_tag | cu_tag_or_id_id)?, cs_hdr?, (cu_pars_or_blks_pars | cu_pars_or_blks_blks))>
+<!ELEMENT cu_par_std (cr_par_std)>
+<!ELEMENT cu_par_rpt (cs_par_rpt)>
+<!ELEMENT cs_par_rpt (cr_id)>
+<!ELEMENT cr_par_std ((cu_tag_or_id_tag | cu_tag_or_id_id)?, cs_hdr?, cs_blks)>
+
+<!ELEMENT cu_secs_pars_or_blks_secs (cs_secs)>
+<!ELEMENT cu_secs_pars_or_blks_pars (cs_pars)>
+<!ELEMENT cu_secs_pars_or_blks_blks (cs_blks)>
+
+<!ELEMENT cu_pars_or_blks_pars (cs_pars)>
+<!ELEMENT cu_pars_or_blks_blks (cs_blks)>
+
+<!ELEMENT cu_blk_txt (cs_blk_txt)>
+<!ELEMENT cu_blk_blt (cs_blk_blt)>
+<!ELEMENT cu_blk_itm (cr_blk_itm)>
+<!ELEMENT cu_blk_dsp (cs_blk_dsp)>
+<!ELEMENT cu_blk_vrb (cs_blk_vrb)>
+<!ELEMENT cu_blk_nte (cr_blk_nte)>
+<!ELEMENT cu_blk_qtn (cs_blk_qtn)>
+
+<!ELEMENT cs_blk_txt (cs_txt_lines)>
+<!ELEMENT cs_blk_blt (cs_blks)>
+<!ELEMENT cr_blk_itm ((cu_lbl_auto | cu_lbl_custom), (cu_tag_or_id_tag | cu_tag_or_id_id)?, cs_blks)>
+<!ELEMENT cs_blk_dsp (cs_dsp_lines)>
+<!ELEMENT cs_blk_vrb (cs_vrb_lines)>
+<!ELEMENT cr_blk_nte (cr_id?, cs_blks)>
+<!ELEMENT cs_blk_qtn (cs_qtn_lines)>
+
+<!ELEMENT cs_txt_lines (cs_txt_line+)>
+<!ELEMENT cs_txt_line (cs_txt_units)>
+
+<!ELEMENT cs_vrb_lines (cs_vrb_line+)>
+<!ELEMENT cs_vrb_line (#PCDATA)>
+
+<!ELEMENT cs_qtn_lines (cu_qtn_line_std | cu_qtn_line_br)+>
+<!ELEMENT cu_qtn_line_std (cs_qtn_line_std)>
+<!ELEMENT cu_qtn_line_br (cs_qtn_line_br)>
+<!ELEMENT cs_qtn_line_std (cs_qtn_units)>
+<!ELEMENT cs_qtn_line_br (cs_qtn_units)>
+
+<!ELEMENT cs_txt_units (cu_txt_unit_wysiwyg | cu_txt_unit_emph | cu_txt_unit_c_ref | cu_txt_unit_nte_ref | cu_txt_unit_nte_inline | cu_txt_unit_esc)+>
+<!ELEMENT cs_qtn_units (cu_qtn_unit_wysiwyg | cu_qtn_unit_emph | cu_qtn_unit_esc)*>
+<!ELEMENT cs_dsp_lines (cu_dsp_line_no_lbl | cu_dsp_line_lbld)+>
+
+<!ELEMENT cu_dsp_line_no_lbl (cs_dsp_line_no_lbl)>
+<!ELEMENT cu_dsp_line_lbld (cr_dsp_line_lbld)>
+<!ELEMENT cs_dsp_line_no_lbl (cs_txt_units)>
+<!ELEMENT cr_dsp_line_lbld ((cu_lbl_auto | cu_lbl_custom), cr_id?, cs_txt_units)>
+
+<!ELEMENT cu_txt_unit_wysiwyg (cs_txt_unit_wysiwyg)>
+<!ELEMENT cu_txt_unit_emph (cs_txt_unit_emph)>
+<!ELEMENT cu_txt_unit_c_ref (cs_txt_unit_c_ref)>
+<!ELEMENT cu_txt_unit_nte_ref (cs_txt_unit_nte_ref)>
+<!ELEMENT cu_txt_unit_nte_inline (cs_txt_unit_nte_inline)>
+<!ELEMENT cu_txt_unit_esc (cs_txt_unit_esc)>
+
+<!ELEMENT cs_txt_unit_wysiwyg (#PCDATA)>
+<!ELEMENT cs_txt_unit_emph (cs_emph_units)>
+<!ELEMENT cs_txt_unit_c_ref (cs_c_ref)>
+<!ELEMENT cs_txt_unit_nte_ref (cs_nte_ref)>
+<!ELEMENT cs_txt_unit_nte_inline (cs_blks)>
+<!ELEMENT cs_txt_unit_esc (#PCDATA)>
+
+<!ELEMENT cs_emph_units (cu_emph_unit_std | cu_emph_unit_esc)+>
+<!ELEMENT cu_emph_unit_std (cs_emph_unit_std)>
+<!ELEMENT cu_emph_unit_esc (cs_emph_unit_esc)>
+<!ELEMENT cs_emph_unit_std (#PCDATA)>
+<!ELEMENT cs_emph_unit_esc (#PCDATA)>
+
+<!ELEMENT cu_qtn_unit_wysiwyg (cs_qtn_unit_wysiwyg)>
+<!ELEMENT cu_qtn_unit_emph (cs_qtn_unit_emph)>
+<!ELEMENT cu_qtn_unit_esc (cs_qtn_unit_esc)>
+
+<!ELEMENT cs_qtn_unit_wysiwyg (#PCDATA)>
+<!ELEMENT cs_qtn_unit_emph (cs_emph_units)>
+<!ELEMENT cs_qtn_unit_esc (#PCDATA)>
+
+<!ELEMENT cs_c_ref (cr_id)>
+<!ELEMENT cs_nte_ref (cr_id)>
+
+<!ELEMENT cr_id (cs_tag, cs_name, (cu_scope_gbl | cu_scope_ch | cu_scope_sec | cu_scope_app | cu_scope_par)?)>
+<!ELEMENT cu_tag_or_id_tag (cs_tag)>
+<!ELEMENT cu_tag_or_id_id (cr_id)>
+<!ELEMENT cs_hdr (cs_txt_lines)>
+<!ELEMENT cu_lbl_auto (cs_lbl_auto)>
+<!ELEMENT cs_lbl_auto EMPTY>
+<!ELEMENT cu_lbl_custom (cs_lbl_custom)>
+<!ELEMENT cs_lbl_custom (#PCDATA)>
+<!ELEMENT cs_tag (#PCDATA)>
+<!ELEMENT cs_name (#PCDATA)>
+
+<!ELEMENT cu_scope_gbl EMPTY>
+<!ELEMENT cu_scope_ch EMPTY>
+<!ELEMENT cu_scope_sec EMPTY>
+<!ELEMENT cu_scope_app EMPTY>
+<!ELEMENT cu_scope_par EMPTY>
+
+<!ELEMENT cs_date_auto EMPTY>
+<!ELEMENT cs_date_custom (#PCDATA)>
+"
+
+(* legacy axml*)
+
+exception Error of string
+
+let default_blk_nte_id : Xml.xml =
+  Xml.Element
+    ( "cr_id",
+      [],
+      [
+        Xml.Element ("cs_tag", [], [ Xml.PCData "NTE" ]);
+        Xml.Element ("cs_name", [], [ Xml.PCData "_" ]);
+      ] )
+
+let rec legacy_axml_of_axml (axml : Xml.xml) : Xml.xml =
+  match axml with
+  | Xml.Element ("cu_txt_unit_esc", attrs, xml_list) ->
+      Xml.Element
+        ("cu_txt_unit_wysiwyg", attrs, List.map legacy_axml_of_axml xml_list)
+  | Xml.Element ("cs_txt_unit_esc", attrs, xml_list) ->
+      Xml.Element
+        ("cs_txt_unit_wysiwyg", attrs, List.map legacy_axml_of_axml xml_list)
+  | Xml.Element ("cs_emph_units", attrs, xml_list) ->
+      Xml.PCData (String.concat "" (List.map string_of_axml_emph xml_list))
+  | Xml.Element ("cu_qtn_unit_esc", attrs, xml_list) ->
+      Xml.Element
+        ("cu_qtn_unit_wysiwyg", attrs, List.map legacy_axml_of_axml xml_list)
+  | Xml.Element ("cs_qtn_unit_esc", attrs, xml_list) ->
+      Xml.Element
+        ("cs_qtn_unit_wysiwyg", attrs, List.map legacy_axml_of_axml xml_list)
+  | Xml.Element
+      ( "cr_blk_nte",
+        attrs,
+        Xml.Element ("cs_blks", blks_attrs, blks_xml_list) :: tl ) ->
+      Xml.Element
+        ( "cr_blk_nte",
+          attrs,
+          List.map legacy_axml_of_axml
+            (default_blk_nte_id
+            :: Xml.Element ("cs_blks", blks_attrs, blks_xml_list)
+            :: tl) )
+  | Xml.PCData _ -> axml
+  | Xml.Element (el, attrs, xml_list) ->
+      Xml.Element (el, attrs, List.map legacy_axml_of_axml xml_list)
+
+and string_of_axml_emph (axml_emph : Xml.xml) : string =
+  match axml_emph with
+  | Xml.Element ("cu_emph_unit_std", _, xml_list) ->
+      String.concat "" (List.map string_of_axml_emph xml_list)
+  | Xml.Element ("cu_emph_unit_esc", _, xml_list) ->
+      String.concat "" (List.map string_of_axml_emph xml_list)
+  | Xml.Element ("cs_emph_unit_std", _, xml_list) ->
+      String.concat "" (List.map string_of_axml_emph xml_list)
+  | Xml.Element ("cs_emph_unit_esc", _, xml_list) ->
+      String.concat "" (List.map string_of_axml_emph xml_list)
+  | Xml.PCData s -> s
+  | Xml.Element (element, _, _) ->
+      raise (Error ("unexpected element: " ^ element))
+
+let rec axml_of_legacy_axml (legacy_axml : Xml.xml) : Xml.xml =
+  match legacy_axml with
+  | Xml.Element ("cs_txt_unit_emph", attrs, xml_list) ->
+      Xml.Element
+        ( "cs_txt_unit_emph",
+          attrs,
+          [
+            Xml.Element
+              ( "cs_emph_units",
+                [],
+                [
+                  Xml.Element
+                    ( "cu_emph_unit_std",
+                      [],
+                      [
+                        Xml.Element
+                          ( "cs_emph_unit_std",
+                            [],
+                            List.map axml_of_legacy_axml xml_list );
+                      ] );
+                ] );
+          ] )
+  | Xml.Element ("cs_qtn_unit_emph", attrs, xml_list) ->
+      Xml.Element
+        ( "cs_qtn_unit_emph",
+          attrs,
+          [
+            Xml.Element
+              ( "cs_emph_units",
+                [],
+                [
+                  Xml.Element
+                    ( "cu_emph_unit_std",
+                      [],
+                      [
+                        Xml.Element
+                          ( "cs_emph_unit_std",
+                            [],
+                            List.map axml_of_legacy_axml xml_list );
+                      ] );
+                ] );
+          ] )
+  | Xml.PCData _ -> legacy_axml
+  | Xml.Element (el, attrs, xml_list) ->
+      Xml.Element (el, attrs, List.map axml_of_legacy_axml xml_list)
+
+let legacy_axml_schema () : string =
   "
 <!ELEMENT cr_doc (cs_preamble?, cs_title?, cs_authors?, (cu_date_auto | cu_date_custom)?, cs_abstract?, (cu_doc_main_chs | cu_doc_main_secs | cu_doc_main_pars | cu_doc_main_blks), cs_refs?)>
 <!ELEMENT cs_preamble (cs_preamble_lines)>

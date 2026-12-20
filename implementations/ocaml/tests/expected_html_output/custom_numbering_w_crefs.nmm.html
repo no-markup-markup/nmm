@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="nmm-ocaml v.17">
 <title>untitled</title>
 
 <style>
@@ -14,6 +15,7 @@
   line-height : 150%;
   width       : 80ch;
   margin      : auto;
+  text-align  : justify;
 }
 
 /* overriding defaults for html elements <em>, <a>, and <pre>: */
@@ -27,7 +29,7 @@
   text-decoration : none;
 }
 
-.vrb_line {
+.vrb_line, .dsp_line_main {
   margin : 0;
 }
 
@@ -279,6 +281,10 @@
   margin-left : 6ch;
 }
 
+.blk.dsp {
+  text-align : start;
+}
+
 .dsp_line_lbl {
   float : left;
 }
@@ -441,7 +447,7 @@
 <div class="DSP dsp_line" id="DSP_1">
 <div class="dsp_line_lbl">(4)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">Display line with id ‘DSP:1’.</div>
+<pre class="dsp_line_main">Display line with id ‘DSP:1’.</pre>
 </div>
 </div>
 <p class="blk txt">Reference to <a class="txt_unit_c_ref" href="#ITM_1">(1)</a> and <a class="txt_unit_c_ref" href="#ITM_2">(2)</a>.</p>
@@ -505,7 +511,7 @@
 <div class="dsp_line">
 <div class="dsp_line_lbl">(d)</div>
 <div class="clear"></div>
-<div class="dsp_line_main">Display line.</div>
+<pre class="dsp_line_main">Display line.</pre>
 </div>
 </div>
 </div>

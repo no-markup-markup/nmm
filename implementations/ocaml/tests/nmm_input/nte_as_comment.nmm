@@ -1,0 +1,19 @@
+Notes without ID:s can be used as comments.
+
+*	Here is such a comment.
+
+It can also be used for commenting out an item block or a displayed line,
+and adding a versions such as [ITM:one] and [DSP:one] below.
+
+*	ITM:one
+	Old item.
+
+[]	ITM:one
+	New item.
+
+*	Old display line.
+
+()	New displayed line.	DSP:one
+
+In the case of the latter, however, the ID must be removed to yield
+a syntactically valid note.

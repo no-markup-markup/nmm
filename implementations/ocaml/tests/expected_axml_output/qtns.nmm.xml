@@ -34,7 +34,31 @@
 <cs_qtn_unit_wysiwyg>came increasingly to be prized in some circles. </cs_qtn_unit_wysiwyg>
 </cu_qtn_unit_wysiwyg>
 <cu_qtn_unit_emph>
-<cs_qtn_unit_emph>In 1931 it proved instrumental to the philosophico-mathematical sensation of the age: GÖDEL&apos;S THEOREM.</cs_qtn_unit_emph>
+<cs_qtn_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>In 1931 it</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>proved instrumental to the philosophico-mathematical sensation</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>of the age</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>:</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> GÖDEL&apos;S THEOREM.</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_qtn_unit_emph>
 </cu_qtn_unit_emph>
 <cu_qtn_unit_wysiwyg>
 <cs_qtn_unit_wysiwyg> Gödel&apos;s proof hinged on modeling</cs_qtn_unit_wysiwyg>
@@ -368,7 +392,37 @@
 <cs_qtn_unit_wysiwyg>rigor came increasingly to be prized in some circles. </cs_qtn_unit_wysiwyg>
 </cu_qtn_unit_wysiwyg>
 <cu_qtn_unit_emph>
-<cs_qtn_unit_emph>In 1931 it proved instrumental to the philosophico-mathematical sensation of the age: GÖDEL&apos;S THEOREM.</cs_qtn_unit_emph>
+<cs_qtn_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>In</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>1931 it proved instrumental to the</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>philosophico-mathematical sensation of the age</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>:</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> GÖDEL&apos;S</cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std> </cs_emph_unit_std>
+</cu_emph_unit_std>
+<cu_emph_unit_std>
+<cs_emph_unit_std>THEOREM.</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_qtn_unit_emph>
 </cu_qtn_unit_emph>
 <cu_qtn_unit_wysiwyg>
 <cs_qtn_unit_wysiwyg> Gödel&apos;s proof hinged on modeling the formalism of</cs_qtn_unit_wysiwyg>

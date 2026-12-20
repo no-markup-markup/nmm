@@ -1,0 +1,3 @@
+a line with one trailing space  f̲o̲l̲l̲o̲w̲e̲d̲ ̲b̲y a line with two trailing
+spaces   f̲o̲l̲l̲o̲w̲e̲d̲ ̲b̲y a line with three trailing spaces    f̲o̲l̲l̲o̲w̲e̲d̲
+b̲y a line with no trailing spaces.

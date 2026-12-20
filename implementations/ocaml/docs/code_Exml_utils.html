@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -235,6 +236,17 @@
 <br>
 <span class="comment">(*&nbsp;blk_txt&nbsp;*)</span><br>
 <br>
+<span class="keyword">let</span>&nbsp;string_of_emph_unit&nbsp;(emph_unit&nbsp;:&nbsp;tu_emph_unit)&nbsp;:&nbsp;string&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;emph_unit&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_emph_unit_std</span>&nbsp;(<span class="constructor">Cs_emph_unit_std</span>&nbsp;s)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_emph_unit_esc</span>&nbsp;(<span class="constructor">Cs_emph_unit_esc</span>&nbsp;s)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
+<br>
+<span class="keyword">let</span>&nbsp;xml_of_ts_emph_units&nbsp;(emph_units&nbsp;:&nbsp;ts_emph_units)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;emph_units&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_emph_units</span>&nbsp;emph_unit_list&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_of_string<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;(<span class="constructor">List</span>.map&nbsp;string_of_emph_unit&nbsp;emph_unit_list))<br>
+<br>
 <span class="keyword">let</span>&nbsp;xml_of_ts_txt_unit_wysiwyg&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_wysiwyg)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_wysiwyg</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
@@ -242,8 +254,8 @@
 <br>
 <span class="keyword">let</span>&nbsp;xml_of_ts_txt_unit_emph&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_emph)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_emph</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;b&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_emph</span>&nbsp;(b&nbsp;:&nbsp;ts_emph_units)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_emph_units&nbsp;b&nbsp;])<br>
 <br>
 <span class="keyword">let</span>&nbsp;xml_of_ts_txt_unit_c_ref&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(path&nbsp;:&nbsp;t_path)&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_c_ref)&nbsp;:<br>
@@ -275,6 +287,11 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attr_list_of_ts_nte_inline&nbsp;doc_settings&nbsp;path&nbsp;b,<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;xml_of_ts_nte_inline&nbsp;doc_settings&nbsp;nte_table&nbsp;path&nbsp;b&nbsp;]&nbsp;)<br>
 <br>
+<span class="keyword">let</span>&nbsp;xml_of_ts_txt_unit_esc&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_esc)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;b&nbsp;])<br>
+<br>
 <span class="keyword">let</span>&nbsp;xml_of_tu_txt_unit&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(a&nbsp;:&nbsp;tu_txt_unit)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
@@ -288,6 +305,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_of_ts_txt_unit_nte_ref&nbsp;doc_settings&nbsp;nte_table&nbsp;path&nbsp;b<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_txt_unit_nte_inline</span>&nbsp;(b&nbsp;:&nbsp;ts_txt_unit_nte_inline)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_of_ts_txt_unit_nte_inline&nbsp;doc_settings&nbsp;nte_table&nbsp;path&nbsp;b<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_txt_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;ts_txt_unit_esc)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;xml_of_ts_txt_unit_esc&nbsp;b<br>
 <br>
 <span class="keyword">let</span>&nbsp;xml_list_of_ts_txt_units&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
@@ -300,7 +318,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(txt_lines&nbsp;:&nbsp;ts_txt_lines)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;xml_list_of_ts_txt_units&nbsp;doc_settings&nbsp;cref_table&nbsp;nte_table&nbsp;path<br>
-&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Cs_txt_units</span>&nbsp;(<span class="constructor">Common_utils</span>.txt_units_of_txt_lines&nbsp;txt_lines))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Cs_txt_units</span>&nbsp;(<span class="constructor">Common_utils</span>.txt_units_of_ts_txt_lines&nbsp;txt_lines))<br>
 <br>
 <span class="keyword">let</span>&nbsp;xml_of_ts_blk_txt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
@@ -311,7 +329,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"blk_txt"</span>,<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_list_of_ts_txt_units&nbsp;doc_settings&nbsp;cref_table&nbsp;nte_table&nbsp;path<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Cs_txt_units</span>&nbsp;(<span class="constructor">Common_utils</span>.txt_units_of_txt_lines&nbsp;txt_lines))&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Cs_txt_units</span>&nbsp;(<span class="constructor">Common_utils</span>.txt_units_of_ts_txt_lines&nbsp;txt_lines))&nbsp;)<br>
 <br>
 <span class="comment">(*&nbsp;dsp_line&nbsp;*)</span><br>
 <br>
@@ -334,8 +352,7 @@
 &nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a.fld_dsp_line_lbl&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"dsp_line"</span>,&nbsp;attr_list,&nbsp;[&nbsp;xml_main&nbsp;])<br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"dsp_line"</span>,&nbsp;attr_list,&nbsp;[&nbsp;xml_lbl;&nbsp;xml_main&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"dsp_line"</span>,&nbsp;attr_list,&nbsp;[&nbsp;xml_lbl;&nbsp;xml_main&nbsp;])<br>
 <br>
 <span class="comment">(*&nbsp;blk_vrb&nbsp;*)</span><br>
 <br>
@@ -360,7 +377,8 @@
 <br>
 <span class="keyword">let</span>&nbsp;xml_of_ts_qtn_unit_emph&nbsp;(qtn_unit_emph&nbsp;:&nbsp;ts_qtn_unit_emph)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;qtn_unit_emph&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_qtn_unit_emph</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;s&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_qtn_unit_emph</span>&nbsp;emph_units&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_emph_units&nbsp;emph_units&nbsp;])<br>
 <br>
 <span class="keyword">let</span>&nbsp;xml_of_ts_qtn_unit_wysiwyg&nbsp;(qtn_unit_wysiwyg&nbsp;:&nbsp;ts_qtn_unit_wysiwyg)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
@@ -368,11 +386,16 @@
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_qtn_unit_wysiwyg</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_wysiwyg"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;s&nbsp;])<br>
 <br>
+<span class="keyword">let</span>&nbsp;xml_of_ts_qtn_unit_esc&nbsp;(qtn_unit_esc&nbsp;:&nbsp;ts_qtn_unit_esc)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;qtn_unit_esc&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_qtn_unit_esc</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;s&nbsp;])<br>
+<br>
 <span class="keyword">let</span>&nbsp;xml_of_tu_qtn_unit&nbsp;(qtn_unit&nbsp;:&nbsp;tu_qtn_unit)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;qtn_unit&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_qtn_unit_wysiwyg</span>&nbsp;qtn_unit_wysiwyg&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_of_ts_qtn_unit_wysiwyg&nbsp;qtn_unit_wysiwyg<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_qtn_unit_emph</span>&nbsp;qtn_unit_emph&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;xml_of_ts_qtn_unit_emph&nbsp;qtn_unit_emph<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_qtn_unit_esc</span>&nbsp;qtn_unit_esc&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;xml_of_ts_qtn_unit_esc&nbsp;qtn_unit_esc<br>
 <br>
 <span class="keyword">let</span>&nbsp;xml_list_of_tu_qtn_unit_list&nbsp;(qtn_unit_list&nbsp;:&nbsp;tu_qtn_unit&nbsp;list)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list&nbsp;=<br>
@@ -428,12 +451,12 @@
 <br>
 <span class="keyword">let</span>&nbsp;add_parens&nbsp;(xml_list&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;left_paren&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_wysiwyg"</span>,&nbsp;[],&nbsp;[<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;<span class="string">"("</span>])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_wysiwyg"</span>,&nbsp;[],&nbsp;[&nbsp;<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;<span class="string">"("</span>&nbsp;])<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;right_paren&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_wysiwyg"</span>,&nbsp;[],&nbsp;[<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;<span class="string">")"</span>])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_wysiwyg"</span>,&nbsp;[],&nbsp;[&nbsp;<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;<span class="string">")"</span>&nbsp;])<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;<span class="constructor">List</span>.concat&nbsp;[[left_paren];&nbsp;xml_list;&nbsp;[right_paren]]<br>
+&nbsp;&nbsp;<span class="constructor">List</span>.concat&nbsp;[&nbsp;[&nbsp;left_paren&nbsp;];&nbsp;xml_list;&nbsp;[&nbsp;right_paren&nbsp;]&nbsp;]<br>
 <br>
 <span class="keyword">let</span>&nbsp;par_hdr_opt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
@@ -456,25 +479,28 @@
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="constructor">Cs_hdr</span>&nbsp;(txt_lines&nbsp;:&nbsp;ts_txt_lines))&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Some</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(xml_list_of_ts_txt_units&nbsp;doc_settings&nbsp;cref_table&nbsp;nte_table&nbsp;path<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Cs_txt_units</span>&nbsp;(<span class="constructor">Common_utils</span>.txt_units_of_txt_lines&nbsp;txt_lines)))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Cs_txt_units</span>&nbsp;(<span class="constructor">Common_utils</span>.txt_units_of_ts_txt_lines&nbsp;txt_lines)))<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;label&nbsp;:&nbsp;string&nbsp;=&nbsp;label_of_path&nbsp;doc_settings&nbsp;path&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;(tag_content_opt,&nbsp;hdr_content_opt)&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;tag_content,&nbsp;<span class="constructor">Some</span>&nbsp;hdr_content&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;tag&nbsp;:&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;tag_content&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;s]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[&nbsp;<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;s&nbsp;]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">""</span>&nbsp;<span class="comment">(*&nbsp;cannot&nbsp;happen&nbsp;*)</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Some</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"par_tag"</span>,&nbsp;[],&nbsp;tag_content);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"par_hdr"</span>,&nbsp;[(<span class="string">"bookmark"</span>,&nbsp;label&nbsp;^&nbsp;<span class="string">"&nbsp;&nbsp;"</span>&nbsp;^&nbsp;tag)],&nbsp;add_parens&nbsp;hdr_content);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"par_hdr"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;(<span class="string">"bookmark"</span>,&nbsp;label&nbsp;^&nbsp;<span class="string">"&nbsp;&nbsp;"</span>&nbsp;^&nbsp;tag)&nbsp;],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add_parens&nbsp;hdr_content&nbsp;);<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>,&nbsp;<span class="constructor">Some</span>&nbsp;hdr_content&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Some</span>&nbsp;[&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"par_hdr"</span>,&nbsp;[(<span class="string">"bookmark"</span>,&nbsp;label)],&nbsp;hdr_content)&nbsp;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Some</span>&nbsp;[&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"par_hdr"</span>,&nbsp;[&nbsp;(<span class="string">"bookmark"</span>,&nbsp;label)&nbsp;],&nbsp;hdr_content)&nbsp;]<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;tag_content,&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Some</span>&nbsp;[&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"par_tag_hdr"</span>,&nbsp;[(<span class="string">"bookmark"</span>,&nbsp;label)],&nbsp;tag_content)&nbsp;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Some</span>&nbsp;[&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"par_tag_hdr"</span>,&nbsp;[&nbsp;(<span class="string">"bookmark"</span>,&nbsp;label)&nbsp;],&nbsp;tag_content)&nbsp;]<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>,&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">None</span><br>
 <br>
 <span class="comment">(*&nbsp;normalize&nbsp;*)</span><br>
@@ -540,14 +566,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;doc_settings.expand_tag<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;path&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Tags</span>.expander_of_file&nbsp;path<br>
 &nbsp;&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;{<br>
-&nbsp;&nbsp;&nbsp;&nbsp;doc_settings&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;expand_tag&nbsp;=&nbsp;expand_tag;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;auto_numbering&nbsp;=&nbsp;auto_numbering;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering&nbsp;=&nbsp;allow_custom_numbering;<br>
-&nbsp;&nbsp;}<br>
-<br>
-<br>
+&nbsp;&nbsp;{&nbsp;doc_settings&nbsp;<span class="keyword">with</span>&nbsp;expand_tag;&nbsp;auto_numbering;&nbsp;allow_custom_numbering&nbsp;}<br>
 <br>
 <span class="comment">(*&nbsp;exml.dtd&nbsp;*)</span><br>
 <br>
@@ -601,7 +620,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;(blk_txt&nbsp;|&nbsp;blk_blt&nbsp;|&nbsp;blk_itm&nbsp;|&nbsp;blk_dsp&nbsp;|&nbsp;blk_vrb&nbsp;|&nbsp;blk_qtn&nbsp;)+)<br>
 &gt;<br>
 <br>
-&lt;!ELEMENT&nbsp;blk_txt&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte)+&gt;<br>
+&lt;!ELEMENT&nbsp;blk_txt&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
 &lt;!ELEMENT&nbsp;blk_blt&nbsp;(blk_blt_lbl,&nbsp;blk_blt_main)&gt;<br>
 &lt;!ELEMENT&nbsp;blk_itm&nbsp;(blk_itm_lbl,&nbsp;blk_itm_main)&gt;<br>
 &lt;!ATTLIST&nbsp;blk_itm&nbsp;<br>
@@ -614,18 +633,18 @@
 &lt;!ELEMENT&nbsp;vrb_line&nbsp;(#PCDATA)&gt;<br>
 &lt;!ELEMENT&nbsp;vrb_line_empty&nbsp;EMPTY&gt;<br>
 <br>
-&lt;!ELEMENT&nbsp;blk_qtn&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;br)+&gt;<br>
+&lt;!ELEMENT&nbsp;blk_qtn&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;br&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
 &lt;!ELEMENT&nbsp;br&nbsp;EMPTY&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;blk_blt_main&nbsp;(blk_txt&nbsp;|&nbsp;blk_blt&nbsp;|&nbsp;blk_itm&nbsp;|&nbsp;blk_dsp&nbsp;|&nbsp;blk_vrb&nbsp;|&nbsp;blk_qtn)+&gt;<br>
 &lt;!ELEMENT&nbsp;blk_itm_main&nbsp;(blk_txt&nbsp;|&nbsp;blk_blt&nbsp;|&nbsp;blk_itm&nbsp;|&nbsp;blk_dsp&nbsp;|&nbsp;blk_vrb&nbsp;|&nbsp;blk_qtn)+&gt;<br>
 <br>
-&lt;!ELEMENT&nbsp;ch_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte)+&gt;<br>
-&lt;!ELEMENT&nbsp;sec_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte)+&gt;<br>
+&lt;!ELEMENT&nbsp;ch_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
+&lt;!ELEMENT&nbsp;sec_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
 &lt;!ATTLIST&nbsp;sec_hdr<br>
 &nbsp;&nbsp;&nbsp;&nbsp;bookmark&nbsp;CDATA&nbsp;#REQUIRED<br>
 &gt;<br>
-&lt;!ELEMENT&nbsp;par_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte)+&gt;<br>
+&lt;!ELEMENT&nbsp;par_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
 &lt;!ATTLIST&nbsp;par_hdr<br>
 &nbsp;&nbsp;&nbsp;&nbsp;bookmark&nbsp;CDATA&nbsp;#REQUIRED<br>
 &gt;<br>
@@ -657,6 +676,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;href&nbsp;CDATA&nbsp;#REQUIRED<br>
 &nbsp;&nbsp;&nbsp;&nbsp;id&nbsp;CDATA&nbsp;#REQUIRED<br>
 &gt;<br>
+&lt;!ELEMENT&nbsp;txt_unit_esc&nbsp;(#PCDATA)&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;dsp_line&nbsp;(dsp_line_lbl?,&nbsp;dsp_line_main)&gt;<br>
 &lt;!ATTLIST&nbsp;dsp_line&nbsp;<br>
@@ -664,7 +684,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;id&nbsp;CDATA&nbsp;#IMPLIED<br>
 &gt;<br>
 <br>
-&lt;!ELEMENT&nbsp;dsp_line_main&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte)+&gt;<br>
+&lt;!ELEMENT&nbsp;dsp_line_main&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;doc_endnotes&nbsp;(doc_endnotes_hdr?,&nbsp;blk_nte+)&gt;<br>
 &lt;!ELEMENT&nbsp;ch_endnotes&nbsp;(ch_endnotes_hdr?,&nbsp;blk_nte+)&gt;<br>
@@ -682,11 +702,11 @@
 <br>
 &lt;!ELEMENT&nbsp;blk_nte&nbsp;(blk_nte_lbl,&nbsp;blk_nte_main)&gt;<br>
 &lt;!ATTLIST&nbsp;blk_nte<br>
-&nbsp;&nbsp;&nbsp;&nbsp;id&nbsp;CDATA&nbsp;#REQUIRED<br>
+&nbsp;&nbsp;&nbsp;&nbsp;id&nbsp;CDATA&nbsp;#IMPLIED<br>
 &gt;<br>
 &lt;!ELEMENT&nbsp;blk_nte_lbl&nbsp;(#PCDATA)&gt;<br>
 &lt;!ATTLIST&nbsp;blk_nte_lbl<br>
-&nbsp;&nbsp;&nbsp;&nbsp;href&nbsp;CDATA&nbsp;#REQUIRED<br>
+&nbsp;&nbsp;&nbsp;&nbsp;href&nbsp;CDATA&nbsp;#IMPLIED<br>
 &gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;blk_nte_main&nbsp;(blk_txt&nbsp;|&nbsp;blk_blt&nbsp;|&nbsp;blk_itm&nbsp;|&nbsp;blk_dsp&nbsp;|&nbsp;blk_vrb&nbsp;|&nbsp;blk_qtn)+&gt;<br>

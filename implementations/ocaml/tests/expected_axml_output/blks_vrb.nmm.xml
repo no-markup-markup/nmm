@@ -147,13 +147,25 @@
 <cs_txt_unit_wysiwyg>Furthermore, each item can be </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>named</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>named</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg> and </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
-<cs_txt_unit_emph>referred to</cs_txt_unit_emph>
+<cs_txt_unit_emph>
+<cs_emph_units>
+<cu_emph_unit_std>
+<cs_emph_unit_std>referred to</cs_emph_unit_std>
+</cu_emph_unit_std>
+</cs_emph_units>
+</cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
 <cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>

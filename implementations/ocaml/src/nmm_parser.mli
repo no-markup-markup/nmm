@@ -47,6 +47,7 @@ type token =
   | AUTHOR_COLON_NL_TAB
   | DATE_COLON_NL_TAB
   | ABSTRACT_COLON_NL_TAB
+  | STAR_TAB
   | VRB_LINE of string
   | PREAMBLE_LINE of string
   | ESC_CHAR of string
@@ -67,5 +68,3 @@ type token =
 
 val main :
   (Stdlib.Lexing.lexbuf -> token) -> Stdlib.Lexing.lexbuf -> Doc_types.tr_doc
-
-

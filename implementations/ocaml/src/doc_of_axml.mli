@@ -13,4 +13,8 @@ val f_tr_doc_of_axml : Xml.xml -> Doc_types.tr_doc
 
     Ideally, if [doc] is an object of type {!type:Doc_types.tr_doc}, then
     [f_tr_doc_of_axml (]{!val:Axml_of_doc.axml_of_tr_doc}[ doc)] should evaluate
-    to [doc]. *)
+    to [doc].
+
+    Test of this property is included in {!val:Test.test_with_nmm_file},
+    {!val:Test.test_with_axml_file}, and {!val:Test.test_with_legacy_axml_file}.
+ *)

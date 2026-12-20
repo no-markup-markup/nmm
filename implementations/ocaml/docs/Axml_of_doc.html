@@ -23,6 +23,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -57,6 +58,9 @@
     also an instance of <a href="specs/axml.dtd.txt">axml.dtd</a>, then
     <code class="code">axml_of_tr_doc&nbsp;(</code><a href="Doc_of_axml.html#VALf_tr_doc_of_axml"><code class="code"><span class="constructor">Doc_of_axml</span>.f_tr_doc_of_axml</code></a><code class="code">&nbsp;axml)</code> should
     evaluate to <code class="code">axml</code>.</p>
+
+<p>Test of this property is included in <a href="Test.html#VALtest_with_nmm_file"><code class="code"><span class="constructor">Test</span>.test_with_nmm_file</code></a>,
+    <a href="Test.html#VALtest_with_axml_file"><code class="code"><span class="constructor">Test</span>.test_with_axml_file</code></a>, and <a href="Test.html#VALtest_with_legacy_axml_file"><code class="code"><span class="constructor">Test</span>.test_with_legacy_axml_file</code></a>.</p>
 </div>
 </div>
 
@@ -68,8 +72,19 @@
 
 <pre><span id="VALaxml_schema"><span class="keyword">val</span> <a href="code_VALAxml_of_doc.axml_schema.html">axml_schema</a></span> : <code class="type">unit -&gt; string</code></pre><div class="info ">
 <div class="info-desc">
-<p><code class="code">axml_schema&nbsp;()</code> evaluates to a string-representation of
+<p><code class="code">axml_schema&nbsp;()</code> evaluates to a string representing
     <a href="specs/axml.dtd.txt">axml.dtd</a>.</p>
+</div>
+</div>
+
+<pre><span id="EXCEPTIONError"><span class="keyword">exception</span> Error</span> <span class="keyword">of</span> <code class="type">string</code></pre>
+
+<pre><span id="VALlegacy_axml_of_axml"><span class="keyword">val</span> <a href="code_VALAxml_of_doc.legacy_axml_of_axml.html">legacy_axml_of_axml</a></span> : <code class="type">Xml.xml -&gt; Xml.xml</code></pre>
+<pre><span id="VALaxml_of_legacy_axml"><span class="keyword">val</span> <a href="code_VALAxml_of_doc.axml_of_legacy_axml.html">axml_of_legacy_axml</a></span> : <code class="type">Xml.xml -&gt; Xml.xml</code></pre>
+<pre><span id="VALlegacy_axml_schema"><span class="keyword">val</span> <a href="code_VALAxml_of_doc.legacy_axml_schema.html">legacy_axml_schema</a></span> : <code class="type">unit -&gt; string</code></pre><div class="info ">
+<div class="info-desc">
+<p><code class="code">legacy_axml_schema&nbsp;()</code> evaluates to a string representing
+    <a href="specs/legacy_axml.dtd.txt">legacy_axml.dtd</a>.</p>
 </div>
 </div>
 </body></html>

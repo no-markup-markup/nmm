@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -31,4 +32,4 @@
   <span class="keyword">match</span> doc_settings.endnotes_hdr <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> []
   <span class="keywordsign">|</span> <span class="constructor">Some</span> hdr <span class="keywordsign">-&gt;</span>
-      lines_of_string doc_settings.doc_width (indent_of_path doc_settings path) hdr</code></body></html>
+      lines_of_string doc_settings (indent_of_path doc_settings path) hdr</code></body></html>

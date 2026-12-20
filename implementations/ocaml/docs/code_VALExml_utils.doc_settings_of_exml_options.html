@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -43,9 +44,4 @@
     <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> doc_settings.expand_tag
     <span class="keywordsign">|</span> <span class="constructor">Some</span> path <span class="keywordsign">-&gt;</span> <span class="constructor">Tags</span>.expander_of_file path
   <span class="keyword">in</span>
-  {
-    doc_settings <span class="keyword">with</span>
-    expand_tag = expand_tag;
-    auto_numbering = auto_numbering;
-    allow_custom_numbering = allow_custom_numbering;
-  }</code></body></html>
+  { doc_settings <span class="keyword">with</span> expand_tag; auto_numbering; allow_custom_numbering }</code></body></html>

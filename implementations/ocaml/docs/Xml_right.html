@@ -23,6 +23,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -94,6 +95,9 @@
 <p>Ideally, if <code class="code">xml</code> is an object of type <code class="code"><span class="constructor">Xml</span>.xml</code>, both
     <code class="code">parse_string&nbsp;print_tokens&nbsp;(to_string&nbsp;xml)</code> and
     <code class="code">parse_string&nbsp;print_tokens&nbsp;(to_string_fmt&nbsp;xml)</code> should evaluate to <code class="code">xml</code>.</p>
+
+<p>Test of this property is included in <a href="Test.html#VALtest_with_nmm_file"><code class="code"><span class="constructor">Test</span>.test_with_nmm_file</code></a>,
+    <a href="Test.html#VALtest_with_axml_file"><code class="code"><span class="constructor">Test</span>.test_with_axml_file</code></a>, and <a href="Test.html#VALtest_with_legacy_axml_file"><code class="code"><span class="constructor">Test</span>.test_with_legacy_axml_file</code></a>.</p>
 <h3 id="2_PCDATA">PCDATA</h3>
 <pre><span id="VALpcdata_of_string"><span class="keyword">val</span> <a href="code_VALXml_right.pcdata_of_string.html">pcdata_of_string</a></span> : <code class="type">string -&gt; string</code></pre><div class="info ">
 <div class="info-desc">

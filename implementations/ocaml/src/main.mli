@@ -42,15 +42,14 @@ val default_css : unit -> string
 (** [default_css ()] evaluates to {!val:Html_utils.default_css}[ "6ch" "0"]. *)
 
 val internal_css_of_nmm : Common_utils.t_html_options -> string -> string
-
 val html_body_of_nmm : Common_utils.t_html_options -> string -> string
 
 (* axml *)
 
 val doc_of_axml : string -> Doc_types.tr_doc
 (** [doc_of_axml "path/to/file"] evaluates to
-    {!val:Doc_of_axml.f_tr_doc_of_axml}[ (]{!val:Xml_right.parse_file}[ false
-                                                                       "path/to/file")].
+    {!val:Doc_of_axml.f_tr_doc_of_axml}[ (]{!val:Xml_right.parse_file}
+    [ false "path/to/file")].
 
     [doc_of_axml "-"] evaluates to
     {!val:Doc_of_axml.f_tr_doc_of_axml}[ (]{!val:Xml_right.parse_stdin}[ false)].
@@ -71,11 +70,8 @@ val html_of_axml : Common_utils.t_html_options -> string -> string
 val axml_of_nmm : Common_utils.t_axml_options -> string -> string
 (** [axml_of_nmm path] evaluates to [axml_of_doc (doc_of_nmm path)]. *)
 
-val internal_css_of_axml: Common_utils.t_html_options -> string -> string
-
+val internal_css_of_axml : Common_utils.t_html_options -> string -> string
 val html_body_of_axml : Common_utils.t_html_options -> string -> string
-
-
 val normalize_axml_file : string -> string
 
 (* exml *)
@@ -101,7 +97,6 @@ val validate_xml : string -> string -> string
     it calls [Dtd.prove] for proving (or disproving) that xml-file.xml is an
     instance of xml-schema.dtd. *)
 
-
 (* exml- and axml-validation *)
 
 val exml_schema_string : unit -> string
@@ -110,11 +105,36 @@ val exml_schema_string : unit -> string
 val axml_schema_string : unit -> string
 (** [axml_schema_string ()] evaluates to {!val:Axml_of_doc.axml_schema}[ ()]. *)
 
-
 val validate_exml : Xml.xml -> unit
-
 val validate_axml : Xml.xml -> unit
-
 val validate_exml_file : string -> unit
-
 val validate_axml_file : string -> unit
+
+(* nmm_of_nmm *)
+
+val nmm_of_nmm : Common_utils.t_nmm_options -> string -> string
+(** [nmm_of_nmm options path] evaluates to a string representing a
+    version of the nmm-file located at [path], formatted according to [options].
+
+    It calls {!val:Compiler_of_doc.nmm_of_tr_doc}. *)
+
+val nmm_of_axml : Common_utils.t_nmm_options -> string -> string
+
+(* legacy axml *)
+
+val legacy_axml_schema_string : unit -> string
+(** [axml_schema_string ()] evaluates to {!val:Axml_of_doc.legacy_axml_schema}[ ()]. *)
+
+val validate_legacy_axml : Xml.xml -> unit
+val validate_legacy_axml_file : string -> unit
+
+val legacy_axml_of_nmm : Common_utils.t_axml_options -> string -> string
+
+val txt_of_legacy_axml : Common_utils.t_txt_options -> string -> string
+
+val html_of_legacy_axml : Common_utils.t_html_options -> string -> string
+val internal_css_of_legacy_axml : Common_utils.t_html_options -> string -> string
+val html_body_of_legacy_axml : Common_utils.t_html_options -> string -> string
+
+val exml_of_legacy_axml : Common_utils.t_exml_options -> string -> string
+

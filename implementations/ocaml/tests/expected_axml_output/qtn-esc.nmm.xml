@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<cr_doc>
+<cu_doc_main_blks>
+<cs_blks>
+<cu_blk_qtn>
+<cs_blk_qtn>
+<cs_qtn_lines>
+<cu_qtn_line_std>
+<cs_qtn_line_std>
+<cs_qtn_units>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>An escaped star: </cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_esc>
+<cs_qtn_unit_esc>*</cs_qtn_unit_esc>
+</cu_qtn_unit_esc>
+</cs_qtn_units>
+</cs_qtn_line_std>
+</cu_qtn_line_std>
+</cs_qtn_lines>
+</cs_blk_qtn>
+</cu_blk_qtn>
+</cs_blks>
+</cu_doc_main_blks>
+</cr_doc>

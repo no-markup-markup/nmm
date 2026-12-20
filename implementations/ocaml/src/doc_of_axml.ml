@@ -71,11 +71,11 @@ and f_ts_preamble_opt_of_xml_list (xml_list : Xml.xml list) :
                (String.concat ""
                   [ "unexcpected element: "; string_of_xml_list [ xml ] ])))
 
-
-and f_ts_preamble_lines_of_xml_list (xml_list : Xml.xml list) : ts_preamble_lines =
+and f_ts_preamble_lines_of_xml_list (xml_list : Xml.xml list) :
+    ts_preamble_lines =
   match xml_list with
   | [] -> raise (Error "empty preamble")
-  | [xml] -> (
+  | [ xml ] -> (
       match xml with
       | Xml.Element ("cs_preamble_lines", [], xmls) ->
           Cs_preamble_lines (List.map f_ts_preamble_line_of_xml xmls)
@@ -83,14 +83,13 @@ and f_ts_preamble_lines_of_xml_list (xml_list : Xml.xml list) : ts_preamble_line
           raise
             (Error
                (String.concat ""
-                  [ "unexcpected element: "; string_of_xml_list [ xml ] ]))
-  )
+                  [ "unexcpected element: "; string_of_xml_list [ xml ] ])))
   | _ :: _ ->
       raise
         (Error
            (String.concat ""
               [ "unexcpected element: "; string_of_xml_list xml_list ]))
- 
+
 and f_ts_preamble_line_of_xml (xml : Xml.xml) : ts_preamble_line =
   match xml with
   | Xml.Element ("cs_preamble_line", [], xmls) ->
@@ -612,6 +611,10 @@ and f_ts_txt_units_of_xml (nte_count : int) (xml : Xml.xml) : ts_txt_units * int
                      (f_ts_txt_unit_nte_inline_of_xml nte_nr xml)
                   :: acc)
                   (nte_nr + 1)
+            | Xml.Element ("cu_txt_unit_esc", [], [ xml ]) ->
+                aux tl
+                  (Cu_txt_unit_esc (f_ts_txt_unit_esc_of_xml xml) :: acc)
+                  nte_nr
             | _ ->
                 raise
                   (Error
@@ -641,6 +644,8 @@ and f_tu_txt_unit_of_xml (nte_count : int) (xml : Xml.xml) : tu_txt_unit =
       Cu_txt_unit_nte_ref (f_ts_txt_unit_nte_ref_of_xml nte_count xml)
   | Xml.Element ("cu_txt_unit_nte_inline", [], [ xml ]) ->
       Cu_txt_unit_nte_inline (f_ts_txt_unit_nte_inline_of_xml nte_count xml)
+  | Xml.Element ("cu_txt_unit_esc", [], [ xml ]) ->
+      Cu_txt_unit_esc (f_ts_txt_unit_esc_of_xml xml)
   | _ ->
       raise
         (Error
@@ -665,13 +670,58 @@ and f_ts_txt_unit_wysiwyg_of_xml (xml : Xml.xml) : ts_txt_unit_wysiwyg =
 
 and f_ts_txt_unit_emph_of_xml (xml : Xml.xml) : ts_txt_unit_emph =
   match xml with
-  | Xml.Element ("cs_txt_unit_emph", [], pcdata_list) ->
-      Cs_txt_unit_emph (f_string_of_pcdata_list pcdata_list)
+  | Xml.Element ("cs_txt_unit_emph", [], [ x ]) ->
+      Cs_txt_unit_emph (f_ts_emph_units_of_xml x)
   | _ ->
       raise
         (Error
            (String.concat ""
               [ "expected cs_txt_unit_emph; got: "; string_of_xml_list [ xml ] ]))
+
+and f_ts_emph_units_of_xml (xml : Xml.xml) : ts_emph_units =
+  match xml with
+  | Xml.Element ("cs_emph_units", [], xml_list) ->
+      Cs_emph_units (List.map f_tu_emph_unit_of_xml xml_list)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cs_emph_units; got: "; string_of_xml_list [ xml ] ]))
+
+and f_tu_emph_unit_of_xml (xml : Xml.xml) : tu_emph_unit =
+  match xml with
+  | Xml.Element ("cu_emph_unit_std", [], [ x ]) ->
+      Cu_emph_unit_std (f_ts_emph_unit_std_of_xml x)
+  | Xml.Element ("cu_emph_unit_esc", [], [ x ]) ->
+      Cu_emph_unit_esc (f_ts_emph_unit_esc_of_xml x)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [
+                "expected cu_emph_unit_std or cu_emph_unit_esc; got: ";
+                string_of_xml_list [ xml ];
+              ]))
+
+and f_ts_emph_unit_std_of_xml (xml : Xml.xml) : ts_emph_unit_std =
+  match xml with
+  | Xml.Element ("cs_emph_unit_std", [], pcdata_list) ->
+      Cs_emph_unit_std (f_string_of_pcdata_list pcdata_list)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cs_emph_unit_std; got: "; string_of_xml_list [ xml ] ]))
+
+and f_ts_emph_unit_esc_of_xml (xml : Xml.xml) : ts_emph_unit_esc =
+  match xml with
+  | Xml.Element ("cs_emph_unit_esc", [], pcdata_list) ->
+      Cs_emph_unit_esc (f_string_of_pcdata_list pcdata_list)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cs_emph_unit_esc; got: "; string_of_xml_list [ xml ] ]))
 
 and f_ts_txt_unit_c_ref_of_xml (xml : Xml.xml) : ts_txt_unit_c_ref =
   match xml with
@@ -712,6 +762,16 @@ and f_ts_txt_unit_nte_inline_of_xml (nte_count : int) (xml : Xml.xml) :
                 "expected cs_txt_unit_nte_ref; got: ";
                 string_of_xml_list [ xml ];
               ]))
+
+and f_ts_txt_unit_esc_of_xml (xml : Xml.xml) : ts_txt_unit_esc =
+  match xml with
+  | Xml.Element ("cs_txt_unit_esc", [], pcdata_list) ->
+      Cs_txt_unit_esc (f_string_of_pcdata_list pcdata_list)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cs_txt_unit_esc; got: "; string_of_xml_list [ xml ] ]))
 
 and f_ts_txt_units_of_xml_list (nte_count : int) (xml_list : Xml.xml list) :
     ts_txt_units * int =
@@ -813,6 +873,8 @@ and f_tu_qtn_unit_of_xml (xml : Xml.xml) : tu_qtn_unit =
       Cu_qtn_unit_wysiwyg (f_ts_qtn_unit_wysiwyg_of_xml x)
   | Xml.Element ("cu_qtn_unit_emph", [], [ x ]) ->
       Cu_qtn_unit_emph (f_ts_qtn_unit_emph_of_xml x)
+  | Xml.Element ("cu_qtn_unit_esc", [], [ x ]) ->
+      Cu_qtn_unit_esc (f_ts_qtn_unit_esc_of_xml x)
   | _ ->
       raise
         (Error
@@ -837,13 +899,23 @@ and f_ts_qtn_unit_wysiwyg_of_xml (xml : Xml.xml) : ts_qtn_unit_wysiwyg =
 
 and f_ts_qtn_unit_emph_of_xml (xml : Xml.xml) : ts_qtn_unit_emph =
   match xml with
-  | Xml.Element ("cs_qtn_unit_emph", [], pcdata_list) ->
-      Cs_qtn_unit_emph (f_string_of_pcdata_list pcdata_list)
+  | Xml.Element ("cs_qtn_unit_emph", [], [ x ]) ->
+      Cs_qtn_unit_emph (f_ts_emph_units_of_xml x)
   | _ ->
       raise
         (Error
            (String.concat ""
               [ "expected cs_qtn_unit_emph; got: "; string_of_xml_list [ xml ] ]))
+
+and f_ts_qtn_unit_esc_of_xml (xml : Xml.xml) : ts_qtn_unit_esc =
+  match xml with
+  | Xml.Element ("cs_qtn_unit_esc", [], pcdata_list) ->
+      Cs_qtn_unit_esc (f_string_of_pcdata_list pcdata_list)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cs_qtn_unit_esc; got: "; string_of_xml_list [ xml ] ]))
 
 (* blk_blt *)
 
@@ -885,9 +957,9 @@ and f_tr_blk_itm_of_xml (nte_count : int) (xml : Xml.xml) : tr_blk_itm * int =
 and f_tr_blk_nte_of_xml (xml : Xml.xml) : tr_blk_nte =
   match xml with
   | Xml.Element ("cr_blk_nte", [], xml_list) ->
-      let id, id_tl = f_nte_id_of_xml_list xml_list in
-      let blks, _ = f_ts_blks_of_xml_list 0 id_tl in
-      { fld_blk_nte_id = id; fld_blk_nte_main = blks }
+      let id_opt, id_opt_tl = f_nte_id_opt_of_xml_list xml_list in
+      let blks, _ = f_ts_blks_of_xml_list 0 id_opt_tl in
+      { fld_blk_nte_id = id_opt; fld_blk_nte_main = blks }
   | _ ->
       raise
         (Error
@@ -1067,10 +1139,14 @@ and f_itm_tag_or_id_opt_of_xml_list (xml_list : Xml.xml list) :
 
 (* id *)
 
-and f_nte_id_of_xml_list (xml_list : Xml.xml list) : tr_id * Xml.xml list =
+and f_nte_id_opt_of_xml_list (xml_list : Xml.xml list) :
+    tr_id option * Xml.xml list =
   match xml_list with
-  | hd :: tl -> (f_tr_id_of_xml hd, tl)
-  | _ -> raise (Error "blk_nte cannot be empty")
+  | [] -> (None, xml_list)
+  | hd :: tl -> (
+      match hd with
+      | Xml.Element ("cr_id", _, _) -> (Some (f_tr_id_of_xml hd), tl)
+      | _ -> (None, xml_list))
 
 and f_dsp_id_opt_of_xml_list (xml_list : Xml.xml list) :
     tr_id option * Xml.xml list =
@@ -1159,8 +1235,7 @@ and f_ts_c_ref_of_xml (xml : Xml.xml) : ts_c_ref =
 and f_ts_nte_ref_of_xml (nte_count : int) (xml : Xml.xml) : ts_nte_ref =
   match xml with
   | Xml.Element ("cs_nte_ref", [], [ xml ]) ->
-      Cs_nte_ref
-        (f_tr_id_of_xml xml, Cs_int nte_count)
+      Cs_nte_ref (f_tr_id_of_xml xml, Cs_int nte_count)
   | _ ->
       raise
         (Error
@@ -1172,9 +1247,7 @@ and f_ts_nte_ref_of_xml (nte_count : int) (xml : Xml.xml) : ts_nte_ref =
 and f_ts_nte_inline_of_xml_list (nte_count : int) (xml_list : Xml.xml list) :
     ts_nte_inline =
   match f_ts_blks_of_xml_list nte_count xml_list with
-  | blks, nte_nr ->
-      Cs_nte_inline (blks, Cs_int nte_nr)
-
+  | blks, nte_nr -> Cs_nte_inline (blks, Cs_int nte_nr)
 
 (* lbl *)
 

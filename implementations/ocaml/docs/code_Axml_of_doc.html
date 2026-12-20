@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -77,17 +78,21 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <span class="keyword">and</span>&nbsp;xml_of_ts_preamble&nbsp;(preamble&nbsp;:&nbsp;ts_preamble)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;preamble&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_preamble</span>&nbsp;(preamble_lines&nbsp;:&nbsp;ts_preamble_lines)&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_preamble"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_preamble_lines&nbsp;preamble_lines&nbsp;])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"cs_preamble"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_preamble_lines&nbsp;preamble_lines&nbsp;])<br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_ts_preamble_lines&nbsp;(preamble_lines&nbsp;:&nbsp;ts_preamble_lines)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;preamble_lines&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_preamble_lines</span>&nbsp;(preamble_line_list&nbsp;:&nbsp;ts_preamble_line&nbsp;list)&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_preamble_lines"</span>,&nbsp;[],&nbsp;<span class="constructor">List</span>.map&nbsp;xml_of_ts_preamble_line&nbsp;preamble_line_list)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cs_preamble_lines"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.map&nbsp;xml_of_ts_preamble_line&nbsp;preamble_line_list&nbsp;)<br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_ts_preamble_line&nbsp;(preamble_line&nbsp;:&nbsp;ts_preamble_line)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;preamble_line&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_preamble_line</span>&nbsp;(s&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_preamble_line"</span>,&nbsp;&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;s&nbsp;])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_preamble_line"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;s&nbsp;])<br>
 <br>
 <span class="comment">(*&nbsp;title&nbsp;*)</span><br>
 <br>
@@ -316,6 +321,8 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_txt_unit_nte_inline</span>&nbsp;(b&nbsp;:&nbsp;ts_txt_unit_nte_inline)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"cu_txt_unit_nte_inline"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_txt_unit_nte_inline&nbsp;b&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_txt_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;ts_txt_unit_esc)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_txt_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_txt_unit_esc&nbsp;b&nbsp;])<br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_ts_txt_unit_wysiwyg&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_wysiwyg)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
@@ -324,8 +331,8 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_ts_txt_unit_emph&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_emph)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_emph</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_txt_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;b&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_emph</span>&nbsp;(emph_units&nbsp;:&nbsp;ts_emph_units)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_txt_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_emph_units&nbsp;emph_units&nbsp;])<br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_ts_txt_unit_c_ref&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_c_ref)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
@@ -341,6 +348,36 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_nte_inline</span>&nbsp;(b&nbsp;:&nbsp;ts_nte_inline)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_txt_unit_nte_inline"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_nte_inline&nbsp;b&nbsp;])<br>
+<br>
+<span class="keyword">and</span>&nbsp;xml_of_ts_txt_unit_esc&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_esc)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_txt_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;b&nbsp;])<br>
+<br>
+<span class="keyword">and</span>&nbsp;xml_of_ts_emph_units&nbsp;(emph_units&nbsp;:&nbsp;ts_emph_units)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;emph_units&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_emph_units</span>&nbsp;emph_unit_list&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"cs_emph_units"</span>,&nbsp;[],&nbsp;<span class="constructor">List</span>.map&nbsp;xml_of_tu_emph_unit&nbsp;emph_unit_list)<br>
+<br>
+<span class="keyword">and</span>&nbsp;xml_of_tu_emph_unit&nbsp;(emph_unit&nbsp;:&nbsp;tu_emph_unit)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;emph_unit&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_emph_unit_std</span>&nbsp;emph_unit_std&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"cu_emph_unit_std"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_emph_unit_std&nbsp;emph_unit_std&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_emph_unit_esc</span>&nbsp;emph_unit_esc&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"cu_emph_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_emph_unit_esc&nbsp;emph_unit_esc&nbsp;])<br>
+<br>
+<span class="keyword">and</span>&nbsp;xml_of_ts_emph_unit_std&nbsp;(std&nbsp;:&nbsp;ts_emph_unit_std)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;std&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_emph_unit_std</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_emph_unit_std"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;s&nbsp;])<br>
+<br>
+<span class="keyword">and</span>&nbsp;xml_of_ts_emph_unit_esc&nbsp;(esc&nbsp;:&nbsp;ts_emph_unit_esc)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;esc&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_emph_unit_esc</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_emph_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;s&nbsp;])<br>
 <br>
 <span class="comment">(*&nbsp;blk_qtn&nbsp;*)</span><br>
 <br>
@@ -383,6 +420,8 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_qtn_unit_wysiwyg"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_qtn_unit_wysiwyg&nbsp;b&nbsp;])<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_qtn_unit_emph</span>&nbsp;(b&nbsp;:&nbsp;ts_qtn_unit_emph)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_qtn_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_qtn_unit_emph&nbsp;b&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_qtn_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;ts_qtn_unit_esc)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_qtn_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_qtn_unit_esc&nbsp;b&nbsp;])<br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_ts_qtn_unit_wysiwyg&nbsp;(a&nbsp;:&nbsp;ts_qtn_unit_wysiwyg)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
@@ -391,8 +430,13 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_ts_qtn_unit_emph&nbsp;(a&nbsp;:&nbsp;ts_qtn_unit_emph)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_qtn_unit_emph</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_qtn_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;b&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_qtn_unit_emph</span>&nbsp;(emph_units&nbsp;:&nbsp;ts_emph_units)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_qtn_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_emph_units&nbsp;emph_units&nbsp;])<br>
+<br>
+<span class="keyword">and</span>&nbsp;xml_of_ts_qtn_unit_esc&nbsp;(a&nbsp;:&nbsp;ts_qtn_unit_esc)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_qtn_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_qtn_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;b&nbsp;])<br>
 <br>
 <span class="comment">(*&nbsp;blk_blt&nbsp;*)</span><br>
 <br>
@@ -416,13 +460,14 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <span class="comment">(*&nbsp;blk_nte&nbsp;*)</span><br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_tr_blk_nte&nbsp;(blk_nte&nbsp;:&nbsp;tr_blk_nte)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
-&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cr_blk_nte"</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_of_tr_id&nbsp;blk_nte.fld_blk_nte_id;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_of_ts_blks&nbsp;blk_nte.fld_blk_nte_main;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;)<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;blk_nte.fld_blk_nte_id&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;id&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cr_blk_nte"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;xml_of_tr_id&nbsp;id;&nbsp;xml_of_ts_blks&nbsp;blk_nte.fld_blk_nte_main&nbsp;]&nbsp;)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cr_blk_nte"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_blks&nbsp;blk_nte.fld_blk_nte_main&nbsp;])<br>
 <br>
 <span class="comment">(*&nbsp;blk_dsp&nbsp;*)</span><br>
 <br>
@@ -657,6 +702,238 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <span class="comment">(*&nbsp;axml.dtd&nbsp;*)</span><br>
 <br>
 <span class="keyword">let</span>&nbsp;axml_schema&nbsp;()&nbsp;:&nbsp;string&nbsp;=<br>
+&nbsp;&nbsp;<span class="string">"<br>
+&lt;!ELEMENT&nbsp;cr_doc&nbsp;(cs_preamble?,&nbsp;cs_title?,&nbsp;cs_authors?,&nbsp;(cu_date_auto&nbsp;|&nbsp;cu_date_custom)?,&nbsp;cs_abstract?,&nbsp;(cu_doc_main_chs&nbsp;|&nbsp;cu_doc_main_secs&nbsp;|&nbsp;cu_doc_main_pars&nbsp;|&nbsp;cu_doc_main_blks),&nbsp;cs_refs?)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_preamble&nbsp;(cs_preamble_lines)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_preamble_lines&nbsp;(cs_preamble_line*)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_preamble_line&nbsp;(#PCDATA)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_title&nbsp;(#PCDATA)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_authors&nbsp;(cs_author+)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_author&nbsp;(#PCDATA)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_date_auto&nbsp;(cs_date_auto)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_date_custom&nbsp;(cs_date_custom)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_abstract&nbsp;(cs_blks)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cu_doc_main_chs&nbsp;(cs_chs)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_doc_main_secs&nbsp;(cs_secs)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_doc_main_pars&nbsp;(cs_pars)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_doc_main_blks&nbsp;(cs_blks)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_refs&nbsp;(cs_blks)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_chs&nbsp;(cr_ch+)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_secs&nbsp;(cr_sec+)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_pars&nbsp;((cu_par_std&nbsp;|&nbsp;cu_par_rpt)+)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_blks&nbsp;(cu_blk_txt&nbsp;|&nbsp;cu_blk_blt&nbsp;|&nbsp;cu_blk_itm&nbsp;|&nbsp;cu_blk_dsp&nbsp;|&nbsp;cu_blk_vrb&nbsp;|&nbsp;cu_blk_nte&nbsp;|&nbsp;cu_blk_qtn)+&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cr_ch&nbsp;((cu_tag_or_id_tag&nbsp;|&nbsp;cu_tag_or_id_id)?,&nbsp;cs_hdr?,&nbsp;(cu_secs_pars_or_blks_secs&nbsp;|&nbsp;cu_secs_pars_or_blks_pars&nbsp;|&nbsp;cu_secs_pars_or_blks_blks))&gt;<br>
+&lt;!ELEMENT&nbsp;cr_sec&nbsp;((cu_tag_or_id_tag&nbsp;|&nbsp;cu_tag_or_id_id)?,&nbsp;cs_hdr?,&nbsp;(cu_pars_or_blks_pars&nbsp;|&nbsp;cu_pars_or_blks_blks))&gt;<br>
+&lt;!ELEMENT&nbsp;cu_par_std&nbsp;(cr_par_std)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_par_rpt&nbsp;(cs_par_rpt)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_par_rpt&nbsp;(cr_id)&gt;<br>
+&lt;!ELEMENT&nbsp;cr_par_std&nbsp;((cu_tag_or_id_tag&nbsp;|&nbsp;cu_tag_or_id_id)?,&nbsp;cs_hdr?,&nbsp;cs_blks)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cu_secs_pars_or_blks_secs&nbsp;(cs_secs)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_secs_pars_or_blks_pars&nbsp;(cs_pars)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_secs_pars_or_blks_blks&nbsp;(cs_blks)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cu_pars_or_blks_pars&nbsp;(cs_pars)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_pars_or_blks_blks&nbsp;(cs_blks)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cu_blk_txt&nbsp;(cs_blk_txt)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_blk_blt&nbsp;(cs_blk_blt)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_blk_itm&nbsp;(cr_blk_itm)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_blk_dsp&nbsp;(cs_blk_dsp)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_blk_vrb&nbsp;(cs_blk_vrb)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_blk_nte&nbsp;(cr_blk_nte)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_blk_qtn&nbsp;(cs_blk_qtn)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_blk_txt&nbsp;(cs_txt_lines)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_blk_blt&nbsp;(cs_blks)&gt;<br>
+&lt;!ELEMENT&nbsp;cr_blk_itm&nbsp;((cu_lbl_auto&nbsp;|&nbsp;cu_lbl_custom),&nbsp;(cu_tag_or_id_tag&nbsp;|&nbsp;cu_tag_or_id_id)?,&nbsp;cs_blks)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_blk_dsp&nbsp;(cs_dsp_lines)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_blk_vrb&nbsp;(cs_vrb_lines)&gt;<br>
+&lt;!ELEMENT&nbsp;cr_blk_nte&nbsp;(cr_id?,&nbsp;cs_blks)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_blk_qtn&nbsp;(cs_qtn_lines)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_txt_lines&nbsp;(cs_txt_line+)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_txt_line&nbsp;(cs_txt_units)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_vrb_lines&nbsp;(cs_vrb_line+)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_vrb_line&nbsp;(#PCDATA)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_qtn_lines&nbsp;(cu_qtn_line_std&nbsp;|&nbsp;cu_qtn_line_br)+&gt;<br>
+&lt;!ELEMENT&nbsp;cu_qtn_line_std&nbsp;(cs_qtn_line_std)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_qtn_line_br&nbsp;(cs_qtn_line_br)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_qtn_line_std&nbsp;(cs_qtn_units)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_qtn_line_br&nbsp;(cs_qtn_units)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_txt_units&nbsp;(cu_txt_unit_wysiwyg&nbsp;|&nbsp;cu_txt_unit_emph&nbsp;|&nbsp;cu_txt_unit_c_ref&nbsp;|&nbsp;cu_txt_unit_nte_ref&nbsp;|&nbsp;cu_txt_unit_nte_inline&nbsp;|&nbsp;cu_txt_unit_esc)+&gt;<br>
+&lt;!ELEMENT&nbsp;cs_qtn_units&nbsp;(cu_qtn_unit_wysiwyg&nbsp;|&nbsp;cu_qtn_unit_emph&nbsp;|&nbsp;cu_qtn_unit_esc)*&gt;<br>
+&lt;!ELEMENT&nbsp;cs_dsp_lines&nbsp;(cu_dsp_line_no_lbl&nbsp;|&nbsp;cu_dsp_line_lbld)+&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cu_dsp_line_no_lbl&nbsp;(cs_dsp_line_no_lbl)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_dsp_line_lbld&nbsp;(cr_dsp_line_lbld)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_dsp_line_no_lbl&nbsp;(cs_txt_units)&gt;<br>
+&lt;!ELEMENT&nbsp;cr_dsp_line_lbld&nbsp;((cu_lbl_auto&nbsp;|&nbsp;cu_lbl_custom),&nbsp;cr_id?,&nbsp;cs_txt_units)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cu_txt_unit_wysiwyg&nbsp;(cs_txt_unit_wysiwyg)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_txt_unit_emph&nbsp;(cs_txt_unit_emph)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_txt_unit_c_ref&nbsp;(cs_txt_unit_c_ref)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_txt_unit_nte_ref&nbsp;(cs_txt_unit_nte_ref)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_txt_unit_nte_inline&nbsp;(cs_txt_unit_nte_inline)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_txt_unit_esc&nbsp;(cs_txt_unit_esc)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_txt_unit_wysiwyg&nbsp;(#PCDATA)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_txt_unit_emph&nbsp;(cs_emph_units)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_txt_unit_c_ref&nbsp;(cs_c_ref)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_txt_unit_nte_ref&nbsp;(cs_nte_ref)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_txt_unit_nte_inline&nbsp;(cs_blks)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_txt_unit_esc&nbsp;(#PCDATA)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_emph_units&nbsp;(cu_emph_unit_std&nbsp;|&nbsp;cu_emph_unit_esc)+&gt;<br>
+&lt;!ELEMENT&nbsp;cu_emph_unit_std&nbsp;(cs_emph_unit_std)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_emph_unit_esc&nbsp;(cs_emph_unit_esc)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_emph_unit_std&nbsp;(#PCDATA)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_emph_unit_esc&nbsp;(#PCDATA)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cu_qtn_unit_wysiwyg&nbsp;(cs_qtn_unit_wysiwyg)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_qtn_unit_emph&nbsp;(cs_qtn_unit_emph)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_qtn_unit_esc&nbsp;(cs_qtn_unit_esc)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_qtn_unit_wysiwyg&nbsp;(#PCDATA)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_qtn_unit_emph&nbsp;(cs_emph_units)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_qtn_unit_esc&nbsp;(#PCDATA)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_c_ref&nbsp;(cr_id)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_nte_ref&nbsp;(cr_id)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cr_id&nbsp;(cs_tag,&nbsp;cs_name,&nbsp;(cu_scope_gbl&nbsp;|&nbsp;cu_scope_ch&nbsp;|&nbsp;cu_scope_sec&nbsp;|&nbsp;cu_scope_app&nbsp;|&nbsp;cu_scope_par)?)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_tag_or_id_tag&nbsp;(cs_tag)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_tag_or_id_id&nbsp;(cr_id)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_hdr&nbsp;(cs_txt_lines)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_lbl_auto&nbsp;(cs_lbl_auto)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_lbl_auto&nbsp;EMPTY&gt;<br>
+&lt;!ELEMENT&nbsp;cu_lbl_custom&nbsp;(cs_lbl_custom)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_lbl_custom&nbsp;(#PCDATA)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_tag&nbsp;(#PCDATA)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_name&nbsp;(#PCDATA)&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cu_scope_gbl&nbsp;EMPTY&gt;<br>
+&lt;!ELEMENT&nbsp;cu_scope_ch&nbsp;EMPTY&gt;<br>
+&lt;!ELEMENT&nbsp;cu_scope_sec&nbsp;EMPTY&gt;<br>
+&lt;!ELEMENT&nbsp;cu_scope_app&nbsp;EMPTY&gt;<br>
+&lt;!ELEMENT&nbsp;cu_scope_par&nbsp;EMPTY&gt;<br>
+<br>
+&lt;!ELEMENT&nbsp;cs_date_auto&nbsp;EMPTY&gt;<br>
+&lt;!ELEMENT&nbsp;cs_date_custom&nbsp;(#PCDATA)&gt;<br>
+"</span><br>
+<br>
+<span class="comment">(*&nbsp;legacy&nbsp;axml*)</span><br>
+<br>
+<span class="keyword">exception</span>&nbsp;<span class="constructor">Error</span>&nbsp;<span class="keyword">of</span>&nbsp;string<br>
+<br>
+<span class="keyword">let</span>&nbsp;default_blk_nte_id&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cr_id"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_tag"</span>,&nbsp;[],&nbsp;[&nbsp;<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;<span class="string">"NTE"</span>&nbsp;]);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_name"</span>,&nbsp;[],&nbsp;[&nbsp;<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;<span class="string">"_"</span>&nbsp;]);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;)<br>
+<br>
+<span class="keyword">let</span>&nbsp;<span class="keyword">rec</span>&nbsp;legacy_axml_of_axml&nbsp;(axml&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;axml&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_txt_unit_esc"</span>,&nbsp;attrs,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"cu_txt_unit_wysiwyg"</span>,&nbsp;attrs,&nbsp;<span class="constructor">List</span>.map&nbsp;legacy_axml_of_axml&nbsp;xml_list)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_txt_unit_esc"</span>,&nbsp;attrs,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"cs_txt_unit_wysiwyg"</span>,&nbsp;attrs,&nbsp;<span class="constructor">List</span>.map&nbsp;legacy_axml_of_axml&nbsp;xml_list)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_emph_units"</span>,&nbsp;attrs,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;(<span class="constructor">List</span>.map&nbsp;string_of_axml_emph&nbsp;xml_list))<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_qtn_unit_esc"</span>,&nbsp;attrs,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"cu_qtn_unit_wysiwyg"</span>,&nbsp;attrs,&nbsp;<span class="constructor">List</span>.map&nbsp;legacy_axml_of_axml&nbsp;xml_list)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_qtn_unit_esc"</span>,&nbsp;attrs,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"cs_qtn_unit_wysiwyg"</span>,&nbsp;attrs,&nbsp;<span class="constructor">List</span>.map&nbsp;legacy_axml_of_axml&nbsp;xml_list)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cr_blk_nte"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attrs,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_blks"</span>,&nbsp;blks_attrs,&nbsp;blks_xml_list)&nbsp;::&nbsp;tl&nbsp;)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cr_blk_nte"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attrs,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.map&nbsp;legacy_axml_of_axml<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(default_blk_nte_id<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_blks"</span>,&nbsp;blks_attrs,&nbsp;blks_xml_list)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::&nbsp;tl)&nbsp;)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;axml<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(el,&nbsp;attrs,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(el,&nbsp;attrs,&nbsp;<span class="constructor">List</span>.map&nbsp;legacy_axml_of_axml&nbsp;xml_list)<br>
+<br>
+<span class="keyword">and</span>&nbsp;string_of_axml_emph&nbsp;(axml_emph&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml)&nbsp;:&nbsp;string&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;axml_emph&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_emph_unit_std"</span>,&nbsp;_,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;(<span class="constructor">List</span>.map&nbsp;string_of_axml_emph&nbsp;xml_list)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_emph_unit_esc"</span>,&nbsp;_,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;(<span class="constructor">List</span>.map&nbsp;string_of_axml_emph&nbsp;xml_list)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_emph_unit_std"</span>,&nbsp;_,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;(<span class="constructor">List</span>.map&nbsp;string_of_axml_emph&nbsp;xml_list)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_emph_unit_esc"</span>,&nbsp;_,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;(<span class="constructor">List</span>.map&nbsp;string_of_axml_emph&nbsp;xml_list)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(element,&nbsp;_,&nbsp;_)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise&nbsp;(<span class="constructor">Error</span>&nbsp;(<span class="string">"unexpected&nbsp;element:&nbsp;"</span>&nbsp;^&nbsp;element))<br>
+<br>
+<span class="keyword">let</span>&nbsp;<span class="keyword">rec</span>&nbsp;axml_of_legacy_axml&nbsp;(legacy_axml&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;legacy_axml&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_txt_unit_emph"</span>,&nbsp;attrs,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cs_txt_unit_emph"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attrs,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cs_emph_units"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cu_emph_unit_std"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cs_emph_unit_std"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.map&nbsp;axml_of_legacy_axml&nbsp;xml_list&nbsp;);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_qtn_unit_emph"</span>,&nbsp;attrs,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cs_qtn_unit_emph"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attrs,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cs_emph_units"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cu_emph_unit_std"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cs_emph_unit_std"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.map&nbsp;axml_of_legacy_axml&nbsp;xml_list&nbsp;);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">PCData</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;legacy_axml<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(el,&nbsp;attrs,&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(el,&nbsp;attrs,&nbsp;<span class="constructor">List</span>.map&nbsp;axml_of_legacy_axml&nbsp;xml_list)<br>
+<br>
+<span class="keyword">let</span>&nbsp;legacy_axml_schema&nbsp;()&nbsp;:&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;<span class="string">"<br>
 &lt;!ELEMENT&nbsp;cr_doc&nbsp;(cs_preamble?,&nbsp;cs_title?,&nbsp;cs_authors?,&nbsp;(cu_date_auto&nbsp;|&nbsp;cu_date_custom)?,&nbsp;cs_abstract?,&nbsp;(cu_doc_main_chs&nbsp;|&nbsp;cu_doc_main_secs&nbsp;|&nbsp;cu_doc_main_pars&nbsp;|&nbsp;cu_doc_main_blks),&nbsp;cs_refs?)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_preamble&nbsp;(cs_preamble_lines)&gt;<br>

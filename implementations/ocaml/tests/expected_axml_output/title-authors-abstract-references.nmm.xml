@@ -191,7 +191,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>&apos;[ITM:in_abstract]&apos; -&gt; </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos;[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>in_abstract]&apos; -&gt; </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -297,7 +303,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>&apos;[ITM:in_abstract]&apos; -&gt; </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos;[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>in_abstract]&apos; -&gt; </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -320,7 +332,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>&apos;[ITM:second]&apos; -&gt; </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos;[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>second]&apos; -&gt; </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -343,7 +361,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>&apos;[ITM:another]&apos; -&gt; </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos;[ITM</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>:</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>another]&apos; -&gt; </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
