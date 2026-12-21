@@ -70,6 +70,7 @@ let exml_options : string list =
         "--numbering { a1i | ai1 | 1ai | 1ia | ia1 | i1a }";
         "--allow-custom-numbering";
         "--quiet";
+        "--blind";
       ];
     ]
 
@@ -161,7 +162,7 @@ let help_msg_of_command (command : string) : string =
       | "" -> String.concat "\n  " [ "Usage:"; usage_msg ]
       | s -> String.concat "\n  " [ "Usage:"; usage_msg; s ])
 
-type t_keyspecdoc = Arg.key * Arg.spec * Arg.doc
+(* ref *)
 
 let cmd_name : string ref = ref ""
 let path_to_nmm_file : string ref = ref ""
@@ -183,14 +184,15 @@ let help : bool ref = ref false
 let only_body : bool ref = ref false
 let only_css : bool ref = ref false
 let trim : bool ref = ref false
+let blind : bool ref = ref false
+
+(* t_keyspecdoc *)
+
+type t_keyspecdoc = Arg.key * Arg.spec * Arg.doc
+
 let keyspecdoc_help1 : t_keyspecdoc = ("-help", Arg.Set help, "")
 let keyspecdoc_help2 : t_keyspecdoc = ("--help", Arg.Set help, "")
 let keyspecdoc_help3 : t_keyspecdoc = ("-h", Arg.Set help, "")
-
-let help_list : t_keyspecdoc list =
-  [ keyspecdoc_help1; keyspecdoc_help2; keyspecdoc_help3 ]
-
-let keyspecdoc_list : t_keyspecdoc list ref = ref help_list
 
 let set_margin (s : string) : unit =
   try
@@ -252,6 +254,13 @@ let keyspecdoc_only_css : t_keyspecdoc =
   ("--print-only-css", Arg.Set only_css, "")
 
 let keyspecdoc_trim : t_keyspecdoc = ("--trim", Arg.Set trim, "")
+let keyspecdoc_blind : t_keyspecdoc = ("--blind", Arg.Set blind, "")
+
+(* t_keyspecdoc list *)
+
+let help_list : t_keyspecdoc list =
+  [ keyspecdoc_help1; keyspecdoc_help2; keyspecdoc_help3 ]
+
 let normalize_axml_list : t_keyspecdoc list = keyspecdoc_stdin :: help_list
 
 let axml_of_nmm_list : t_keyspecdoc list =
@@ -274,6 +283,7 @@ let exml_of_nmm_list : t_keyspecdoc list =
         keyspecdoc_quiet;
         keyspecdoc_numbering;
         keyspecdoc_allow_custom_numbering;
+        keyspecdoc_blind;
       ];
     ]
 
@@ -305,6 +315,10 @@ let html_of_nmm_list : t_keyspecdoc list =
 
 let html_of_axml_list : t_keyspecdoc list = html_of_nmm_list
 let exml_of_axml_list : t_keyspecdoc list = exml_of_nmm_list
+
+(* anon_arg_fun *)
+
+let keyspecdoc_list : t_keyspecdoc list ref = ref help_list
 
 let anon_arg_fun arg : unit =
   match anon_arg_count.contents with
@@ -376,6 +390,8 @@ let anon_arg_fun arg : unit =
       anon_arg_count.contents <- anon_arg_count.contents + 1
   | _ -> raise (Error (String.concat " " [ "one too many arguments:"; arg ]))
 
+(* parse *)
+
 let _ : unit =
   let _ : unit = Arg.parse_dynamic keyspecdoc_list anon_arg_fun "" in
   let command : string = cmd_name.contents in
@@ -409,6 +425,7 @@ let _ : unit =
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
             trim = trim.contents;
+            blind = blind.contents;
           }
         in
         match read_from_stdin.contents with
@@ -429,6 +446,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            blind = blind.contents;
           }
         in
         let path : string =
@@ -475,6 +493,7 @@ let _ : unit =
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
             trim = trim.contents;
+            blind = blind.contents;
           }
         in
         match read_from_stdin.contents with
@@ -495,6 +514,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            blind = blind.contents;
           }
         in
         let path : string =
@@ -536,6 +556,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            blind = blind.contents;
           }
         in
         match path_to_xml_file.contents with
@@ -548,6 +569,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            blind = blind.contents;
           }
         in
         match path_to_xml_file.contents with
@@ -560,6 +582,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            blind = blind.contents;
           }
         in
         match path_to_nmm_file.contents with
@@ -572,6 +595,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            blind = blind.contents;
           }
         in
         match read_from_stdin.contents with
@@ -587,6 +611,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            blind = blind.contents;
           }
         in
         match read_from_stdin.contents with

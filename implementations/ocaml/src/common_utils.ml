@@ -43,6 +43,7 @@ type t_doc_settings = {
   allow_custom_numbering : bool;
   nte_numbering : int -> string;
   trim_lines : bool;
+  hide_authors : bool;
 }
 
 let lower_case_latin_letters : string array =
@@ -251,6 +252,7 @@ let doc_settings_default () : t_doc_settings =
     allow_custom_numbering = false;
     nte_numbering = nte_numbering_default;
     trim_lines = false;
+    hide_authors = false;
   }
 
 let doc_settings_of_ts_blks (doc_settings : t_doc_settings) (lvl : int)
@@ -1663,6 +1665,7 @@ type t_txt_options = {
   allow_custom_numbering : bool option;
   tags : string option;
   trim : bool;
+  blind : bool;
 }
 
 type t_html_options = {
@@ -1675,6 +1678,7 @@ type t_html_options = {
   numbering : string option;
   allow_custom_numbering : bool option;
   tags : string option;
+  blind : bool;
 }
 
 type t_exml_options = {
@@ -1682,6 +1686,7 @@ type t_exml_options = {
   numbering : string option;
   allow_custom_numbering : bool option;
   tags : string option;
+  blind : bool;
 }
 
 type t_axml_options = { tags : string option }
@@ -1693,6 +1698,7 @@ let exml_options_of_html_options (html_options : t_html_options) :
     numbering = html_options.numbering;
     allow_custom_numbering = html_options.allow_custom_numbering;
     tags = html_options.tags;
+    blind = html_options.blind;
   }
 
 let axml_options_of_html_options (html_options : t_html_options) :
@@ -1724,6 +1730,7 @@ let txt_options_default () : t_txt_options =
     allow_custom_numbering = None;
     tags = None;
     trim = false;
+    blind = false;
   }
 
 let html_options_default () : t_html_options =
@@ -1737,6 +1744,7 @@ let html_options_default () : t_html_options =
     numbering = None;
     allow_custom_numbering = None;
     tags = None;
+    blind = false;
   }
 
 let exml_options_default () : t_exml_options =
@@ -1745,6 +1753,7 @@ let exml_options_default () : t_exml_options =
     numbering = None;
     allow_custom_numbering = None;
     tags = None;
+    blind = false;
   }
 
 let axml_options_default () : t_axml_options = { tags = None }

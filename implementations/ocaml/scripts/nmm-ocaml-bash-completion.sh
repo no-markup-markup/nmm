@@ -8,7 +8,7 @@ _nmm_ocaml_get_options () {
 
   local subcommands='html-of-nmm txt-of-nmm exml-of-nmm axml-of-nmm html-of-axml txt-of-axml exml-of-axml show-exml-schema show-axml-schema show-default-css validate-xml check-xml-schema normalize-axml validate-axml validate-exml version help nmm-of-nmm'
   local axml_options='--tags'
-  local exml_options="$axml_options --quiet --numbering --allow-custom-numbering"
+  local exml_options="$axml_options --quiet --numbering --allow-custom-numbering --blind"
   local txt_options="$exml_options --margin --indent --width --trim"
   local html_options="$exml_options --margin --indent --internal-css --external-css --lang --print-only-body --print-only-css"
   local numbering_options='a1i ai1 1ai 1ia ia1 i1a'

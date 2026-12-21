@@ -11,7 +11,9 @@ val xml_list_of_ts_title_opt : Doc_types.ts_title option -> Xml.xml list
 
 (* authors *)
 
-val xml_list_of_ts_authors_opt : Doc_types.ts_authors option -> Xml.xml list
+val xml_list_of_ts_authors_opt :
+  Common_utils.t_doc_settings ->
+  Doc_types.ts_authors option -> Xml.xml list
 
 (* date *)
 

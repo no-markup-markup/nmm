@@ -23,11 +23,12 @@ let xml_of_ts_author (author : ts_author) : Xml.xml =
   match author with
   | Cs_author (s : string) -> Xml.Element ("author", [], [ xml_of_string s ])
 
-let xml_list_of_ts_authors_opt (authors_opt : ts_authors option) : Xml.xml list
-    =
-  match authors_opt with
-  | None -> []
-  | Some (Cs_authors (author_list : ts_author list)) ->
+let xml_list_of_ts_authors_opt (doc_settings : t_doc_settings)
+    (authors_opt : ts_authors option) : Xml.xml list =
+  match (authors_opt, doc_settings.hide_authors) with
+  | _, true -> []
+  | None, _ -> []
+  | Some (Cs_authors (author_list : ts_author list)), false ->
       [ Xml.Element ("authors", [], List.map xml_of_ts_author author_list) ]
 
 (* date *)
@@ -537,7 +538,13 @@ let doc_settings_of_exml_options (doc_settings : t_doc_settings)
     | None -> doc_settings.expand_tag
     | Some path -> Tags.expander_of_file path
   in
-  { doc_settings with expand_tag; auto_numbering; allow_custom_numbering }
+  {
+    doc_settings with
+    expand_tag;
+    auto_numbering;
+    allow_custom_numbering;
+    hide_authors = exml_options.blind;
+  }
 
 (* exml.dtd *)
 

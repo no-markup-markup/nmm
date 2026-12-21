@@ -94,9 +94,10 @@ let html_of_doc (options : Common_utils.t_html_options) (doc : Doc_types.tr_doc)
       | Some (Cs_title s) -> String.concat "" [ "<title>"; s; "</title>" ]
     in
     let authors : string =
-      match doc.fld_doc_authors with
-      | None -> ""
-      | Some (Cs_authors (author_list : Doc_types.ts_author list)) ->
+      match (doc.fld_doc_authors, options.blind) with
+      | _, true -> ""
+      | None, _ -> ""
+      | Some (Cs_authors (author_list : Doc_types.ts_author list)), false ->
           let map (author : Doc_types.ts_author) : string =
             match author with
             | Cs_author s ->

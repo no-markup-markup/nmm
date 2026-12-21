@@ -34,6 +34,7 @@ type t_doc_settings = {
   allow_custom_numbering : bool;
   nte_numbering : int -> string;
   trim_lines : bool;
+  hide_authors : bool;
 }
 
 (** {3 Default settings} *)
@@ -286,6 +287,7 @@ type t_txt_options = {
   allow_custom_numbering : bool option;
   tags : string option;
   trim : bool;
+  blind : bool;
 }
 
 type t_html_options = {
@@ -298,6 +300,7 @@ type t_html_options = {
   numbering : string option;
   allow_custom_numbering : bool option;
   tags : string option;
+  blind : bool;
 }
 
 type t_exml_options = {
@@ -305,6 +308,7 @@ type t_exml_options = {
   numbering : string option;
   allow_custom_numbering : bool option;
   tags : string option;
+  blind : bool;
 }
 
 type t_axml_options = { tags : string option }

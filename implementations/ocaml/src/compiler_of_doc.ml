@@ -1520,7 +1520,7 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
         Exml_utils.xml_list_of_ts_title_opt doc.fld_doc_title
       in
       let xml_authors_list : Xml.xml list =
-        Exml_utils.xml_list_of_ts_authors_opt doc.fld_doc_authors
+        Exml_utils.xml_list_of_ts_authors_opt doc_settings doc.fld_doc_authors
       in
       let xml_date_list : Xml.xml list =
         Exml_utils.xml_list_of_tu_date_opt doc_settings doc.fld_doc_date

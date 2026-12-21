@@ -245,9 +245,10 @@
 <br>
 <span class="keyword">let</span>&nbsp;lines_of_ts_authors_opt&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(authors_opt&nbsp;:&nbsp;ts_authors&nbsp;option)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
-&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;authors_opt&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[]<br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;authors&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;lines_of_ts_authors&nbsp;doc_settings&nbsp;authors<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;authors_opt,&nbsp;doc_settings.hide_authors&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_,&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[]<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>,&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[]<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;authors,&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;lines_of_ts_authors&nbsp;doc_settings&nbsp;authors<br>
 <br>
 <span class="comment">(*&nbsp;date&nbsp;*)</span><br>
 <br>
@@ -791,5 +792,6 @@
 &nbsp;&nbsp;&nbsp;&nbsp;auto_numbering;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;trim_lines&nbsp;=&nbsp;txt_options.trim;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;hide_authors&nbsp;=&nbsp;txt_options.blind;<br>
 &nbsp;&nbsp;}<br>
 </code></body></html>

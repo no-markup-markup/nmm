@@ -48,6 +48,7 @@ and the XML-validation relies on [Xml-light](https://github.com/ncannasse/xml-li
     --numbering { a1i | ai1 | 1ai | 1ia | ia1 | i1a }
     --allow-custom-numbering
     --quiet
+    --blind
     --margin NON-NEGATIVE-INTEGER
     --indent NON-NEGATIVE-INTEGER
     --width NON-NEGATIVE-INTEGER
@@ -58,6 +59,7 @@ and the XML-validation relies on [Xml-light](https://github.com/ncannasse/xml-li
     --numbering { a1i | ai1 | 1ai | 1ia | ia1 | i1a }
     --allow-custom-numbering
     --quiet
+    --blind
     --margin NON-NEGATIVE-INTEGER
     --indent NON-NEGATIVE-INTEGER
     --lang ISO-LANGUAGE-CODE
@@ -71,6 +73,7 @@ and the XML-validation relies on [Xml-light](https://github.com/ncannasse/xml-li
     --numbering { a1i | ai1 | 1ai | 1ia | ia1 | i1a }
     --allow-custom-numbering
     --quiet
+    --blind
 
   AXML-OPTIONS:
     --tags PATH-TO-TSV-FILE

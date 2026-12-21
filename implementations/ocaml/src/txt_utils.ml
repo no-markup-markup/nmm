@@ -216,9 +216,10 @@ let lines_of_ts_authors (doc_settings : t_doc_settings) (authors : ts_authors) :
 
 let lines_of_ts_authors_opt (doc_settings : t_doc_settings)
     (authors_opt : ts_authors option) : string list =
-  match authors_opt with
-  | None -> []
-  | Some authors -> lines_of_ts_authors doc_settings authors
+  match (authors_opt, doc_settings.hide_authors) with
+  | _, true -> []
+  | None, _ -> []
+  | Some authors, false -> lines_of_ts_authors doc_settings authors
 
 (* date *)
 
@@ -762,4 +763,5 @@ let doc_settings_of_options (doc_settings : t_doc_settings) (margin_auto : int)
     auto_numbering;
     allow_custom_numbering;
     trim_lines = txt_options.trim;
+    hide_authors = txt_options.blind;
   }

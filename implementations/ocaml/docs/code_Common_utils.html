@@ -72,6 +72,7 @@
 &nbsp;&nbsp;allow_custom_numbering&nbsp;:&nbsp;bool;<br>
 &nbsp;&nbsp;nte_numbering&nbsp;:&nbsp;int&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;string;<br>
 &nbsp;&nbsp;trim_lines&nbsp;:&nbsp;bool;<br>
+&nbsp;&nbsp;hide_authors&nbsp;:&nbsp;bool;<br>
 }<br>
 <br>
 <span class="keyword">let</span>&nbsp;lower_case_latin_letters&nbsp;:&nbsp;string&nbsp;array&nbsp;=<br>
@@ -280,6 +281,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering&nbsp;=&nbsp;<span class="keyword">false</span>;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;nte_numbering&nbsp;=&nbsp;nte_numbering_default;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;trim_lines&nbsp;=&nbsp;<span class="keyword">false</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;hide_authors&nbsp;=&nbsp;<span class="keyword">false</span>;<br>
 &nbsp;&nbsp;}<br>
 <br>
 <span class="keyword">let</span>&nbsp;doc_settings_of_ts_blks&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(lvl&nbsp;:&nbsp;int)<br>
@@ -1692,6 +1694,7 @@
 &nbsp;&nbsp;allow_custom_numbering&nbsp;:&nbsp;bool&nbsp;option;<br>
 &nbsp;&nbsp;tags&nbsp;:&nbsp;string&nbsp;option;<br>
 &nbsp;&nbsp;trim&nbsp;:&nbsp;bool;<br>
+&nbsp;&nbsp;blind&nbsp;:&nbsp;bool;<br>
 }<br>
 <br>
 <span class="keyword">type</span>&nbsp;t_html_options&nbsp;=&nbsp;{<br>
@@ -1704,6 +1707,7 @@
 &nbsp;&nbsp;numbering&nbsp;:&nbsp;string&nbsp;option;<br>
 &nbsp;&nbsp;allow_custom_numbering&nbsp;:&nbsp;bool&nbsp;option;<br>
 &nbsp;&nbsp;tags&nbsp;:&nbsp;string&nbsp;option;<br>
+&nbsp;&nbsp;blind&nbsp;:&nbsp;bool;<br>
 }<br>
 <br>
 <span class="keyword">type</span>&nbsp;t_exml_options&nbsp;=&nbsp;{<br>
@@ -1711,6 +1715,7 @@
 &nbsp;&nbsp;numbering&nbsp;:&nbsp;string&nbsp;option;<br>
 &nbsp;&nbsp;allow_custom_numbering&nbsp;:&nbsp;bool&nbsp;option;<br>
 &nbsp;&nbsp;tags&nbsp;:&nbsp;string&nbsp;option;<br>
+&nbsp;&nbsp;blind&nbsp;:&nbsp;bool;<br>
 }<br>
 <br>
 <span class="keyword">type</span>&nbsp;t_axml_options&nbsp;=&nbsp;{&nbsp;tags&nbsp;:&nbsp;string&nbsp;option&nbsp;}<br>
@@ -1722,6 +1727,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;numbering&nbsp;=&nbsp;html_options.numbering;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering&nbsp;=&nbsp;html_options.allow_custom_numbering;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;tags&nbsp;=&nbsp;html_options.tags;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;blind&nbsp;=&nbsp;html_options.blind;<br>
 &nbsp;&nbsp;}<br>
 <br>
 <span class="keyword">let</span>&nbsp;axml_options_of_html_options&nbsp;(html_options&nbsp;:&nbsp;t_html_options)&nbsp;:<br>
@@ -1753,6 +1759,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;tags&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;trim&nbsp;=&nbsp;<span class="keyword">false</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;blind&nbsp;=&nbsp;<span class="keyword">false</span>;<br>
 &nbsp;&nbsp;}<br>
 <br>
 <span class="keyword">let</span>&nbsp;html_options_default&nbsp;()&nbsp;:&nbsp;t_html_options&nbsp;=<br>
@@ -1766,6 +1773,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;tags&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;blind&nbsp;=&nbsp;<span class="keyword">false</span>;<br>
 &nbsp;&nbsp;}<br>
 <br>
 <span class="keyword">let</span>&nbsp;exml_options_default&nbsp;()&nbsp;:&nbsp;t_exml_options&nbsp;=<br>
@@ -1774,6 +1782,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;allow_custom_numbering&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;tags&nbsp;=&nbsp;<span class="constructor">None</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;blind&nbsp;=&nbsp;<span class="keyword">false</span>;<br>
 &nbsp;&nbsp;}<br>
 <br>
 <span class="keyword">let</span>&nbsp;axml_options_default&nbsp;()&nbsp;:&nbsp;t_axml_options&nbsp;=&nbsp;{&nbsp;tags&nbsp;=&nbsp;<span class="constructor">None</span>&nbsp;}<br>
