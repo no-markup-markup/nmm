@@ -15,6 +15,7 @@ and the XML-validation relies on [Xml-light](https://github.com/ncannasse/xml-li
 ## Command-line interface
 
 ```
+Usage:
   nmm-ocaml [
     | txt-of-nmm        [ TXT-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
     | html-of-nmm       [ HTML-OPTIONS ]    { PATH-TO-NMM-FILE  | - }
@@ -163,3 +164,4 @@ nix profile add .
 ## Documentation
 
 Documentation for the opam package can be found at https://ericjohannesson.github.io/nmm-ocaml
+

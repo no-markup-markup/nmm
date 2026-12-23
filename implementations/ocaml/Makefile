@@ -63,7 +63,7 @@ bin/nmm-ocaml: native
 	cd -
 	cp native/nmm-ocaml bin/
 
-docs: bin/nmm-ocaml format clean-docs
+docs: README.md format clean-docs
 	bin/nmm-ocaml show-new-axml-schema > docs/specs/axml.dtd.txt
 	bin/nmm-ocaml show-axml-schema > docs/specs/legacy_axml.dtd.txt
 	bin/nmm-ocaml show-exml-schema > docs/specs/exml.dtd.txt
@@ -249,3 +249,6 @@ share: scripts/nmm-ocaml-bash-completion.sh
 
 format: src scripts/ocamlformat.sh .ocamlformat
 	bash scripts/ocamlformat.sh
+
+README.md: bin/nmm-ocaml scripts/make-readme.sh
+	bash scripts/make-readme.sh

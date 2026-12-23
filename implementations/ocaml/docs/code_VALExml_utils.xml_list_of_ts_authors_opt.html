@@ -29,7 +29,7 @@
 <body>
 <code class="code"><span class="keyword">let</span> xml_list_of_ts_authors_opt (doc_settings : t_doc_settings)
     (authors_opt : ts_authors option) : <span class="constructor">Xml</span>.xml list =
-  <span class="keyword">match</span> authors_opt, doc_settings.hide_authors <span class="keyword">with</span>
+  <span class="keyword">match</span> (authors_opt, doc_settings.hide_authors) <span class="keyword">with</span>
   <span class="keywordsign">|</span> _, <span class="keyword">true</span> <span class="keywordsign">-&gt;</span> []
   <span class="keywordsign">|</span> <span class="constructor">None</span>, _ <span class="keywordsign">-&gt;</span> []
   <span class="keywordsign">|</span> <span class="constructor">Some</span> (<span class="constructor">Cs_authors</span> (author_list : ts_author list)), <span class="keyword">false</span> <span class="keywordsign">-&gt;</span>

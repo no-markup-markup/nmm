@@ -37,7 +37,7 @@
       <span class="keywordsign">|</span> <span class="constructor">Some</span> (<span class="constructor">Cs_title</span> s) <span class="keywordsign">-&gt;</span> <span class="constructor">String</span>.concat <span class="string">""</span> [ <span class="string">"&lt;title&gt;"</span>; s; <span class="string">"&lt;/title&gt;"</span> ]
     <span class="keyword">in</span>
     <span class="keyword">let</span> authors : string =
-      <span class="keyword">match</span> doc.fld_doc_authors, options.blind <span class="keyword">with</span>
+      <span class="keyword">match</span> (doc.fld_doc_authors, options.blind) <span class="keyword">with</span>
       <span class="keywordsign">|</span> _, <span class="keyword">true</span> <span class="keywordsign">-&gt;</span> <span class="string">""</span>
       <span class="keywordsign">|</span> <span class="constructor">None</span>, _ <span class="keywordsign">-&gt;</span> <span class="string">""</span>
       <span class="keywordsign">|</span> <span class="constructor">Some</span> (<span class="constructor">Cs_authors</span> (author_list : <span class="constructor">Doc_types</span>.ts_author list)), <span class="keyword">false</span> <span class="keywordsign">-&gt;</span>

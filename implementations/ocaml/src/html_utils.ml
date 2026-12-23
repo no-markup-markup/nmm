@@ -375,7 +375,8 @@ let default_css (tab_length : string) (margin_left : string) : string =
 }
 
 .vrb_line, .dsp_line_main {
-  margin : 0;
+  margin      : 0;
+  font-family : inherit;
 }
 
 
