@@ -16,7 +16,7 @@ val axml_of_tr_doc : Doc_types.tr_doc -> Xml.xml
     Test of this property is included in {!val:Test.test_with_nmm_file},
     {!val:Test.test_with_axml_file}, and {!val:Test.test_with_legacy_axml_file}.
 *)
-val normalize_axml : Xml.xml -> Xml.xml
+val normalize_legacy_axml : Xml.xml -> Xml.xml
 (** Unites adjacent elements with tag [cu_txt_unit_wysiwyg]. *)
 
 val axml_schema : unit -> string

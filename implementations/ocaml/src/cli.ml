@@ -622,11 +622,11 @@ let _ : unit =
             | path -> print_endline (Main.exml_of_legacy_axml options path)))
     | "normalize-axml" -> (
         match read_from_stdin.contents with
-        | true -> print_endline (Main.normalize_axml_file "-")
+        | true -> print_endline (Main.normalize_legacy_axml_file "-")
         | false -> (
             match path_to_xml_file.contents with
             | "" -> raise (Error "missing PATH-TO-AXML-FILE")
-            | path -> print_endline (Main.normalize_axml_file path)))
+            | path -> print_endline (Main.normalize_legacy_axml_file path)))
     | "validate-axml" -> (
         match read_from_stdin.contents with
         | true -> Main.validate_legacy_axml_file "-"

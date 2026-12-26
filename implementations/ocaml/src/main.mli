@@ -72,7 +72,7 @@ val axml_of_nmm : Common_utils.t_axml_options -> string -> string
 
 val internal_css_of_axml : Common_utils.t_html_options -> string -> string
 val html_body_of_axml : Common_utils.t_html_options -> string -> string
-val normalize_axml_file : string -> string
+
 
 (* exml *)
 
@@ -138,3 +138,4 @@ val html_body_of_legacy_axml : Common_utils.t_html_options -> string -> string
 
 val exml_of_legacy_axml : Common_utils.t_exml_options -> string -> string
 
+val normalize_legacy_axml_file : string -> string

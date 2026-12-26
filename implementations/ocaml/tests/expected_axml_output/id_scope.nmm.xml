@@ -80,7 +80,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>https://en.wikipedia.org/wiki/Keysmash</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>https</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>//en.wikipedia.org/wiki/Keysmash</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -108,7 +114,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>The ID of the note in the previous paragraph has the suffix ‘:PAR’.</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>The ID of the note in the previous paragraph has the suffix ‘</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>PAR’.</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -127,7 +139,10 @@
 </cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>: one may only</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg> one may only</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -184,10 +199,10 @@
 <cs_txt_unit_wysiwyg> is ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>[</cs_txt_unit_esc>
+<cs_txt_unit_esc>[PAR:intro]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>PAR:intro]’ and thus has no scope-defining</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>’ and thus has no scope-defining</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -219,7 +234,10 @@
 </cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>: it may be</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg> it may be</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -298,7 +316,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>One may explicitly indicate global scope by the ‘:GBL’ suffix.</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>One may explicitly indicate global scope by the ‘</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>GBL’ suffix.</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -312,7 +336,19 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>‘PAR:intro:GBL’.</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>‘PAR</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>intro</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>GBL’.</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -334,7 +370,10 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>The scopes are:</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>The scopes are</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -407,7 +446,13 @@
 </cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>---suffix ‘:CH’;</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>---suffix ‘</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>CH’;</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -438,7 +483,13 @@
 </cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>---suffix ‘:SEC’; equivalently </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>---suffix ‘</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>SEC’; equivalently </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_emph>
 <cs_txt_unit_emph>
@@ -456,7 +507,13 @@
 </cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>---suffix ‘:APP’;</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>---suffix ‘</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>APP’;</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -487,7 +544,13 @@
 </cs_txt_unit_emph>
 </cu_txt_unit_emph>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>---suffix ‘:PAR’.</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>---suffix ‘</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>PAR’.</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -511,14 +574,32 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>One may explicitly indicate global scope by the suffix ‘:GBL’.</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>One may explicitly indicate global scope by the suffix ‘</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>GBL’.</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>(This note has ID ‘NTE:gbl_scope:PAR’, just as the note in</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>(This note has ID ‘NTE</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>gbl_scope</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>PAR’, just as the note in</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>

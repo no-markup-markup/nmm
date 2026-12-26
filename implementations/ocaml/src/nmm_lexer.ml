@@ -84,7 +84,6 @@ let date_colon_nl_tab = [%sedlex.regexp? "DATE", colon, nl, tab]
 let abstract_colon_nl_tab = [%sedlex.regexp? "ABSTRACT", colon, nl, tab]
 let section_refs_nls = [%sedlex.regexp? Utf8 "§", Plus " ", "REFS", Plus nl]
 let pilcrow_refs_nls = [%sedlex.regexp? Utf8 "¶", Plus " ", "REFS", Plus nl]
-let esc_char = [%sedlex.regexp? '\\', any]
 let start_vrb = [%sedlex.regexp? "START", tab, "VERBATIM", nl]
 let vrb_line = [%sedlex.regexp? Plus (Compl (Chars "\r\n\t")), nl]
 let end_vrb = [%sedlex.regexp? "END", tab, "VERBATIM", nl]
@@ -101,10 +100,17 @@ let start_preamble = [%sedlex.regexp? "START", tab, "PREAMBLE", nl]
 let end_preamble = [%sedlex.regexp? "END", tab, "PREAMBLE", nl]
 let preamble_line = [%sedlex.regexp? tab, Star (Compl (Chars "\r\n")), nl]
 let nl_not_nl = [%sedlex.regexp? nl, Compl (Chars "\n\r")]
+let backslash = [%sedlex.regexp? "\\"]
+
+let backslash_string =
+  [%sedlex.regexp?
+    ( backslash,
+      ( ch_tag_or_id | section | pilcrow | star | backslash | itm_id | c_ref
+      | nte_ref | nte_id | rbr ) )]
 
 (* helper functions *)
 
-let get_esc_char (s : string) : string = String.sub s 1 (String.length s - 1)
+let get_esc_string (s : string) : string = String.sub s 1 (String.length s - 1)
 let get_label (s : string) : string = String.sub s 1 (String.length s - 3)
 
 let get_tag_or_id (s : string) : string =
@@ -221,7 +227,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       match%sedlex lexbuf with
       | start_preamble -> set_preamble_and_return_token START_PREAMBLE
       | start_qtn -> set_quotation_and_return_token START_QTN
-      | esc_char -> ESC_CHAR (get_esc_char (lexeme lexbuf))
+      | backslash_string -> BACKSLASH_STRING (get_esc_string (lexeme lexbuf))
       | title_colon_nl_tab -> TITLE_COLON_NL_TAB
       | author_colon_nl_tab -> AUTHOR_COLON_NL_TAB
       | date_colon_nl_tab -> DATE_COLON_NL_TAB
@@ -264,7 +270,8 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | colon -> COLON
       | section -> SECTION
       | pilcrow -> PILCROW
-      | nte_lbr -> NTE_LBR (increase_nte_count_and_return_previous ())
+      | nte_lbr -> BACKSLASH_NTE_LBR (increase_nte_count_and_return_previous ())
+      | backslash -> BACKSLASH
       | txt -> TXT (lexeme lexbuf)
       | start_vrb -> set_verbatim_and_return_token START_VRB
       | eof ->
@@ -285,6 +292,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | vrb_line -> VRB_LINE (remove_nls (lexeme lexbuf))
       | nl -> VRB_LINE_EMPTY
       | tab -> TAB
+      | backslash -> BACKSLASH
       | _ ->
           raise
             (ERROR
@@ -292,7 +300,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
               ^ lexeme lexbuf ^ "\"")))
   | _, true, _, _ -> (
       match%sedlex lexbuf with
-      | esc_char -> ESC_CHAR (get_esc_char (lexeme lexbuf))
+      | backslash_string -> BACKSLASH_STRING (get_esc_string (lexeme lexbuf))
       | star -> STAR
       | lbr -> LBR
       | rbr -> RBR
@@ -302,7 +310,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | nte_ref ->
           NTE_REF (lexeme lexbuf, increase_nte_count_and_return_previous ())
       | c_ref -> C_REF (lexeme lexbuf)
-      | nte_lbr -> NTE_LBR (increase_nte_count_and_return_previous ())
+      | nte_lbr -> BACKSLASH_NTE_LBR (increase_nte_count_and_return_previous ())
       | txt -> TXT (lexeme lexbuf)
       | tab -> TAB
       | dsp_id -> DSP_ID (lexeme lexbuf)
@@ -310,6 +318,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | nl_tab -> reset_display_and_return_token NL_TAB
       | nl_tab_tab -> reset_display_and_return_token NL_TAB_TAB
       | nl_tab_tab_tab -> reset_display_and_return_token NL_TAB_TAB_TAB
+      | backslash -> BACKSLASH
       | _ ->
           raise
             (ERROR
@@ -332,7 +341,8 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | section -> SECTION
       | pilcrow -> PILCROW
       | txt -> TXT (lexeme lexbuf)
-      | esc_char -> ESC_CHAR (get_esc_char (lexeme lexbuf))
+      | backslash_string -> BACKSLASH_STRING (get_esc_string (lexeme lexbuf))
+      | backslash -> BACKSLASH
       | _ ->
           raise
             (ERROR

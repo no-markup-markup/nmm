@@ -6,7 +6,7 @@ exception Error of string
 
 let string_of_token (t : Nmm_parser.token) : string =
   match t with
-  | NTE_LBR n -> "\\NTE_LBR " ^ string_of_int n
+  | BACKSLASH_NTE_LBR n -> "BACKSLASH_NTE_LBR " ^ string_of_int n
   | SECTION -> "SECTION"
   | SECTION_NL -> "SECTION_NL"
   | PILCROW -> "PILCROW"
@@ -45,7 +45,7 @@ let string_of_token (t : Nmm_parser.token) : string =
   | AUTHOR_COLON_NL_TAB -> "AUTHOR_COLON_NL_TAB"
   | DATE_COLON_NL_TAB -> "DATE_COLON_NL_TAB"
   | ABSTRACT_COLON_NL_TAB -> "ABSTRACT_COLON_NL_TAB"
-  | ESC_CHAR s -> "ESC_CHAR " ^ "\"" ^ s ^ "\""
+  | BACKSLASH_STRING s -> "BACKSLASH_STRING " ^ "\"" ^ s ^ "\""
   | SECTION_REFS_NLS -> "SECTION_REFS_NLS"
   | PILCROW_REFS_NLS -> "PICLROW_REFS_NLS"
   | VRB_LINE s -> "VRB_LINE " ^ "\"" ^ s ^ "\""
@@ -64,6 +64,7 @@ let string_of_token (t : Nmm_parser.token) : string =
   | START_PREAMBLE -> "START_PREAMBLE"
   | END_PREAMBLE -> "END_PREAMBLE"
   | PREAMBLE_LINE s -> "PREAMBLE_LINE " ^ "\"" ^ s ^ "\""
+  | BACKSLASH -> "BACKSLASH"
 
 let sedlexer (print_tokens : bool) (b : Sedlexing.lexbuf) :
     Nmm_parser.token * Lexing.position * Lexing.position =

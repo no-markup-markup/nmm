@@ -230,7 +230,10 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>The expected number of comparisons that need to be performed is then given by the following sum:</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>The expected number of comparisons that need to be performed is then given by the following sum</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -653,7 +656,10 @@
 </cs_txt_unit_c_ref>
 </cu_txt_unit_c_ref>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg> with respect to k, i.e. to solve the following equation for k:</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg> with respect to k, i.e. to solve the following equation for k</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>

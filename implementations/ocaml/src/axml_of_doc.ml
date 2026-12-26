@@ -578,98 +578,6 @@ and xml_of_ts_lbl_custom (a : ts_lbl_custom) : Xml.xml =
   | Cs_lbl_custom (b : string) ->
       Xml.Element ("cs_lbl_custom", [], [ xml_of_string b ])
 
-(* normalize *)
-
-let unite_axml_txt_units_wysiwyg (xml_list : Xml.xml list) : Xml.xml =
-  let rec aux (lst : Xml.xml list) (acc : string) : string =
-    match lst with
-    | [] -> acc
-    | hd :: tl -> (
-        match hd with
-        | Xml.Element ("cs_txt_unit_wysiwyg", [], [ Xml.PCData s ]) ->
-            aux tl (acc ^ s)
-        | _ -> aux tl acc)
-  in
-  Xml.Element
-    ( "cu_txt_unit_wysiwyg",
-      [],
-      [
-        Xml.Element ("cs_txt_unit_wysiwyg", [], [ Xml.PCData (aux xml_list "") ]);
-      ] )
-
-let unite_axml_qtn_units_wysiwyg (xml_list : Xml.xml list) : Xml.xml =
-  let rec aux (lst : Xml.xml list) (acc : string) : string =
-    match lst with
-    | [] -> acc
-    | hd :: tl -> (
-        match hd with
-        | Xml.Element ("cs_qtn_unit_wysiwyg", [], [ Xml.PCData s ]) ->
-            aux tl (acc ^ s)
-        | _ -> aux tl acc)
-  in
-  Xml.Element
-    ( "cu_qtn_unit_wysiwyg",
-      [],
-      [
-        Xml.Element ("cs_qtn_unit_wysiwyg", [], [ Xml.PCData (aux xml_list "") ]);
-      ] )
-
-let normalize_axml_txt_units (xml_list : Xml.xml list) : Xml.xml list =
-  let rec aux (lst : Xml.xml list) (acc_list : Xml.xml list)
-      (acc_wysiwyg : Xml.xml list) =
-    match lst with
-    | [] -> (
-        match acc_wysiwyg with
-        | [] -> acc_list
-        | _ :: _ ->
-            unite_axml_txt_units_wysiwyg (List.rev acc_wysiwyg) :: acc_list)
-    | hd :: tl -> (
-        match (hd, acc_wysiwyg) with
-        | Xml.Element ("cu_txt_unit_wysiwyg", _, [ xml ]), _ ->
-            aux tl acc_list (xml :: acc_wysiwyg)
-        | _, _ :: _ ->
-            aux tl
-              (hd
-              :: unite_axml_txt_units_wysiwyg (List.rev acc_wysiwyg)
-              :: acc_list)
-              []
-        | _, [] -> aux tl (hd :: acc_list) [])
-  in
-  List.rev (aux xml_list [] [])
-
-let normalize_axml_qtn_units (xml_list : Xml.xml list) : Xml.xml list =
-  let rec aux (lst : Xml.xml list) (acc_list : Xml.xml list)
-      (acc_wysiwyg : Xml.xml list) =
-    match lst with
-    | [] -> (
-        match acc_wysiwyg with
-        | [] -> acc_list
-        | _ :: _ ->
-            unite_axml_qtn_units_wysiwyg (List.rev acc_wysiwyg) :: acc_list)
-    | hd :: tl -> (
-        match (hd, acc_wysiwyg) with
-        | Xml.Element ("cu_qtn_unit_wysiwyg", _, [ xml ]), _ ->
-            aux tl acc_list (xml :: acc_wysiwyg)
-        | _, _ :: _ ->
-            aux tl
-              (hd
-              :: unite_axml_qtn_units_wysiwyg (List.rev acc_wysiwyg)
-              :: acc_list)
-              []
-        | _, [] -> aux tl (hd :: acc_list) [])
-  in
-  List.rev (aux xml_list [] [])
-
-let rec normalize_axml (xml : Xml.xml) : Xml.xml =
-  match xml with
-  | Xml.Element ("cs_txt_units", attr_list, xml_list) ->
-      Xml.Element ("cs_txt_units", attr_list, normalize_axml_txt_units xml_list)
-  | Xml.Element ("cs_qtn_units", attr_list, xml_list) ->
-      Xml.Element ("cs_qtn_units", attr_list, normalize_axml_qtn_units xml_list)
-  | Xml.Element (tag, attr_list, xml_list) ->
-      Xml.Element (tag, attr_list, List.map normalize_axml xml_list)
-  | Xml.PCData s -> Xml.PCData s
-
 (* axml.dtd *)
 
 let axml_schema () : string =
@@ -1020,3 +928,99 @@ let legacy_axml_schema () : string =
 <!ELEMENT cs_date_auto EMPTY>
 <!ELEMENT cs_date_custom (#PCDATA)>
 "
+
+(* normalize legacy axml*)
+
+let unite_legacy_axml_txt_units_wysiwyg (xml_list : Xml.xml list) : Xml.xml =
+  let rec aux (lst : Xml.xml list) (acc : string) : string =
+    match lst with
+    | [] -> acc
+    | hd :: tl -> (
+        match hd with
+        | Xml.Element ("cs_txt_unit_wysiwyg", [], [ Xml.PCData s ]) ->
+            aux tl (acc ^ s)
+        | _ -> aux tl acc)
+  in
+  Xml.Element
+    ( "cu_txt_unit_wysiwyg",
+      [],
+      [
+        Xml.Element ("cs_txt_unit_wysiwyg", [], [ Xml.PCData (aux xml_list "") ]);
+      ] )
+
+let unite_legacy_axml_qtn_units_wysiwyg (xml_list : Xml.xml list) : Xml.xml =
+  let rec aux (lst : Xml.xml list) (acc : string) : string =
+    match lst with
+    | [] -> acc
+    | hd :: tl -> (
+        match hd with
+        | Xml.Element ("cs_qtn_unit_wysiwyg", [], [ Xml.PCData s ]) ->
+            aux tl (acc ^ s)
+        | _ -> aux tl acc)
+  in
+  Xml.Element
+    ( "cu_qtn_unit_wysiwyg",
+      [],
+      [
+        Xml.Element ("cs_qtn_unit_wysiwyg", [], [ Xml.PCData (aux xml_list "") ]);
+      ] )
+
+let normalize_legacy_axml_qtn_units (xml_list : Xml.xml list) : Xml.xml list =
+  let rec aux (lst : Xml.xml list) (acc_list : Xml.xml list)
+      (acc_wysiwyg : Xml.xml list) =
+    match lst with
+    | [] -> (
+        match acc_wysiwyg with
+        | [] -> acc_list
+        | _ :: _ ->
+            unite_legacy_axml_qtn_units_wysiwyg (List.rev acc_wysiwyg)
+            :: acc_list)
+    | hd :: tl -> (
+        match (hd, acc_wysiwyg) with
+        | Xml.Element ("cu_qtn_unit_wysiwyg", _, [ xml ]), _ ->
+            aux tl acc_list (xml :: acc_wysiwyg)
+        | _, _ :: _ ->
+            aux tl
+              (hd
+              :: unite_legacy_axml_qtn_units_wysiwyg (List.rev acc_wysiwyg)
+              :: acc_list)
+              []
+        | _, [] -> aux tl (hd :: acc_list) [])
+  in
+  List.rev (aux xml_list [] [])
+
+let rec normalize_legacy_axml (xml : Xml.xml) : Xml.xml =
+  match xml with
+  | Xml.Element ("cs_txt_units", attr_list, xml_list) ->
+      Xml.Element
+        ("cs_txt_units", attr_list, normalize_legacy_axml_txt_units xml_list)
+  | Xml.Element ("cs_qtn_units", attr_list, xml_list) ->
+      Xml.Element
+        ("cs_qtn_units", attr_list, normalize_legacy_axml_qtn_units xml_list)
+  | Xml.Element (tag, attr_list, xml_list) ->
+      Xml.Element (tag, attr_list, List.map normalize_legacy_axml xml_list)
+  | Xml.PCData s -> Xml.PCData s
+
+and normalize_legacy_axml_txt_units (xml_list : Xml.xml list) : Xml.xml list =
+  let rec aux (lst : Xml.xml list) (acc_list : Xml.xml list)
+      (acc_wysiwyg : Xml.xml list) =
+    match lst with
+    | [] -> (
+        match acc_wysiwyg with
+        | [] -> acc_list
+        | _ :: _ ->
+            unite_legacy_axml_txt_units_wysiwyg (List.rev acc_wysiwyg)
+            :: acc_list)
+    | hd :: tl -> (
+        match (hd, acc_wysiwyg) with
+        | Xml.Element ("cu_txt_unit_wysiwyg", _, [ xml ]), _ ->
+            aux tl acc_list (xml :: acc_wysiwyg)
+        | _, _ :: _ ->
+            aux tl
+              (normalize_legacy_axml hd
+              :: unite_legacy_axml_txt_units_wysiwyg (List.rev acc_wysiwyg)
+              :: acc_list)
+              []
+        | _, [] -> aux tl (normalize_legacy_axml hd :: acc_list) [])
+  in
+  List.rev (aux xml_list [] [])

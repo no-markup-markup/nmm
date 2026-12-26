@@ -48,9 +48,10 @@ type token =
   | DATE_COLON_NL_TAB
   | ABSTRACT_COLON_NL_TAB
   | STAR_TAB
+  | BACKSLASH
   | VRB_LINE of string
   | PREAMBLE_LINE of string
-  | ESC_CHAR of string
+  | BACKSLASH_STRING of string
   | TXT of string
   | C_REF of string
   | DSP_ID of string
@@ -64,7 +65,7 @@ type token =
   | ITM_CUSTOM_TAB_ID of string
   | STAR_TAB_ID of string
   | NTE_REF of (string * int)
-  | NTE_LBR of int
+  | BACKSLASH_NTE_LBR of int
 
 val main :
   (Stdlib.Lexing.lexbuf -> token) -> Stdlib.Lexing.lexbuf -> Doc_types.tr_doc

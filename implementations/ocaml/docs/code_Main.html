@@ -31,7 +31,7 @@
 <br>
 <span class="comment">(*&nbsp;version&nbsp;*)</span><br>
 <br>
-<span class="keyword">let</span>&nbsp;version&nbsp;()&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="string">"17"</span><br>
+<span class="keyword">let</span>&nbsp;version&nbsp;()&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="string">"18"</span><br>
 <br>
 <span class="comment">(*&nbsp;parsing&nbsp;nmm&nbsp;*)</span><br>
 <br>
@@ -224,8 +224,7 @@
 <br>
 <span class="keyword">let</span>&nbsp;axml_of_doc&nbsp;(doc&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.tr_doc)&nbsp;:&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;<span class="string">"&lt;?xml&nbsp;version=\"1.0\"?&gt;\n"</span><br>
-&nbsp;&nbsp;^&nbsp;<span class="constructor">Xml_right</span>.to_string_fmt<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Axml_of_doc</span>.normalize_axml&nbsp;(<span class="constructor">Axml_of_doc</span>.axml_of_tr_doc&nbsp;doc))<br>
+&nbsp;&nbsp;^&nbsp;<span class="constructor">Xml_right</span>.to_string_fmt&nbsp;(<span class="constructor">Axml_of_doc</span>.axml_of_tr_doc&nbsp;doc)<br>
 <br>
 <span class="keyword">let</span>&nbsp;axml_of_nmm&nbsp;(options&nbsp;:&nbsp;<span class="constructor">Common_utils</span>.t_axml_options)&nbsp;(path&nbsp;:&nbsp;string)&nbsp;:&nbsp;string<br>
 &nbsp;&nbsp;&nbsp;&nbsp;=<br>
@@ -246,15 +245,6 @@
 <span class="keyword">let</span>&nbsp;internal_css_of_axml&nbsp;(options&nbsp;:&nbsp;<span class="constructor">Common_utils</span>.t_html_options)&nbsp;(path&nbsp;:&nbsp;string)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;internal_css_of_doc&nbsp;options&nbsp;(doc_of_axml&nbsp;path)<br>
-<br>
-<span class="keyword">let</span>&nbsp;normalize_axml_file&nbsp;(path&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=<br>
-&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;axml&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;path&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"-"</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Xml_right</span>.parse_stdin&nbsp;<span class="keyword">false</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Xml_right</span>.parse_file&nbsp;<span class="keyword">false</span>&nbsp;path<br>
-&nbsp;&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;<span class="string">"&lt;?xml&nbsp;version=\"1.0\"?&gt;\n"</span><br>
-&nbsp;&nbsp;^&nbsp;<span class="constructor">Xml_right</span>.to_string_fmt&nbsp;(<span class="constructor">Axml_of_doc</span>.normalize_axml&nbsp;axml)<br>
 <br>
 <span class="comment">(*&nbsp;exml&nbsp;*)</span><br>
 <br>
@@ -532,11 +522,20 @@
 &nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">"\n"</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;[<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"&lt;?xml&nbsp;version=\"1.0\"?&gt;"</span>;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml_right</span>.to_string_fmt&nbsp;(<span class="constructor">Axml_of_doc</span>.normalize_axml&nbsp;legacy_axml);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml_right</span>.to_string_fmt&nbsp;(<span class="constructor">Axml_of_doc</span>.normalize_legacy_axml&nbsp;legacy_axml);<br>
 &nbsp;&nbsp;&nbsp;&nbsp;]<br>
 <br>
 <span class="keyword">let</span>&nbsp;legacy_axml_of_nmm&nbsp;(options&nbsp;:&nbsp;<span class="constructor">Common_utils</span>.t_axml_options)&nbsp;(path&nbsp;:&nbsp;string)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">let</span>&nbsp;doc&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.tr_doc&nbsp;=&nbsp;doc_of_nmm&nbsp;options&nbsp;path&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;legacy_axml_of_doc&nbsp;doc<br>
+<br>
+<span class="keyword">let</span>&nbsp;normalize_legacy_axml_file&nbsp;(path&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;legacy_axml&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;path&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">"-"</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Xml_right</span>.parse_stdin&nbsp;<span class="keyword">false</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Xml_right</span>.parse_file&nbsp;<span class="keyword">false</span>&nbsp;path<br>
+&nbsp;&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;<span class="string">"&lt;?xml&nbsp;version=\"1.0\"?&gt;\n"</span><br>
+&nbsp;&nbsp;^&nbsp;<span class="constructor">Xml_right</span>.to_string_fmt&nbsp;(<span class="constructor">Axml_of_doc</span>.normalize_legacy_axml&nbsp;legacy_axml)<br>
 </code></body></html>

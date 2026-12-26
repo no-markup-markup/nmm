@@ -1,19 +1,26 @@
 #! /usr/bin/env bash
 
 test_default_css () {
+  echo -n 'test_default_css:'
   mkdir -p css_output
   ../bin/nmm-ocaml show-default-css > css_output/default.css
   diff --brief expected_css_output/default.css css_output/default.css
-  if [ $? -gt 0 ]; then
-    return $?
+  local exit_code=$?
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_default_css failed" 1>&2
+    return $exit_code
   else
    rm css_output/default.css
   fi
   rmdir css_output
+
+  echo $exit_code
+  return $exit_code
 }
 
 
 check_xml_schemas () {
+  echo -n 'check_xml_schemas:'
   local exit_code=0
   local curr_code=0
   mkdir -p dtd_output
@@ -31,10 +38,17 @@ check_xml_schemas () {
     fi
   done
   rmdir dtd_output
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_xml_schemas failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 test_with_nmm () {
+  echo -n 'test_with_nmm:'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -45,11 +59,18 @@ test_with_nmm () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_with_nmm failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 
 test_with_legacy_axml () {
+  echo -n 'test_with_legacy_axml:'
   local exit_code=0
   local curr_code=0
   local input_dir="expected_legacy_axml_output"
@@ -62,10 +83,17 @@ test_with_legacy_axml () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_with_legacy_axml failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 test_with_axml () {
+  echo -n 'test_with_axml:'
   local exit_code=0
   local curr_code=0
   local input_dir="expected_axml_output"
@@ -78,10 +106,17 @@ test_with_axml () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_with_axml failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 make_txt_output () {
+  echo -n 'make_txt_output:'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -96,10 +131,17 @@ make_txt_output () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_txt_output failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 make_html_output () {
+  echo -n 'make_html_output:'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -114,11 +156,18 @@ make_html_output () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_html_output failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 
 make_axml_output () {
+  echo -n 'make_axml_output:'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -133,10 +182,17 @@ make_axml_output () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_axml_output failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 make_legacy_axml_output () {
+  echo -n 'make_legacy_axml_output:'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -152,11 +208,18 @@ make_legacy_axml_output () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_legacy_axml_output failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 
 show_txt_diff () {
+  echo -n 'show_txt_diff:'
   local exit_code=0
   local curr_code=0
   local output_dir="txt_output"
@@ -176,10 +239,17 @@ show_txt_diff () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_txt_diff failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 show_txt_diff_margin () {
+  echo -n 'show_txt_diff_margin:'
   local exit_code=0
   local curr_code=0
   local output_dir="txt_output_margin"
@@ -199,10 +269,17 @@ show_txt_diff_margin () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_txt_diff_margin failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 show_txt_diff_trim () {
+  echo -n 'show_txt_diff_trim:'
   local exit_code=0
   local curr_code=0
   local output_dir="txt_output_trim"
@@ -222,10 +299,17 @@ show_txt_diff_trim () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_txt_diff_trim failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 show_html_diff () {
+  echo -n 'show_html_diff:'
   local exit_code=0
   local curr_code=0
   local output_dir="html_output"
@@ -245,10 +329,17 @@ show_html_diff () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_html_diff failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 show_axml_diff () {
+  echo -n 'show_axml_diff:'
   local exit_code=0
   local curr_code=0
   local output_dir="axml_output"
@@ -268,10 +359,17 @@ show_axml_diff () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_axml_diff failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 show_legacy_axml_diff () {
+  echo -n 'show_legacy_axml_diff:'
   local exit_code=0
   local curr_code=0
   local output_dir="legacy_axml_output"
@@ -291,23 +389,33 @@ show_legacy_axml_diff () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_legacy_axml_diff failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 
 test_auto_date () {
+  echo -n 'test_auto_date:'
   local sys_date=$(date +'%Y-%m-%d %H:%M UTC%:::z')
   local doc_date=$(../bin/nmm-ocaml txt-of-nmm nmm_input/date_auto/date_auto.nmm | head -n 1)
   if [ "$doc_date" = "$sys_date" ]
   then
+    echo 0
     return 0
   else
-    echo "test_auto_date FAILED: document date $doc_date ≠ system date $sys_date" 1>&2
-    return 2
+    echo "# test_auto_date FAILED: document date $doc_date ≠ system date $sys_date" 1>&2
+    echo 1
+    return 1
   fi
 }
 
 test_normalize_legacy_axml () {
+  echo -n 'test_normalize_legacy_axml:'
   local exit_code=0
   local curr_code=0
 
@@ -350,10 +458,16 @@ test_normalize_legacy_axml () {
   rm -rf $temp_dir_xml_of_nmm
   rm -rf $temp_dir_txt_of_xml
 
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_normalize_legacy_axml failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 make_txt_output_margin () {
+  echo -n 'make_txt_output_margin:'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -368,10 +482,17 @@ make_txt_output_margin () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_txt_output_margin failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 make_txt_output_trim () {
+  echo -n 'make_txt_output_trim:'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -386,10 +507,17 @@ make_txt_output_trim () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_txt_output_trim failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 test_nmm_of_nmm () {
+  echo -n 'test_nmm_of_nmm:'
   local exit_code=0
   local curr_code=0
 
@@ -420,10 +548,17 @@ test_nmm_of_nmm () {
   done
 
   rmdir $output_dir $output_dir_nmm
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_nmm_of_nmm failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
 test_nmm_of_nmm_monotonicity () {
+  echo -n 'test_nmm_of_nmm_monotonicity:'
   local exit_code=0
   local curr_code=0
 
@@ -454,6 +589,12 @@ test_nmm_of_nmm_monotonicity () {
   done
 
   rmdir $expected_output_dir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_nmm_of_nmm_monotonicity failed" 1>&2
+  fi
+
+  echo $exit_code
   return $exit_code
 }
 
@@ -463,169 +604,145 @@ make_tests () {
   local curr_code=0
 
   check_xml_schemas
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   test_default_css
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   test_with_nmm --quiet
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   test_with_axml --quiet
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   test_with_legacy_axml --quiet
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   make_txt_output --quiet --allow-custom-numbering
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  make_html_output --quiet --allow-custom-numbering
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  make_axml_output --tags tags/tags.tsv
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  make_legacy_axml_output --tags tags/tags.tsv
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   show_txt_diff
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  show_html_diff
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  show_axml_diff
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  show_legacy_axml_diff
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  test_auto_date
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  test_normalize_legacy_axml --quiet
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   make_txt_output_margin --quiet --allow-custom-numbering --margin 10
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   show_txt_diff_margin
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   make_txt_output_trim --quiet --trim
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   show_txt_diff_trim
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
+  make_html_output --quiet --allow-custom-numbering
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
+
+  show_html_diff
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
+
+  make_axml_output --tags tags/tags.tsv
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
+
+  show_axml_diff
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
+
+  make_legacy_axml_output --tags tags/tags.tsv
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
+
+  show_legacy_axml_diff
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
+
+  test_auto_date
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
+
+  test_normalize_legacy_axml --quiet
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   test_nmm_of_nmm
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   test_nmm_of_nmm_monotonicity
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-
-  if [ $exit_code -gt 0 ]
-  then
-    printf '\e[1;31m%-6s\e[m\n' "*** nmm-ocaml: Some tests FAILED ***"
-  else
-    printf '\e[1;32m%-6s\e[m\n' "*** nmm-ocaml: All tests PASSED ***"
-  fi
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+    fi
 
   return $exit_code
 }
 
-if [ "$1" = "verbose" ]; then
-  make_tests
+make_tests 2> test.log
+
+exit_code=$?
+
+if [ $exit_code -gt 0 ]; then
+  printf '\e[1;31m%-6s\e[m\n' "nmm-ocaml: some tests FAILED" 1>&2
+  printf '\e[1;31m%-6s\e[m\n' "nmm-ocaml: run 'cat tests/test.log' for more info" 1>&2
+  exit $exit_code
 else
-  make_tests 2> /dev/null
-  if [ $? -gt 0 ]; then
-    echo "run 'make test-verbose' for more info"
-  fi
+  rm -f test.log
+  printf '\e[1;32m%-6s\e[m\n' "nmm-ocaml: all tests PASSED"
 fi
+
+

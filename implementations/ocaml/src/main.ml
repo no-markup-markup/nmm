@@ -2,7 +2,7 @@ exception Error of string
 
 (* version *)
 
-let version () : string = "17"
+let version () : string = "18"
 
 (* parsing nmm *)
 
@@ -195,8 +195,7 @@ let doc_of_axml (path : string) : Doc_types.tr_doc =
 
 let axml_of_doc (doc : Doc_types.tr_doc) : string =
   "<?xml version=\"1.0\"?>\n"
-  ^ Xml_right.to_string_fmt
-      (Axml_of_doc.normalize_axml (Axml_of_doc.axml_of_tr_doc doc))
+  ^ Xml_right.to_string_fmt (Axml_of_doc.axml_of_tr_doc doc)
 
 let axml_of_nmm (options : Common_utils.t_axml_options) (path : string) : string
     =
@@ -217,15 +216,6 @@ let html_body_of_axml (options : Common_utils.t_html_options) (path : string) :
 let internal_css_of_axml (options : Common_utils.t_html_options) (path : string)
     : string =
   internal_css_of_doc options (doc_of_axml path)
-
-let normalize_axml_file (path : string) : string =
-  let axml : Xml.xml =
-    match path with
-    | "-" -> Xml_right.parse_stdin false
-    | _ -> Xml_right.parse_file false path
-  in
-  "<?xml version=\"1.0\"?>\n"
-  ^ Xml_right.to_string_fmt (Axml_of_doc.normalize_axml axml)
 
 (* exml *)
 
@@ -503,10 +493,19 @@ let legacy_axml_of_doc (doc : Doc_types.tr_doc) : string =
   String.concat "\n"
     [
       "<?xml version=\"1.0\"?>";
-      Xml_right.to_string_fmt (Axml_of_doc.normalize_axml legacy_axml);
+      Xml_right.to_string_fmt (Axml_of_doc.normalize_legacy_axml legacy_axml);
     ]
 
 let legacy_axml_of_nmm (options : Common_utils.t_axml_options) (path : string) :
     string =
   let doc : Doc_types.tr_doc = doc_of_nmm options path in
   legacy_axml_of_doc doc
+
+let normalize_legacy_axml_file (path : string) : string =
+  let legacy_axml : Xml.xml =
+    match path with
+    | "-" -> Xml_right.parse_stdin false
+    | _ -> Xml_right.parse_file false path
+  in
+  "<?xml version=\"1.0\"?>\n"
+  ^ Xml_right.to_string_fmt (Axml_of_doc.normalize_legacy_axml legacy_axml)

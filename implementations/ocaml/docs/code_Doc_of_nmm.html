@@ -35,7 +35,7 @@
 <br>
 <span class="keyword">let</span>&nbsp;string_of_token&nbsp;(t&nbsp;:&nbsp;<span class="constructor">Nmm_parser</span>.token)&nbsp;:&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;t&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">NTE_LBR</span>&nbsp;n&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"\\NTE_LBR&nbsp;"</span>&nbsp;^&nbsp;string_of_int&nbsp;n<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">BACKSLASH_NTE_LBR</span>&nbsp;n&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"BACKSLASH_NTE_LBR&nbsp;"</span>&nbsp;^&nbsp;string_of_int&nbsp;n<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">SECTION</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"SECTION"</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">SECTION_NL</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"SECTION_NL"</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">PILCROW</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"PILCROW"</span><br>
@@ -74,7 +74,7 @@
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">AUTHOR_COLON_NL_TAB</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"AUTHOR_COLON_NL_TAB"</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">DATE_COLON_NL_TAB</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"DATE_COLON_NL_TAB"</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">ABSTRACT_COLON_NL_TAB</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"ABSTRACT_COLON_NL_TAB"</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">ESC_CHAR</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"ESC_CHAR&nbsp;"</span>&nbsp;^&nbsp;<span class="string">"\""</span>&nbsp;^&nbsp;s&nbsp;^&nbsp;<span class="string">"\""</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">BACKSLASH_STRING</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"BACKSLASH_STRING&nbsp;"</span>&nbsp;^&nbsp;<span class="string">"\""</span>&nbsp;^&nbsp;s&nbsp;^&nbsp;<span class="string">"\""</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">SECTION_REFS_NLS</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"SECTION_REFS_NLS"</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">PILCROW_REFS_NLS</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"PICLROW_REFS_NLS"</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">VRB_LINE</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"VRB_LINE&nbsp;"</span>&nbsp;^&nbsp;<span class="string">"\""</span>&nbsp;^&nbsp;s&nbsp;^&nbsp;<span class="string">"\""</span><br>
@@ -93,6 +93,7 @@
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">START_PREAMBLE</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"START_PREAMBLE"</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">END_PREAMBLE</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"END_PREAMBLE"</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">PREAMBLE_LINE</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"PREAMBLE_LINE&nbsp;"</span>&nbsp;^&nbsp;<span class="string">"\""</span>&nbsp;^&nbsp;s&nbsp;^&nbsp;<span class="string">"\""</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">BACKSLASH</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"BACKSLASH"</span><br>
 <br>
 <span class="keyword">let</span>&nbsp;sedlexer&nbsp;(print_tokens&nbsp;:&nbsp;bool)&nbsp;(b&nbsp;:&nbsp;<span class="constructor">Sedlexing</span>.lexbuf)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Nmm_parser</span>.token&nbsp;*&nbsp;<span class="constructor">Lexing</span>.position&nbsp;*&nbsp;<span class="constructor">Lexing</span>.position&nbsp;=<br>

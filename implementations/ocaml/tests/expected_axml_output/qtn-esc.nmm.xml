@@ -9,7 +9,13 @@
 <cs_qtn_line_std>
 <cs_qtn_units>
 <cu_qtn_unit_wysiwyg>
-<cs_qtn_unit_wysiwyg>An escaped star: </cs_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>An escaped star</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>:</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg> </cs_qtn_unit_wysiwyg>
 </cu_qtn_unit_wysiwyg>
 <cu_qtn_unit_esc>
 <cs_qtn_unit_esc>*</cs_qtn_unit_esc>

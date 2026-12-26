@@ -152,7 +152,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>The use of footnotes should be discouraged!</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>The use of footnotes </cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_esc>
+<cs_txt_unit_esc>]</cs_txt_unit_esc>
+</cu_txt_unit_esc>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg> should be discouraged!</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>

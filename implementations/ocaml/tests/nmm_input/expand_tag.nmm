@@ -15,13 +15,13 @@ Main
 	[]	ITM:2b
 		forever
 
-'[ITM\:1]' -> [ITM:1]
+'\[ITM:1]' -> [ITM:1]
 
-'[ITM\:2]' -> [ITM:2]
+'\[ITM:2]' -> [ITM:2]
 
-'[ITM\:2a]' -> [ITM:2a]
+'\[ITM:2a]' -> [ITM:2a]
 
-'[ITM\:2b]' -> [ITM:2b]
+'\[ITM:2b]' -> [ITM:2b]
 
 
 ¶ PRF:proof
@@ -29,15 +29,15 @@ of [THM:main]
 
 By straightforward induction on the complexity of nothing.
 
-'[THM\:main]' -> [THM:main]
+'\[THM:main]' -> [THM:main]
 
-'[ITM\:1]' -> [ITM:1]
+'\[ITM:1]' -> [ITM:1]
 
-'[ITM\:2]' -> [ITM:2]
+'\[ITM:2]' -> [ITM:2]
 
-'[ITM\:2a]' -> [ITM:2a]
+'\[ITM:2a]' -> [ITM:2a]
 
-'[ITM\:2b]' -> [ITM:2b]
+'\[ITM:2b]' -> [ITM:2b]
 
 §
 
@@ -46,13 +46,13 @@ of [THM:main]
 
 By straightforward induction on the complexity of nothing.
 
-'[THM\:main]' -> [THM:main]
+'\[THM:main]' -> [THM:main]
 
-'[ITM\:1]' -> [ITM:1]
+'\[ITM:1]' -> [ITM:1]
 
-'[ITM\:2]' -> [ITM:2]
+'\[ITM:2]' -> [ITM:2]
 
-'[ITM\:2a]' -> [ITM:2a]
+'\[ITM:2a]' -> [ITM:2a]
 
-'[ITM\:2b]' -> [ITM:2b]
+'\[ITM:2b]' -> [ITM:2b]
 

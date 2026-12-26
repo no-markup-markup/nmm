@@ -5,7 +5,7 @@ SHELL := bash
 MAKEFLAGS += --warn-undefined-variables
 MAKEFLAGS += --no-builtin-rules
 
-.PHONY: default clean test utop clean-docs install-opam_package test-verbose format
+.PHONY: default clean test utop clean-docs install-opam_package format
 
 default:
 	@echo 'no default target'
@@ -17,11 +17,6 @@ clean:
 test: bin/nmm-ocaml
 	cd tests
 	bash test.sh
-	cd -
-
-test-verbose: bin/nmm-ocaml
-	cd tests
-	bash test.sh verbose
 	cd -
 
 clean-docs:

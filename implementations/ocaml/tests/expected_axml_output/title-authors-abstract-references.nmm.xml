@@ -191,13 +191,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>&apos;[ITM</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos;</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>:</cs_txt_unit_esc>
+<cs_txt_unit_esc>[ITM:in_abstract]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>in_abstract]&apos; -&gt; </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos; -&gt; </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -303,13 +303,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>&apos;[ITM</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos;</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>:</cs_txt_unit_esc>
+<cs_txt_unit_esc>[ITM:in_abstract]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>in_abstract]&apos; -&gt; </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos; -&gt; </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -332,13 +332,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>&apos;[ITM</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos;</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>:</cs_txt_unit_esc>
+<cs_txt_unit_esc>[ITM:second]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>second]&apos; -&gt; </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos; -&gt; </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -361,13 +361,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>&apos;[ITM</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos;</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>:</cs_txt_unit_esc>
+<cs_txt_unit_esc>[ITM:another]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>another]&apos; -&gt; </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos; -&gt; </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -598,7 +598,16 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>Euler, Leonhard (1740): De summis serierum reciprocarum. In:</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>Euler, Leonhard (1740)</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg> De summis serierum reciprocarum. In</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -647,7 +656,13 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>Robinson (1953): Undecidable Theories; North-Holland Publishing</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>Robinson (1953)</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg> Undecidable Theories; North-Holland Publishing</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>

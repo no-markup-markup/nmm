@@ -13,8 +13,8 @@ ABSTRACT:
 	Discussing the problem of referring to items in the bibliography,
 	with a proposed solution.
 
-Given a named item under REFERENCES, say with the the name ‘ITM\:Euler’,
-what should the cross reference ‘[ITM\:Euler]’ look like?
+Given a named item under REFERENCES, say with the the name ‘ITM:Euler’,
+what should the cross reference ‘\[ITM:Euler]’ look like?
 Assuming it is the first item on the list, one could either go for
 
 []	ITM:alt1

@@ -8,7 +8,10 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>Here is what someone had to say:</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>Here is what someone had to say</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -106,7 +109,13 @@
 <cs_qtn_line_br>
 <cs_qtn_units>
 <cu_qtn_unit_wysiwyg>
-<cs_qtn_unit_wysiwyg>[Quine (1987) pp. 66–67]</cs_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>[</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>Quine (1987) pp. 66–67</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>]</cs_qtn_unit_wysiwyg>
 </cu_qtn_unit_wysiwyg>
 </cs_qtn_units>
 </cs_qtn_line_br>
@@ -132,7 +141,10 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>Quotation on level 1:</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>Quotation on level 1</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -173,7 +185,13 @@
 <cs_qtn_line_std>
 <cs_qtn_units>
 <cu_qtn_unit_wysiwyg>
-<cs_qtn_unit_wysiwyg>philosophico-mathematical sensation of the age: GÖDEL&apos;S</cs_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>philosophico-mathematical sensation of the age</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>:</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg> GÖDEL&apos;S</cs_qtn_unit_wysiwyg>
 </cu_qtn_unit_wysiwyg>
 </cs_qtn_units>
 </cs_qtn_line_std>
@@ -232,7 +250,13 @@
 <cs_qtn_line_br>
 <cs_qtn_units>
 <cu_qtn_unit_wysiwyg>
-<cs_qtn_unit_wysiwyg>[Quine (1987) pp. 66–67]</cs_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>[</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>Quine (1987) pp. 66–67</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>]</cs_qtn_unit_wysiwyg>
 </cu_qtn_unit_wysiwyg>
 </cs_qtn_units>
 </cs_qtn_line_br>
@@ -249,7 +273,10 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>Quotation on level 2:</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>Quotation on level 2</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -290,7 +317,13 @@
 <cs_qtn_line_std>
 <cs_qtn_units>
 <cu_qtn_unit_wysiwyg>
-<cs_qtn_unit_wysiwyg>philosophico-mathematical sensation of the age: GÖDEL&apos;S</cs_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>philosophico-mathematical sensation of the age</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>:</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg> GÖDEL&apos;S</cs_qtn_unit_wysiwyg>
 </cu_qtn_unit_wysiwyg>
 </cs_qtn_units>
 </cs_qtn_line_std>
@@ -349,7 +382,13 @@
 <cs_qtn_line_br>
 <cs_qtn_units>
 <cu_qtn_unit_wysiwyg>
-<cs_qtn_unit_wysiwyg>[Quine (1987) pp. 66–67]</cs_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>[</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>Quine (1987) pp. 66–67</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>]</cs_qtn_unit_wysiwyg>
 </cu_qtn_unit_wysiwyg>
 </cs_qtn_units>
 </cs_qtn_line_br>
@@ -366,7 +405,10 @@
 <cs_txt_line>
 <cs_txt_units>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>Quotation on level 3:</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>Quotation on level 3</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -475,7 +517,13 @@
 <cs_qtn_line_br>
 <cs_qtn_units>
 <cu_qtn_unit_wysiwyg>
-<cs_qtn_unit_wysiwyg>[Quine (1987) pp. 66–67]</cs_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>[</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>Quine (1987) pp. 66–67</cs_qtn_unit_wysiwyg>
+</cu_qtn_unit_wysiwyg>
+<cu_qtn_unit_wysiwyg>
+<cs_qtn_unit_wysiwyg>]</cs_qtn_unit_wysiwyg>
 </cu_qtn_unit_wysiwyg>
 </cs_qtn_units>
 </cs_qtn_line_br>

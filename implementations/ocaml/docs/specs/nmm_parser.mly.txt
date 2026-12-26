@@ -165,15 +165,15 @@ let date_of_string (s : string) : tu_date =
 %token                          START_QTN END_QTN BR_TAB TAB_END_QTN TAB_TAB_END_QTN TAB_TAB_TAB_END_QTN
 %token                          START_PREAMBLE END_PREAMBLE
 %token                          TITLE_COLON_NL_TAB AUTHOR_COLON_NL_TAB DATE_COLON_NL_TAB ABSTRACT_COLON_NL_TAB
-%token                          STAR_TAB
+%token                          STAR_TAB BACKSLASH
 %token <string>                 VRB_LINE PREAMBLE_LINE
-%token <string>                 ESC_CHAR
+%token <string>                 BACKSLASH_STRING
 %token <string>                 TXT C_REF
 %token <string>                 DSP_ID
 %token <string>                 CH_TAG_OR_ID_NL SECTION_SPACES_TAG_OR_ID_NL PILCROW_SPACES_TAG_OR_ID_NL PILCROW_SPACES_RPT_SPACES_ID_NL
 %token <string>                 ITM_CUSTOM_TAB DSP_CUSTOM_TAB ITM_AUTO_TAB_ID ITM_CUSTOM_TAB_ID STAR_TAB_ID
 %token <string * int>           NTE_REF
-%token <int>                    NTE_LBR
+%token <int>                    BACKSLASH_NTE_LBR
 
 %type <Doc_types.tr_doc>        main
 
@@ -545,11 +545,11 @@ nte_inline0:
 ;
 
 nte_inline_long0:
-  |NTE_LBR lb1 blks1 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
+  |BACKSLASH_NTE_LBR lb1 blks1 RBR                { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
 ;
 
 nte_inline_short0:
-  |NTE_LBR blk_txt_nte0 RBR                       { Cs_nte_inline (Cs_blks [Cu_blk_txt $2], Cs_int $1) : ts_nte_inline}
+  |BACKSLASH_NTE_LBR blk_txt_nte0 RBR             { Cs_nte_inline (Cs_blks [Cu_blk_txt $2], Cs_int $1) : ts_nte_inline}
 ;
 
 blk_txt_nte0:
@@ -766,11 +766,11 @@ nte_inline1:
 ;
 
 nte_inline_long1:
-  |NTE_LBR lb2 blks2 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
+  |BACKSLASH_NTE_LBR lb2 blks2 RBR                { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
 ;
 
 nte_inline_short1:
-  |NTE_LBR blk_txt_nte1 RBR                       { Cs_nte_inline (Cs_blks [Cu_blk_txt $2], Cs_int $1) : ts_nte_inline}
+  |BACKSLASH_NTE_LBR blk_txt_nte1 RBR             { Cs_nte_inline (Cs_blks [Cu_blk_txt $2], Cs_int $1) : ts_nte_inline}
 ;
 
 blk_txt_nte1:
@@ -988,11 +988,11 @@ nte_inline2:
 ;
 
 nte_inline_long2:
-  |NTE_LBR lb2 blks2 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
+  |BACKSLASH_NTE_LBR lb2 blks2 RBR                { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
 ;
 
 nte_inline_short2:
-  |NTE_LBR blk_txt_nte2 RBR                       { Cs_nte_inline (Cs_blks [Cu_blk_txt $2], Cs_int $1) : ts_nte_inline}
+  |BACKSLASH_NTE_LBR blk_txt_nte2 RBR             { Cs_nte_inline (Cs_blks [Cu_blk_txt $2], Cs_int $1) : ts_nte_inline}
 ;
 
 blk_txt_nte2:
@@ -1202,11 +1202,11 @@ txt_unit_wysiwyg_nte:
 
 
 txt_unit_esc:
-  |ESC_CHAR                                       { Cs_txt_unit_esc $1 : ts_txt_unit_esc }
+  |BACKSLASH_STRING                               { Cs_txt_unit_esc $1 : ts_txt_unit_esc }
 ;
 
 qtn_unit_esc:
-  |ESC_CHAR                                       { Cs_qtn_unit_esc $1 : ts_qtn_unit_esc }
+  |BACKSLASH_STRING                               { Cs_qtn_unit_esc $1 : ts_qtn_unit_esc }
 ;
 
 
@@ -1221,6 +1221,7 @@ txt_nte:
   |LBR                                            { "[":string }
   |PILCROW                                        { "¶":string }
   |SECTION                                        { "§":string }
+  |BACKSLASH                                      { "\\": string }
 ;
 
 emph_unit:
@@ -1233,7 +1234,7 @@ emph_unit_std:
 ;
 
 emph_unit_esc:
-  |ESC_CHAR                                       { Cs_emph_unit_esc $1 : ts_emph_unit_esc }
+  |BACKSLASH_STRING                               { Cs_emph_unit_esc $1 : ts_emph_unit_esc }
 ;
 
 
