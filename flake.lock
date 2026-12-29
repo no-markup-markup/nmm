@@ -177,11 +177,11 @@
         "url": "https://flakehub.com/f/cachix/git-hooks.nix/0.1.941"
       }
     },
-    "home-manager-darwin-stable": {
+    "home-manager-darwin-26-05": {
       "inputs": {
         "nixpkgs": [
           "pins",
-          "nixpkgs-darwin-stable"
+          "nixpkgs-darwin-26-05"
         ]
       },
       "locked": {
@@ -199,11 +199,33 @@
         "type": "github"
       }
     },
-    "home-manager-linux-stable": {
+    "home-manager-darwin-26-11": {
       "inputs": {
         "nixpkgs": [
           "pins",
-          "nixos-stable"
+          "nixpkgs-darwin-26-11"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797704460,
+        "narHash": "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "9119e111003c5f7bacaf5c51e554f93d8c32f1f1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.11",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "home-manager-linux-26-05": {
+      "inputs": {
+        "nixpkgs": [
+          "pins",
+          "nixos-26-05"
         ]
       },
       "locked": {
@@ -217,6 +239,28 @@
       "original": {
         "owner": "nix-community",
         "ref": "release-26.05",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "home-manager-linux-26-11": {
+      "inputs": {
+        "nixpkgs": [
+          "pins",
+          "nixos-26-11"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797704460,
+        "narHash": "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "9119e111003c5f7bacaf5c51e554f93d8c32f1f1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
@@ -224,11 +268,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797569882,
-        "narHash": "sha256-oF9CGJ+juUbIyJJHExEOuFJCB5vWv44mG266mkjR9ZY=",
+        "lastModified": 1797786900,
+        "narHash": "sha256-KNJ2iKP0Jqnv4Jyujsv1VnbUfKlzHqw7F/6D/cIcTpg=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "1af917739ff9b50ab8bd1e5ed63706e05e6ccad6",
+        "rev": "238239b5d0c4ef1168245e60278f5c101f9960ea",
         "type": "github"
       },
       "original": {
@@ -240,33 +284,16 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797576890,
-        "narHash": "sha256-G4NklfR6Q3ecatLrbgx6Gfy92iWYu/XCY2L1WSWFzRw=",
+        "lastModified": 1797796624,
+        "narHash": "sha256-avVAJX0yZwfeGPTTEzfDQf+TAH2lZ6vH+1K4Qxlx4kY=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "e48b55e479a503e52ea05e6a5390dc598301e882",
+        "rev": "041be7eff58749f6950149b3ec75788adb1a5ed7",
         "type": "github"
       },
       "original": {
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "type": "github"
-      }
-    },
-    "lean-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1776815402,
-        "narHash": "sha256-AYClc7+z+0h5QfVGPGr7ZrzPuaD+IAMtHT/3ZnbSVLE=",
-        "owner": "Julian",
-        "repo": "lean.nvim",
-        "rev": "b7b330a9dd324c0d9d57bb7d9dcbaf871403d3ed",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Julian",
-        "ref": "v2026.4.1",
-        "repo": "lean.nvim",
         "type": "github"
       }
     },
@@ -334,11 +361,11 @@
         "type": "github"
       }
     },
-    "nix-darwin-stable": {
+    "nix-darwin-26-05": {
       "inputs": {
         "nixpkgs": [
           "pins",
-          "nixpkgs-darwin-stable"
+          "nixpkgs-darwin-26-05"
         ]
       },
       "locked": {
@@ -352,6 +379,28 @@
       "original": {
         "owner": "nix-darwin",
         "ref": "nix-darwin-26.05",
+        "repo": "nix-darwin",
+        "type": "github"
+      }
+    },
+    "nix-darwin-26-11": {
+      "inputs": {
+        "nixpkgs": [
+          "pins",
+          "nixpkgs-darwin-26-11"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797297802,
+        "narHash": "sha256-Kk6j555cr76dbVRIRdRYcKkTnH5orhqD5E0QyCmSTmA=",
+        "owner": "nix-darwin",
+        "repo": "nix-darwin",
+        "rev": "4748a9b01d0df23ea74e42fe300c51a1900a5c20",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-darwin",
+        "ref": "nix-darwin-26.11",
         "repo": "nix-darwin",
         "type": "github"
       }
@@ -421,18 +470,50 @@
         "type": "github"
       }
     },
-    "nixos-stable": {
+    "nixos-26-05": {
       "locked": {
-        "lastModified": 1797455030,
-        "narHash": "sha256-Hfj9Ae0p9fi2b+O5NY3ohlPrzF4oZhR4WtuWeVP8AvY=",
+        "lastModified": 1797616968,
+        "narHash": "sha256-pv6XUMHcBT2kuCpkmNAsArwMfWVDijc7woXOC/LqjFI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5d67bbb77f884d1241d78cc7037efa20762c5294",
+        "rev": "048a61b1bf7f1d58f3103da0f7f4b2da8e5c261c",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
         "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixos-26-11": {
+      "locked": {
+        "lastModified": 1797719385,
+        "narHash": "sha256-UgwRsfGoNoMjKFOyAY/xWPsF2XcxUUAt54h///W4ceU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "278fc0985ac9e8660f513971a9192699f0b63dd1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixos-unstable": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -499,18 +580,34 @@
         "type": "github"
       }
     },
-    "nixpkgs-darwin-stable": {
+    "nixpkgs-darwin-26-05": {
       "locked": {
-        "lastModified": 1797498641,
-        "narHash": "sha256-1ixlbKXty/JzR+YP9BAIOFuoJEslC4hfLmJwKz1vgA0=",
+        "lastModified": 1797719573,
+        "narHash": "sha256-8CTsmNZe+Oh+et/qGLELdyMpkzqGqx/Z5+itXBeQVwI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "05596745ef4ec424e03a616e80255b5731c09758",
+        "rev": "b0d2254668e0c2a844b4fdfbcc1706d2f204f75f",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
         "ref": "nixpkgs-26.05-darwin",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-darwin-26-11": {
+      "locked": {
+        "lastModified": 1797722677,
+        "narHash": "sha256-1wEZpcLHX98YFaxrn9TA/RBtGhIWcO4Pcmm8OliikIE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f151429ca73dfc086c6272215abe2599278baae2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -551,30 +648,56 @@
       "inputs": {
         "determinate-systems": "determinate-systems",
         "flake-utils": "flake-utils",
-        "home-manager-darwin-stable": "home-manager-darwin-stable",
-        "home-manager-linux-stable": "home-manager-linux-stable",
+        "home-manager-darwin-26-05": "home-manager-darwin-26-05",
+        "home-manager-darwin-26-11": "home-manager-darwin-26-11",
+        "home-manager-darwin-stable": [
+          "pins",
+          "home-manager-darwin-26-05"
+        ],
+        "home-manager-linux-26-05": "home-manager-linux-26-05",
+        "home-manager-linux-26-11": "home-manager-linux-26-11",
+        "home-manager-linux-stable": [
+          "pins",
+          "home-manager-linux-26-05"
+        ],
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
-        "lean-nvim": "lean-nvim",
         "nix-auto-follow-darwin": "nix-auto-follow-darwin",
         "nix-auto-follow-linux": "nix-auto-follow-linux",
-        "nix-darwin-stable": "nix-darwin-stable",
+        "nix-darwin-26-05": "nix-darwin-26-05",
+        "nix-darwin-26-11": "nix-darwin-26-11",
+        "nix-darwin-stable": [
+          "pins",
+          "nix-darwin-26-05"
+        ],
         "nix-homebrew": "nix-homebrew",
         "nix-systems": "nix-systems",
         "nixos-24-11": "nixos-24-11",
         "nixos-25-11": "nixos-25-11",
-        "nixos-stable": "nixos-stable",
+        "nixos-26-05": "nixos-26-05",
+        "nixos-26-11": "nixos-26-11",
+        "nixos-stable": [
+          "pins",
+          "nixos-26-05"
+        ],
+        "nixos-unstable": "nixos-unstable",
         "nixpkgs-darwin-24-11": "nixpkgs-darwin-24-11",
         "nixpkgs-darwin-25-11": "nixpkgs-darwin-25-11",
-        "nixpkgs-darwin-stable": "nixpkgs-darwin-stable",
-        "nixpkgs-unstable": "nixpkgs-unstable"
+        "nixpkgs-darwin-26-05": "nixpkgs-darwin-26-05",
+        "nixpkgs-darwin-26-11": "nixpkgs-darwin-26-11",
+        "nixpkgs-darwin-stable": [
+          "pins",
+          "nixpkgs-darwin-26-05"
+        ],
+        "nixpkgs-unstable": "nixpkgs-unstable",
+        "zsh-vi-mode": "zsh-vi-mode"
       },
       "locked": {
-        "lastModified": 1797577722,
-        "narHash": "sha256-kaPqOTkc6YWkV0te1hbg7S4Dm+74JTm6ozFE0W8/7cE=",
+        "lastModified": 1797796959,
+        "narHash": "sha256-4MoPflhNiEP8M6gnlq+TDC+rVzeU2qb3YmMGiPeB7RQ=",
         "owner": "anderslundstedt",
         "repo": "nix-pins",
-        "rev": "2f6b600782448b3756038dcc8325632f37b9a178",
+        "rev": "62ee97d407ff0bc4e485bb43142a1efb74a4c62d",
         "type": "github"
       },
       "original": {
@@ -594,6 +717,23 @@
           "nixpkgs-unstable"
         ],
         "pins": "pins"
+      }
+    },
+    "zsh-vi-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1758002339,
+        "narHash": "sha256-EYr/jInRGZSDZj+QVAc9uLJdkKymx1tjuFBWgpsaCFw=",
+        "owner": "jeffreytse",
+        "repo": "zsh-vi-mode",
+        "rev": "80f78d9a3cc06843c776f60e4535b20bb857b1d4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jeffreytse",
+        "repo": "zsh-vi-mode",
+        "rev": "80f78d9a3cc06843c776f60e4535b20bb857b1d4",
+        "type": "github"
       }
     }
   },
