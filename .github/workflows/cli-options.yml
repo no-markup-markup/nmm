@@ -1,0 +1,149 @@
+name: cli-options
+
+# Keeps the issue "Missing CLI options" up to date. The issue has a checkbox for
+# each subcommand and option that bin/nmm-ocaml or bin/nmm-mercury has but
+# bin/nmm lacks:
+#
+#   - whatever has no checkbox yet is added in a comment
+#   - a checkbox is ticked when its item is no longer missing, and unticked if
+#     it is missing again; the latter is also noted in a comment, since GitHub
+#     doesn't notify anyone about edits
+#   - the issue is created if it doesn't exist, and reopened if it is closed
+#     and something is added or unticked; close it by hand
+#
+# No other text in the issue is changed. What corresponds to what, and what
+# bin/nmm lacks on purpose, is stated in .github/missing-cli-options.py.
+
+on:
+  push:
+    branches:
+      - dev
+    paths:
+      - 'bin/**'
+      - 'implementations/**'
+      - '.github/missing-cli-options.py'
+      - '.github/workflows/cli-options.yml'
+  # also run daily, to pick up whatever a push above doesn't, such as
+  # checkboxes that were changed by hand
+  schedule:
+    - cron: '47 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# one run at a time, so that two runs can't edit the issue at once
+concurrency:
+  group: cli-options
+
+jobs:
+  # a job of its own, since whatever runs here can read the job's token (the
+  # install action puts it in Nix's configuration): it can't write issues
+  find-missing:
+    runs-on: ubuntu-latest
+    outputs:
+      missing: ${{ steps.find.outputs.missing }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # the issue is about dev, but scheduled runs start from main
+          ref: dev
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - name: make bin
+        run: nix develop --command make bin
+      - name: find missing options
+        id: find
+        run: |
+          nix develop --command \
+            python3.13 .github/missing-cli-options.py > "$RUNNER_TEMP/missing"
+          cat "$RUNNER_TEMP/missing"
+          {
+            echo 'missing<<EOF'
+            cat "$RUNNER_TEMP/missing"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+  update-issue:
+    needs: find-missing
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MISSING: ${{ needs.find-missing.outputs.missing }}
+          TITLE: Missing CLI options
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+
+          # one item per line; no lines if nothing is missing
+          sed '/^$/d' <<< "$MISSING" > missing
+
+          # the oldest issue with this title, open or closed
+          issue=$(gh issue list --state all --limit 10000 --json number,title \
+                    --jq 'map(select(.title == env.TITLE).number) | min // empty')
+
+          if [[ -z $issue ]]; then
+            sed 's/^/- [ ] /' missing > added
+            if [[ -s added ]]; then
+              gh issue create --title "$TITLE" --body-file added
+            fi
+            exit
+          fi
+
+          # the texts with checkboxes: that of the issue itself, and those of
+          # the comments by this workflow; as JSON objects, one per line, with
+          # the text before and after ticking and unticking
+          api=repos/$GH_REPO/issues/$issue
+          {
+            gh api "$api"
+            gh api --paginate "$api/comments" \
+              --jq '.[] | select(.user.login == "github-actions[bot]")'
+          } | jq -c --rawfile missing missing '
+            ($missing | split("\n")) as $missing
+            | (.body // "") as $old
+            | {
+                url: .url,
+                old: $old,
+                new: (
+                  $old | gsub(
+                    "- \\[[ xX]\\] (?<item>`nmm[^`]*` (lacks `[^`]*` of|has nothing for) `[^`]*`)";
+                    "- [" + (if IN(.item; $missing[]) then " " else "x" end) + "] " + .item
+                  )
+                )
+              }' > texts
+
+          jq -r .old texts > old
+          jq -r .new texts > new
+          touch added unticked
+          while IFS= read -r item; do
+            if grep -qF -- "- [ ] $item" old; then
+              continue
+            elif grep -qF -- "- [ ] $item" new; then
+              echo "- $item" >> unticked
+            else
+              echo "- [ ] $item" >> added
+            fi
+          done < missing
+
+          {
+            cat added
+            if [[ -s unticked ]]; then
+              printf '\nUnticked, since still or again missing:\n\n'
+              cat unticked
+            fi
+          } > comment
+          if [[ -s comment ]]; then
+            gh issue comment "$issue" --body-file comment
+            gh issue reopen "$issue" # does nothing if already open
+          fi
+
+          # last, so that nothing is unticked without a comment if a run fails
+          jq -c 'select(.old != .new)' texts | while IFS= read -r text; do
+            url=$(jq -r .url <<< "$text")
+            jq '{body: .new}' <<< "$text" | gh api -X PATCH "$url" --input - --silent
+            echo "edited $url"
+          done
